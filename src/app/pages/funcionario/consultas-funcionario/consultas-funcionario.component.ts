@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
 import { MSG_PALAVRAO, temPalavrao } from '../../../core/utils/palavroes';
-import { PREFIXO_SERVICO, ServiceId, getService, servicoDaConsulta } from '../../../core/plan-coverage';
+import { ServiceId, getService, servicoDaConsulta } from '../../../core/plan-coverage';
 import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
 import { SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
@@ -530,33 +530,15 @@ export class ConsultasFuncionarioComponent implements OnInit {
     const novoDia = this.formatarData(this.reagData);
     const novaHora = this.reagHora;
 
-    const servico = getService(c.servicoId);
-    const obsOriginal = c.observacoesApi && c.observacoesApi.startsWith(PREFIXO_SERVICO)
-      ? c.observacoesApi
-      : `${PREFIXO_SERVICO}${servico.nome}.${c.observacoesApi ? ' ' + c.observacoesApi : ''}`;
-    const payload = {
-      servico: servico.servicoApi,
-      tipo_servico: servico.id,
-      id_pet: c.idPet,
-      data_consulta: this.reagData,
-      hora_inicio: this.reagHora,
-      observacoes: `${obsOriginal} Reagendada de ${this.formatarData(c.data)} ${c.hora}. Motivo: ${motivo}`.slice(0, 500)
-    };
+    const payload = { data_consulta: this.reagData, hora_inicio: this.reagHora, motivo };
 
     this.reagSalvando = true;
     this.reagErro = '';
-    // 1) cria a consulta no novo horário  2) cancela a antiga
-    this.http.post<any>(`${environment.apiUrl}/funcionario/agendamento`, payload, { withCredentials: true }).subscribe({
+    // A API muda o dia e o horário da mesma consulta e grava o motivo no prontuário
+    this.http.put<any>(`${environment.apiUrl}/funcionario/consultas/${c.id}/reagendar`, payload, { withCredentials: true }).subscribe({
       next: () => {
-        this.registrarNoProntuario(c, 'reagendada', motivo, `De ${this.quandoMarcada(c)} para ${novoDia} às ${novaHora}`);
-        this.http.put(`${environment.apiUrl}/funcionario/consultas/atualizar/${c.id}`, { novoStatus: 'cancelado' }, { withCredentials: true }).subscribe({
-          next: () => this.terminarReagendamento(`Consulta de ${c.pet} reagendada para ${this.formatarData(this.reagData)} às ${this.reagHora}.`),
-          error: (err) => {
-            this.terminarReagendamento('');
-            this.erroMensagem = `A nova consulta foi marcada, mas a antiga (${this.formatarData(c.data)} ${c.hora}) não pôde ser cancelada: `
-              + (err.error?.mensagem || 'tente cancelar pelo menu ⋮.');
-          }
-        });
+        this.prontuarios.recarregar();
+        this.terminarReagendamento(`Consulta de ${c.pet} reagendada para ${novoDia} às ${novaHora}.`);
       },
       error: (err) => {
         this.reagSalvando = false;

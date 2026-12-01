@@ -122,6 +122,7 @@ export class ConsultasAdmComponent implements OnInit {
     let statusBanco = 'em_espera';
     if (statusDestino === 'Em andamento') statusBanco = 'em_andamento';
     if (statusDestino === 'Finalizada') statusBanco = 'finalizado';
+    if (statusDestino === 'Cancelada') statusBanco = 'cancelado';
 
     this.http.put(`${environment.apiUrl}/adm/consultas/atualizar/${consulta.id_consulta}`, { novoStatus: statusBanco }, { withCredentials: true })
       .subscribe({
