@@ -143,7 +143,7 @@
 
             <td>
               <div class="pessoa">
-                <div class="avatar avatar-pet" [title]="c.especie"><app-icone-pet [especie]="c.especie"></app-icone-pet></div>
+                <div class="avatar avatar-pet" [title]="c.especie"><app-icone-pet [especie]="c.especie" [foto]="c.foto"></app-icone-pet></div>
                 <div>
                   <strong>{{ c.pet }}</strong>
                   <small>{{ c.especie }} · {{ c.idade }}</small>
@@ -216,7 +216,7 @@
     <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="titulo-prontuario" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa">
-          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaDoProntuario.especie"></app-icone-pet></span>
+          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaDoProntuario.especie" [foto]="consultaDoProntuario.foto"></app-icone-pet></span>
           <div>
             <h2 id="titulo-prontuario">{{ consultaDoProntuario.pet }}</h2>
             <p>{{ resumoPet(consultaDoProntuario) }}</p>
@@ -470,7 +470,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-reagendar" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa">
-          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaParaReagendar.especie"></app-icone-pet></span>
+          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaParaReagendar.especie" [foto]="consultaParaReagendar.foto"></app-icone-pet></span>
           <div>
             <h2 id="titulo-reagendar">Reagendar · {{ consultaParaReagendar.pet }}</h2>
             <p>Hoje marcada para {{ quandoMarcada(consultaParaReagendar) }} · {{ consultaParaReagendar.motivo }}</p>

@@ -36,3 +36,6 @@
 .plano-sem { font-size: 13px; color: #8a93a8; }
 .aviso-plano { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: #fff7e0; color: #7a5a00; font-size: 13px; }
 .aviso-plano code { font-size: 12px; }
+
+.avatar{overflow:hidden}
+.avatar img.foto-pet{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
