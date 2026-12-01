@@ -307,3 +307,17 @@ input[type='date']:focus, textarea:focus { border-color: #21479B; }
   .item { flex-wrap: wrap; }
   input[type='date'], textarea { font-size: 16px; }
 }
+
+/* Prontuário no histórico */
+.lista .item { flex-wrap: wrap; }
+.ver-pront { display: inline-flex; align-items: center; gap: 4px; margin-left: 66px; padding: 2px 0; border: none; background: none; color: #21479B; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ver-pront .ms { font-size: 16px; }
+.ver-pront:hover { text-decoration: underline; }
+.item-pront { flex-basis: 100%; margin-left: 66px; padding: 12px 14px; border-radius: 12px; background: #F6F8FC; }
+@media (max-width: 620px) {
+  .ver-pront, .item-pront { margin-left: 0; }
+}
+.ver-pront.pdf { margin-left: 14px; }
+
+/* Coroa do plano (mesmo desenho dos cards de planos da home) */
+.ico-coroa { width: 16px; height: 16px; fill: #ffffff; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

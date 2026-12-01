@@ -52,7 +52,7 @@
 
       <div class="filter-pet">
         <label>FILTRAR POR PET</label>
-        <input
+        <input maxlength="60"
           type="text"
           placeholder="Nome do pet ou ID..."
           [(ngModel)]="filtroPet"
@@ -207,17 +207,17 @@
 
         <label>
           Pet
-          <input type="text" [(ngModel)]="consultaSelecionada.pet">
+          <input maxlength="30" type="text" appSoLetras [(ngModel)]="consultaSelecionada.pet">
         </label>
 
         <label>
           Idade
-          <input type="text" [(ngModel)]="consultaSelecionada.idade">
+          <input maxlength="15" type="text" [(ngModel)]="consultaSelecionada.idade">
         </label>
 
         <label>
           Tutor
-          <input type="text" [(ngModel)]="consultaSelecionada.tutor">
+          <input maxlength="50" type="text" appSoLetras [(ngModel)]="consultaSelecionada.tutor">
         </label>
 
         <label>
@@ -246,7 +246,7 @@
 
       <label class="full">
         Motivo
-        <textarea [(ngModel)]="consultaSelecionada.motivo"></textarea>
+        <textarea maxlength="500" [(ngModel)]="consultaSelecionada.motivo"></textarea>
       </label>
 
       <div class="modal-actions">

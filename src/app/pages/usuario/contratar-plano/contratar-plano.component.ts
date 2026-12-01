@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,7 +23,7 @@ const PARCELAS_SEM_JUROS = 4;
 @Component({
   selector: 'app-contratar-plano',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent, PagamentoPendenteComponent],
+  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent, PagamentoPendenteComponent, SoLetrasDirective],
   templateUrl: './contratar-plano.component.html',
   styleUrl: './contratar-plano.component.css'
 })

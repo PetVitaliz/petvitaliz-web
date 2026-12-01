@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
 
 export interface ConsultaHome {
   id_consulta: number;
@@ -83,7 +84,7 @@ export class HomeFuncionarioComponent implements OnInit {
         }
 
         if (res.consultas) {
-          this.consultas = res.consultas.map((c: any) => {
+          this.consultas = cancelarVencidas(res.consultas).map((c: any) => {
             const [hora] = c.hora_inicio.split(':').map(Number);
             const expirado = this.verificarSeExpirou(c.data_consulta, c.hora_fim);
             
@@ -97,7 +98,9 @@ export class HomeFuncionarioComponent implements OnInit {
               statusPill = expirado ? 'ATRASADO' : 'EM ATENDIMENTO';
               corTag = expirado ? 'red' : 'blue'; 
             } else if (statusBanco === 'finalizado') { 
-              statusPill = 'FINALIZADO'; corTag = 'green'; 
+              statusPill = 'FINALIZADO'; corTag = 'green';
+            } else if (statusBanco.includes('cancel')) {
+              statusPill = 'CANCELADO'; corTag = 'red'; 
             }
 
             return {
@@ -184,6 +187,7 @@ export class HomeFuncionarioComponent implements OnInit {
       case 'ATRASADO': return 'pill-danger';
       case 'EM ATENDIMENTO': return 'pill-info';
       case 'EM ESPERA': return 'pill-warn';
+      case 'CANCELADO': return 'pill-danger';
       default: return 'pill-muted';
     }
   }

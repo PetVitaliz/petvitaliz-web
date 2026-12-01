@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +30,7 @@ interface ConsultaAdm {
 @Component({
   selector: 'app-clientes-adm',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './clientes-adm.component.html',
   styleUrl: './clientes-adm.component.css'
 })

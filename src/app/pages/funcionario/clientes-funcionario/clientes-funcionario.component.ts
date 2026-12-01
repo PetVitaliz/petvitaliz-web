@@ -4,6 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
+import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
+import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
+import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
 import {
   PlanId, ServiceId, ServiceInfo, SERVICES, PLAN_NAMES, PLAN_CORES, PREFIXO_SERVICO,
   planoDoPet, getServiceQuota, getMinimumPlan, getService, servicoDaConsulta
@@ -23,7 +26,7 @@ type Aba = 'tutores' | 'pets';
 @Component({
   selector: 'app-clientes-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ProntuarioResumoComponent],
   templateUrl: './clientes-funcionario.component.html',
   styleUrl: './clientes-funcionario.component.css'
 })
@@ -39,6 +42,7 @@ export class ClientesFuncionarioComponent implements OnInit {
   modalPetAberto = false;
   clienteSelecionado: any = null;
   historicoConsultas: any[] = [];
+  prontuarioAberto: number | null = null; // consulta com o prontuário expandido no histórico
 
   searchTerm = '';
   statusFiltro = 'Todos';
@@ -77,7 +81,8 @@ export class ClientesFuncionarioComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private prontuarios: ProntuarioService
   ) {}
 
   ngOnInit(): void {
@@ -100,7 +105,7 @@ export class ClientesFuncionarioComponent implements OnInit {
     this.http.get<any>(`${environment.apiUrl}/funcionario/consultas`, { withCredentials: true }).subscribe({
       next: (res) => {
         const lista = res?.consultas || res || [];
-        this.consultasExistentes = Array.isArray(lista) ? lista : [];
+        this.consultasExistentes = cancelarVencidas(Array.isArray(lista) ? lista : []);
       },
       error: (err) => console.error('Erro ao carregar consultas para as cotas:', err)
     });
@@ -426,6 +431,7 @@ export class ClientesFuncionarioComponent implements OnInit {
   statusConsultaPill(status: string): string {
     const st = String(status || '').toLowerCase();
     if (st.includes('final')) return 'pill-ok';
+    if (st.includes('cancel')) return 'pill-danger';
     if (st.includes('andamento') || st.includes('endamento')) return 'pill-info';
     if (st.includes('espera')) return 'pill-warn';
     return 'pill-muted';
@@ -434,6 +440,7 @@ export class ClientesFuncionarioComponent implements OnInit {
   statusConsultaRotulo(status: string): string {
     const st = String(status || '').toLowerCase();
     if (st.includes('final')) return 'Finalizada';
+    if (st.includes('cancel')) return 'Cancelada';
     if (st.includes('andamento') || st.includes('endamento')) return 'Em atendimento';
     if (st.includes('espera')) return 'Em espera';
     return status || 'Agendada';
@@ -453,7 +460,7 @@ export class ClientesFuncionarioComponent implements OnInit {
           this.carregandoHistorico = false;
           const todas = res.consultas || res.Consultas || res || [];
 
-          this.historicoConsultas = (Array.isArray(todas) ? todas : []).filter((c: any) => {
+          this.historicoConsultas = cancelarVencidas(Array.isArray(todas) ? todas : []).filter((c: any) => {
             if (!c) return false;
             const nomeDoPetDaConsulta = c.pet && typeof c.pet === 'object' ? c.pet.nome : c.pet;
             const nomeAlternativo = c.nome_pet || c.pet_nome || '';
@@ -475,6 +482,36 @@ export class ClientesFuncionarioComponent implements OnInit {
     this.modalDetalhesAberto = false;
     this.clienteSelecionado = null;
     this.historicoConsultas = [];
+    this.prontuarioAberto = null;
+  }
+
+  // ---------- Prontuário ----------
+
+  /** Prontuário escrito pelo veterinário para uma consulta do histórico */
+  prontuarioDaConsulta(consulta: any): Prontuario | null {
+    const p = this.prontuarios.obter(consulta?.id_consulta ?? consulta?.id);
+    return this.prontuarios.temRegistro(p) ? p : null;
+  }
+
+  alternarProntuario(consulta: any): void {
+    const id = consulta?.id_consulta ?? consulta?.id;
+    this.prontuarioAberto = this.prontuarioAberto === id ? null : id;
+  }
+
+  prontuarioEstaAberto(consulta: any): boolean {
+    return this.prontuarioAberto !== null && this.prontuarioAberto === (consulta?.id_consulta ?? consulta?.id);
+  }
+
+  /** Todos os prontuários do pet, do mais recente para o mais antigo */
+  prontuariosDoPet(pet: any): Prontuario[] {
+    if (!pet) return [];
+    return this.prontuarios.listarDoPet(pet.nome, pet.id_pet ?? pet.id ?? null)
+      .filter(p => this.prontuarios.temRegistro(p));
+  }
+
+  dataDoProntuario(p: Prontuario): string {
+    const [ano, mes, dia] = (p.data || '').split('-');
+    return dia ? `${dia}/${mes}/${ano}${p.hora ? ' · ' + p.hora : ''}` : '';
   }
 
   // ---------- Agendamento ----------

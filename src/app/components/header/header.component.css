@@ -36,7 +36,7 @@
 
 .header-top {
   min-height: 80px;
-  padding: 0 6%;
+  padding: 0 var(--margem-site);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -398,7 +398,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 6%;
+  padding: 0 var(--margem-site);
 }
 
 .cat-link {
@@ -551,7 +551,7 @@
 @media (max-width: 1180px) {
   .header-top,
   .catbar {
-    padding: 0 4%;
+    padding: 0 var(--margem-site);
   }
 
   .logo img {
@@ -573,7 +573,7 @@
 @media (max-width: 900px) {
   .header-top {
     min-height: 0;
-    padding: 12px 20px;
+    padding: 12px var(--margem-site);
     flex-wrap: wrap;
     gap: 12px;
   }

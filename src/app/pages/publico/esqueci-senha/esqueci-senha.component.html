@@ -52,7 +52,7 @@
             <label for="email">E-mail</label>
             <div class="input-box">
               <span class="ms input-icon">mail</span>
-              <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" [(ngModel)]="email" (ngModelChange)="erro = ''">
+              <input maxlength="100" type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" [(ngModel)]="email" (ngModelChange)="erro = ''">
             </div>
           </div>
 

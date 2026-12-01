@@ -59,16 +59,16 @@
             <label for="nome">Nome</label>
             <div class="input-box">
               <span class="ms input-icon">person</span>
-              <input type="text" id="nome" name="nome" placeholder="João" autocomplete="given-name"
-                [(ngModel)]="nome" />
+              <input maxlength="50" type="text" id="nome" name="nome" placeholder="João" autocomplete="given-name"
+                appSoLetras [(ngModel)]="nome" />
             </div>
           </div>
 
           <div class="form-group">
             <label for="sobrenome">Sobrenome</label>
             <div class="input-box">
-              <input type="text" id="sobrenome" name="sobrenome" placeholder="Silva" autocomplete="family-name"
-                [(ngModel)]="sobrenome" />
+              <input maxlength="50" type="text" id="sobrenome" name="sobrenome" placeholder="Silva" autocomplete="family-name"
+                appSoLetras [(ngModel)]="sobrenome" />
             </div>
           </div>
 
@@ -116,7 +116,7 @@
             <label for="email">E-mail</label>
             <div class="input-box">
               <span class="ms input-icon">mail</span>
-              <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email"
+              <input maxlength="100" type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email"
                 [(ngModel)]="email" />
             </div>
           </div>
@@ -125,7 +125,7 @@
             <label for="senha">Senha</label>
             <div class="input-box">
               <span class="ms input-icon">lock</span>
-              <input [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha"
+              <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha"
                 placeholder="Crie uma senha" autocomplete="new-password" [(ngModel)]="senha" />
               <button type="button" class="eye-btn" (click)="alternarSenha()"
                 [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">

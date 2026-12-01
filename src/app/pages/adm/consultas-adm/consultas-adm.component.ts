@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
 
 interface ConsultaAdm {
   id_consulta: number;
@@ -67,7 +68,7 @@ export class ConsultasAdmComponent implements OnInit {
           const vetenariosSet = new Set<string>();
           const agora = new Date();
 
-          this.consultas = res.consultas.map((c: any) => {
+          this.consultas = cancelarVencidas(res.consultas).map((c: any) => {
             const nomeVet = c.funcionario ? `Dr(a). ${c.funcionario.nome} ${c.funcionario.sobrenome || ''}`.trim() : 'Não atribuído';
             vetenariosSet.add(nomeVet);
 
@@ -162,7 +163,7 @@ export class ConsultasAdmComponent implements OnInit {
   get consultasAgendadas(): ConsultaAdm[] {
     const hojeZero = this.inicioDoDia(new Date());
     return this.consultas
-      .filter((c: ConsultaAdm) => c.dataObj >= hojeZero && c.status !== 'Finalizada')
+      .filter((c: ConsultaAdm) => c.dataObj >= hojeZero && c.status !== 'Finalizada' && c.status !== 'Cancelada')
       .sort((a, b) => a.dataObj.getTime() - b.dataObj.getTime() || (a.hora || '').localeCompare(b.hora || ''));
   }
 
@@ -234,7 +235,8 @@ export class ConsultasAdmComponent implements OnInit {
     { valor: 'Todos', rotulo: 'Todas' },
     { valor: 'Pendente', rotulo: 'Pendentes' },
     { valor: 'Em andamento', rotulo: 'Em andamento' },
-    { valor: 'Finalizada', rotulo: 'Finalizadas' }
+    { valor: 'Finalizada', rotulo: 'Finalizadas' },
+    { valor: 'Cancelada', rotulo: 'Canceladas' }
   ];
 
   get totalEmAndamento(): number {
@@ -360,6 +362,7 @@ export class ConsultasAdmComponent implements OnInit {
     if (st === 'EM_ESPERA' || st === 'EM ESPERA') return 'Pendente';
     if (st === 'EM_ANDAMENTO' || st === 'EM_ENDAMENTO' || st === 'EM ANDAMENTO') return 'Em andamento';
     if (st === 'FINALIZADO' || st === 'FINALIZADA') return 'Finalizada';
+    if (st.startsWith('CANCEL')) return 'Cancelada';
     return status;
   }
 }

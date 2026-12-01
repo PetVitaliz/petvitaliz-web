@@ -39,10 +39,10 @@
       <div class="contato-form-row">
         <label>
           Nome Completo
-          <input
+          <input maxlength="50"
             type="text"
             name="nome"
-            [(ngModel)]="contato.nome"
+            appSoLetras [(ngModel)]="contato.nome"
             placeholder="Como devemos te chamar?"
             required
           />
@@ -50,7 +50,7 @@
 
         <label>
           E-mail
-          <input
+          <input maxlength="100"
             type="email"
             name="email"
             [(ngModel)]="contato.email"
@@ -72,7 +72,7 @@
 
       <label>
         Mensagem
-        <textarea
+        <textarea maxlength="500"
           name="mensagem"
           [(ngModel)]="contato.mensagem"
           placeholder="Conte-nos como podemos ajudar você e seu pet..."

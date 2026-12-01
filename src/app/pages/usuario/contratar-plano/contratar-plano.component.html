@@ -132,18 +132,18 @@
             <div class="card form-cartao">
               <label class="campo inteiro">Número do cartão
                 <span class="com-bandeira">
-                  <input inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" [(ngModel)]="cartao.numero" (ngModelChange)="mascararNumero()" />
+                  <input maxlength="19" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" [(ngModel)]="cartao.numero" (ngModelChange)="mascararNumero()" />
                   @if (bandeira) { <span class="bandeira">{{ bandeira }}</span> }
                 </span>
               </label>
               <label class="campo inteiro">Nome impresso no cartão
-                <input autocomplete="cc-name" placeholder="Como está no cartão" [(ngModel)]="cartao.nome" />
+                <input maxlength="50" autocomplete="cc-name" placeholder="Como está no cartão" appSoLetras [(ngModel)]="cartao.nome" />
               </label>
               <label class="campo">Validade
-                <input inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" [(ngModel)]="cartao.validade" (ngModelChange)="mascararValidade()" />
+                <input maxlength="5" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" [(ngModel)]="cartao.validade" (ngModelChange)="mascararValidade()" />
               </label>
               <label class="campo">CVV
-                <input inputmode="numeric" autocomplete="cc-csc" placeholder="123" [(ngModel)]="cartao.cvv" (ngModelChange)="mascararCvv()" />
+                <input maxlength="4" inputmode="numeric" autocomplete="cc-csc" placeholder="123" [(ngModel)]="cartao.cvv" (ngModelChange)="mascararCvv()" />
               </label>
               <label class="lembrar inteiro"><input type="checkbox" [(ngModel)]="salvarCartao" /> Salvar cartão em Formas de pagamento</label>
             </div>

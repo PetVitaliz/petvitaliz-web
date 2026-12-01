@@ -84,18 +84,18 @@
     <div class="cartao">
       <label class="inteiro">Número do cartão
         <span class="com-bandeira">
-          <input inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" [(ngModel)]="cartao.numero" (ngModelChange)="mascararNumero()" />
+          <input maxlength="19" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" [(ngModel)]="cartao.numero" (ngModelChange)="mascararNumero()" />
           @if (bandeira) { <span class="bandeira">{{ bandeira }}</span> }
         </span>
       </label>
       <label class="inteiro">Nome impresso no cartão
-        <input autocomplete="cc-name" placeholder="Como está no cartão" [(ngModel)]="cartao.nome" />
+        <input maxlength="50" autocomplete="cc-name" placeholder="Como está no cartão" appSoLetras [(ngModel)]="cartao.nome" />
       </label>
       <label>Validade
-        <input inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" [(ngModel)]="cartao.validade" (ngModelChange)="mascararValidade()" />
+        <input maxlength="5" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" [(ngModel)]="cartao.validade" (ngModelChange)="mascararValidade()" />
       </label>
       <label>CVV
-        <input inputmode="numeric" autocomplete="cc-csc" placeholder="123" [(ngModel)]="cartao.cvv" (ngModelChange)="mascararCvv()" />
+        <input maxlength="4" inputmode="numeric" autocomplete="cc-csc" placeholder="123" [(ngModel)]="cartao.cvv" (ngModelChange)="mascararCvv()" />
       </label>
     </div>
   } @else {

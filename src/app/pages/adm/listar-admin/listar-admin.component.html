@@ -54,7 +54,7 @@
   <section class="toolbar">
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" placeholder="Buscar por nome, e-mail ou ID" [(ngModel)]="termoBusca" (ngModelChange)="paginaAtual = 1">
+      <input maxlength="60" type="text" placeholder="Buscar por nome, e-mail ou ID" [(ngModel)]="termoBusca" (ngModelChange)="paginaAtual = 1">
       <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="termoBusca = ''; paginaAtual = 1" aria-label="Limpar busca">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -185,22 +185,22 @@
       <div class="form-grid">
         <div class="campo">
           <label>Nome</label>
-          <input type="text" [(ngModel)]="adminEditando.nome" placeholder="Ex: marcos_lima" [disabled]="salvando">
+          <input maxlength="50" type="text" [(ngModel)]="adminEditando.nome" placeholder="Ex: marcos_lima" [disabled]="salvando">
         </div>
 
         <div class="campo">
           <label>E-mail corporativo</label>
-          <input type="email" [(ngModel)]="adminEditando.email" placeholder="marcos@petvitaliz.com" [disabled]="salvando">
+          <input maxlength="100" type="email" [(ngModel)]="adminEditando.email" placeholder="marcos@petvitaliz.com" [disabled]="salvando">
         </div>
 
         <div class="campo span-2" *ngIf="isNovoAdmin">
           <label>Senha de acesso</label>
-          <input type="password" [(ngModel)]="adminEditando.senha" placeholder="Mínimo de 6 caracteres" [disabled]="salvando">
+          <input maxlength="64" type="password" [(ngModel)]="adminEditando.senha" placeholder="Mínimo de 6 caracteres" [disabled]="salvando">
         </div>
 
         <div class="campo span-2">
           <label>Cargo administrativo</label>
-          <input type="text" [(ngModel)]="adminEditando.cargo" placeholder="Ex: TI / Gerência" [disabled]="salvando">
+          <input maxlength="50" type="text" [(ngModel)]="adminEditando.cargo" placeholder="Ex: TI / Gerência" [disabled]="salvando">
         </div>
 
         <div class="campo">

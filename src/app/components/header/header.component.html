@@ -58,7 +58,7 @@
 
     <form class="busca" role="search" (ngSubmit)="buscar()" (focusout)="fecharSugestoes()">
 
-      <input type="search" name="busca" placeholder="O que seu pet precisa?" autocomplete="off"
+      <input maxlength="60" type="search" name="busca" placeholder="O que seu pet precisa?" autocomplete="off"
         aria-label="Buscar no site" role="combobox" aria-controls="sugestoes-busca"
         [attr.aria-expanded]="sugestoesVisiveis && sugestoesFiltradas.length > 0"
         [attr.aria-activedescendant]="indiceAtivo >= 0 ? 'sugestao-' + indiceAtivo : null"

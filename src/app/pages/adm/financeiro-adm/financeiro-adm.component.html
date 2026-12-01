@@ -148,7 +148,7 @@
 
         <label class="search search-sm">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" placeholder="Buscar transação" [(ngModel)]="busca">
+          <input maxlength="60" type="text" placeholder="Buscar transação" [(ngModel)]="busca">
         </label>
       </div>
 
@@ -252,7 +252,7 @@
       <div class="form-grid">
         <div class="campo span-2">
           <label>Descrição</label>
-          <input type="text" [(ngModel)]="novaTransacao.descricao" placeholder="Ex: Consulta clínica - Luna">
+          <input maxlength="100" type="text" [(ngModel)]="novaTransacao.descricao" placeholder="Ex: Consulta clínica - Luna">
         </div>
 
         <div class="campo">
@@ -262,12 +262,12 @@
 
         <div class="campo">
           <label>Valor (R$)</label>
-          <input type="number" [(ngModel)]="novaTransacao.valor">
+          <input appSoNumeros [maxDigitos]="7" type="number" min="0" [(ngModel)]="novaTransacao.valor">
         </div>
 
         <div class="campo span-2">
           <label>Cliente / fornecedor</label>
-          <input type="text" [(ngModel)]="novaTransacao.cliente">
+          <input maxlength="50" type="text" appSoLetras [(ngModel)]="novaTransacao.cliente">
         </div>
 
         <div class="campo">

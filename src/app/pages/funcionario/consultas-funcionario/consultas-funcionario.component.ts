@@ -1,17 +1,34 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
+import { MSG_PALAVRAO, temPalavrao } from '../../../core/utils/palavroes';
+import { PREFIXO_SERVICO, ServiceId, getService, servicoDaConsulta } from '../../../core/plan-coverage';
+import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
+import { SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
+import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
+import { IconePetComponent } from '../../../components/icone-pet/icone-pet.component';
 
 export interface ConsultaFuncionario {
   id: number;
+  idPet: number | null;
+  servicoId: ServiceId;
+  observacoesApi: string;
   hora: string;
   hora_fim: string;
   pet: string;
   especie: string;
   idade: string;
+  sexo: string;
+  peso: string;
+  raca: string;
+  nascimento: string;
+  sobrePet: string;
   tutor: string;
+  tutorEmail: string;
+  tutorTelefone: string;
   motivo: string;
   status: string;
   data: string;
@@ -26,7 +43,7 @@ type Periodo = 'hoje' | 'proximas' | 'todas';
 @Component({
   selector: 'app-consultas-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SoNumerosDirective, ProntuarioResumoComponent, IconePetComponent],
   templateUrl: './consultas-funcionario.component.html',
   styleUrl: './consultas-funcionario.component.css'
 })
@@ -43,23 +60,54 @@ export class ConsultasFuncionarioComponent implements OnInit {
     { valor: 'EM ESPERA', rotulo: 'Em espera' },
     { valor: 'EM ATENDIMENTO', rotulo: 'Em atendimento' },
     { valor: 'ATRASADO', rotulo: 'Atrasadas' },
-    { valor: 'FINALIZADO', rotulo: 'Finalizadas' }
+    { valor: 'FINALIZADO', rotulo: 'Finalizadas' },
+    { valor: 'CANCELADO', rotulo: 'Canceladas' }
   ];
 
   paginaAtual = 1;
   itensPorPagina = 8;
 
   consultas: ConsultaFuncionario[] = [];
-  consultaSelecionada: ConsultaFuncionario | null = null;
 
   carregando = true;
   salvando = false;
-  modalDetalhesAberto = false;
   erroMensagem = '';
+
+  // Prontuário
+  modalProntuarioAberto = false;
+  abaProntuario: 'ficha' | 'historico' | 'consulta' = 'ficha';
+  prontuarioForm: Prontuario | null = null;
+  consultaDoProntuario: ConsultaFuncionario | null = null;
+  avisoProntuario = '';
+  erroProntuario = '';
+
+  // Antecipar atendimento (iniciar antes do horário marcado)
+  consultaParaAntecipar: ConsultaFuncionario | null = null;
+  consultaParaCancelar: ConsultaFuncionario | null = null;
+
+  // Motivo obrigatório para antecipar, reagendar ou cancelar (vai para o prontuário)
+  motivoAcao = '';
+  erroMotivo = '';
+  private motivoAntecipacao = '';
+  mensagemOk = '';
+
+  // Reagendar
+  consultaParaReagendar: ConsultaFuncionario | null = null;
+  reagData = '';
+  reagHora = '';
+  reagIndisponiveis: string[] = [];
+  reagErro = '';
+  reagSalvando = false;
+  readonly horariosDoDia = this.gerarHorarios();
+
+  // Menu de três pontinhos (fica fixo na tela para não ser cortado pela tabela)
+  menuAcoesId: number | null = null;
+  menuAcoesPos = { top: 0, left: 0 };
+  private antecipando = false;
 
   private readonly hojeStr = this.formatarDataISO(new Date());
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private prontuarios: ProntuarioService) {}
 
   ngOnInit(): void {
     this.carregarConsultasDoBanco();
@@ -72,7 +120,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
       next: (res) => {
         this.carregando = false;
         if (res && res.consultas) {
-          this.consultas = res.consultas.map((c: any) => {
+          this.consultas = cancelarVencidas(res.consultas).map((c: any) => {
             const statusMapeado = this.normalizarStatus(c.status);
             const expirado = this.verificarSeExpirou(c.data_consulta, c.hora_fim);
 
@@ -83,13 +131,23 @@ export class ConsultasFuncionarioComponent implements OnInit {
 
             return {
               id: c.id_consulta,
+              idPet: c.pet?.id_pet ?? c.id_pet ?? null,
+              servicoId: servicoDaConsulta(c),
+              observacoesApi: c.observacoes || '',
               hora: c.hora_inicio,
               hora_fim: c.hora_fim,
               pet: c.pet?.nome || 'Paciente',
               especie: c.pet?.especie || 'Pet',
               idade: c.pet?.idade ? `${c.pet.idade} ano(s)` : 'Não informada',
+              sexo: this.sexoRotulo(c.pet?.sexo),
+              peso: c.pet?.peso ? `${c.pet.peso} kg` : '',
+              raca: c.pet?.raca || c.pet?.outra_especie || '',
+              nascimento: c.pet?.data_nascimento ? String(c.pet.data_nascimento).split('T')[0] : '',
+              sobrePet: c.pet?.observacoes || c.pet?.bio || '',
+              tutorEmail: c.pet?.usuario?.email || '',
+              tutorTelefone: c.pet?.usuario?.telefone || '',
               tutor: c.pet?.usuario ? `${c.pet.usuario.nome} ${c.pet.usuario.sobrenome || ''}`.trim() : 'Não informado',
-              motivo: 'Atendimento Clínico',
+              motivo: getService(servicoDaConsulta(c))?.nome || 'Atendimento clínico',
               status: statusFinal,
               data: c.data_consulta ? c.data_consulta.split('T')[0] : '',
               tipo: this.definirTipoStatus(statusMapeado),
@@ -99,9 +157,9 @@ export class ConsultasFuncionarioComponent implements OnInit {
             } as ConsultaFuncionario;
           });
 
-          // Mantém a ficha aberta atualizada depois de mudar o status
-          if (this.consultaSelecionada) {
-            this.consultaSelecionada = this.consultas.find(c => c.id === this.consultaSelecionada!.id) || null;
+          // Mantém o prontuário aberto atualizado depois de mudar o status
+          if (this.consultaDoProntuario) {
+            this.consultaDoProntuario = this.consultas.find(c => c.id === this.consultaDoProntuario!.id) || this.consultaDoProntuario;
           }
         }
       },
@@ -155,7 +213,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
 
       let matchPeriodo = true;
       if (this.periodo === 'hoje') matchPeriodo = c.data === this.hojeStr;
-      if (this.periodo === 'proximas') matchPeriodo = c.data >= this.hojeStr && c.status !== 'FINALIZADO';
+      if (this.periodo === 'proximas') matchPeriodo = c.data >= this.hojeStr && c.status !== 'FINALIZADO' && c.status !== 'CANCELADO';
 
       return matchBusca && matchData && matchPeriodo;
     });
@@ -225,25 +283,402 @@ export class ConsultasFuncionarioComponent implements OnInit {
 
   // ---------- Ações ----------
 
-  alterarStatus(consulta: ConsultaFuncionario, statusDestino: string): void {
+  alterarStatus(consulta: ConsultaFuncionario, statusDestino: string, aoConcluir?: () => void): void {
     this.erroMensagem = '';
     let statusBanco = 'em_espera';
     if (statusDestino === 'EM ATENDIMENTO') statusBanco = 'em_andamento';
     if (statusDestino === 'FINALIZADO') statusBanco = 'finalizado';
+    if (statusDestino === 'CANCELADO') statusBanco = 'cancelado';
 
     this.salvando = true;
     this.http.put(`${environment.apiUrl}/funcionario/consultas/atualizar/${consulta.id}`, { novoStatus: statusBanco }, { withCredentials: true })
       .subscribe({
         next: () => {
           this.salvando = false;
+          aoConcluir?.();
+          if (this.antecipando && statusDestino === 'EM ATENDIMENTO') {
+            this.registrarAntecipacao(consulta);
+          }
+          this.antecipando = false;
           this.carregarConsultasDoBanco();
+          // Ao iniciar, já abre o prontuário para o veterinário ir anotando
+          if (statusDestino === 'EM ATENDIMENTO') {
+            this.abrirProntuario({ ...consulta, status: 'EM ATENDIMENTO' });
+          }
+          if (statusDestino === 'FINALIZADO') {
+            this.fecharProntuario();
+          }
         },
         error: (err) => {
           this.salvando = false;
           this.erroMensagem = err.error?.mensagem || 'Fora da janela de alteração permitida.';
-          this.modalDetalhesAberto = false;
+          if (this.antecipando) {
+            this.erroMensagem = `Não foi possível antecipar: ${this.erroMensagem}`;
+          }
+          this.antecipando = false;
+          // Se veio do prontuário, mostra o erro lá (o prontuário já ficou salvo)
+          if (this.modalProntuarioAberto) {
+            this.erroProntuario = `${this.erroMensagem} O prontuário foi salvo.`;
+          }
         }
       });
+  }
+
+  // ---------- Prontuário ----------
+
+  prontuarioDe(c: ConsultaFuncionario | null): Prontuario | null {
+    return c ? this.prontuarios.obter(c.id) : null;
+  }
+
+  temProntuario(c: ConsultaFuncionario | null): boolean {
+    return this.prontuarios.temConteudo(this.prontuarioDe(c));
+  }
+
+  /** Prontuário só pode ser escrito depois de iniciar a consulta. */
+  podeEditarProntuario(c: ConsultaFuncionario | null): boolean {
+    return !!c && (c.status === 'EM ATENDIMENTO' || c.status === 'ATRASADO');
+  }
+
+  abrirProntuario(c: ConsultaFuncionario, aviso = ''): void {
+    this.consultaDoProntuario = c;
+    this.prontuarioForm = { ...(this.prontuarioDe(c) || this.prontuarios.novo({
+      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora
+    })) };
+    this.avisoProntuario = aviso;
+    this.erroProntuario = '';
+    // Consulta em andamento abre direto na aba da consulta; as outras abrem na ficha do pet
+    this.abaProntuario = this.podeEditarProntuario(c) ? 'consulta' : 'ficha';
+    this.modalProntuarioAberto = true;
+  }
+
+  fecharProntuario(): void {
+    this.modalProntuarioAberto = false;
+    this.prontuarioForm = null;
+    this.consultaDoProntuario = null;
+    this.avisoProntuario = '';
+    this.erroProntuario = '';
+  }
+
+  salvarProntuario(concluir = false): void {
+    const c = this.consultaDoProntuario;
+    if (!this.prontuarioForm || !c) {
+      return;
+    }
+    if (!this.prontuarios.temConteudo(this.prontuarioForm)) {
+      this.abaProntuario = 'consulta';
+      this.erroProntuario = 'Escreva pelo menos o que foi feito na consulta.';
+      return;
+    }
+    this.prontuarios.salvar(this.prontuarioForm);
+    this.erroProntuario = '';
+    if (concluir) {
+      this.alterarStatus(c, 'FINALIZADO');
+    } else {
+      this.fecharProntuario();
+    }
+  }
+
+  // ---------- Iniciar / antecipar ----------
+
+  /** Em espera e ainda antes do horário (hoje ou outro dia): só dá para antecipar. */
+  ehAntecipacao(c: ConsultaFuncionario | null): boolean {
+    return !!c && c.status === 'EM ESPERA' && !c.podeIniciar;
+  }
+
+  /** Já chegou o horário: botão Iniciar normal. */
+  podeIniciarAgora(c: ConsultaFuncionario | null): boolean {
+    return !!c && c.status === 'EM ESPERA' && c.podeIniciar;
+  }
+
+  quandoMarcada(c: ConsultaFuncionario): string {
+    return c.data === this.hojeStr ? `hoje às ${c.hora}` : `${this.formatarData(c.data)} às ${c.hora}`;
+  }
+
+  /** Antecipou: o prontuário passa a ter o dia e o horário reais do atendimento. */
+  private registrarAntecipacao(c: ConsultaFuncionario): void {
+    const agora = new Date();
+    const hora = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+    const base = this.prontuarioDe(c) || this.prontuarios.novo({
+      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora
+    });
+    const atualizado = this.prontuarios.salvar({
+      ...base,
+      antecipadaDe: base.antecipadaDe || `${c.data} ${c.hora}`,
+      data: this.hojeStr,
+      hora
+    });
+    this.prontuarios.registrarOcorrencia(atualizado, {
+      tipo: 'antecipada',
+      motivo: this.motivoAntecipacao,
+      detalhe: `Era ${this.quandoMarcada(c)} · iniciada hoje às ${hora}`
+    });
+    this.motivoAntecipacao = '';
+    this.mensagemOk = `Consulta de ${c.pet} antecipada para hoje às ${hora}.`;
+  }
+
+  /** Grava uma ação com motivo no prontuário da consulta. */
+  private registrarNoProntuario(c: ConsultaFuncionario, tipo: 'reagendada' | 'cancelada', motivo: string, detalhe: string): void {
+    const base = this.prontuarioDe(c) || this.prontuarios.novo({
+      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora
+    });
+    this.prontuarios.registrarOcorrencia(base, { tipo, motivo, detalhe });
+  }
+
+  /** Confere o motivo digitado. Devolve o texto limpo ou null (e mostra o erro). */
+  private motivoValido(): string | null {
+    const texto = this.motivoAcao.trim();
+    if (texto.length < 5) {
+      this.erroMotivo = 'Explique o motivo (pelo menos 5 caracteres).';
+      return null;
+    }
+    if (temPalavrao(texto)) {
+      this.erroMotivo = MSG_PALAVRAO;
+      return null;
+    }
+    this.erroMotivo = '';
+    return texto;
+  }
+
+  /** Tem anotação clínica ou ação registrada (antecipada, reagendada, cancelada)? */
+  temRegistro(c: ConsultaFuncionario | null): boolean {
+    return this.prontuarios.temRegistro(this.prontuarioDe(c));
+  }
+
+  /** Dia e hora reais (se foi antecipada, vale o que está no prontuário). */
+  dataReal(c: ConsultaFuncionario): string {
+    const p = this.prontuarioDe(c);
+    return p?.antecipadaDe ? p.data : c.data;
+  }
+
+  horaReal(c: ConsultaFuncionario): string {
+    const p = this.prontuarioDe(c);
+    return p?.antecipadaDe ? p.hora : c.hora;
+  }
+
+  foiAntecipada(c: ConsultaFuncionario): boolean {
+    return !!this.prontuarioDe(c)?.antecipadaDe;
+  }
+
+  // ---------- Reagendar ----------
+
+  pedirReagendamento(c: ConsultaFuncionario): void {
+    this.menuAcoesId = null;
+    this.consultaParaReagendar = c;
+    this.reagData = '';
+    this.reagHora = '';
+    this.reagIndisponiveis = [];
+    this.reagErro = '';
+    this.motivoAcao = '';
+    this.erroMotivo = '';
+  }
+
+  fecharReagendamento(): void {
+    if (this.reagSalvando) return;
+    this.consultaParaReagendar = null;
+  }
+
+  escolherDataReagendamento(data: string): void {
+    this.reagData = data;
+    this.reagHora = '';
+    this.reagErro = '';
+    this.reagIndisponiveis = [];
+    const c = this.consultaParaReagendar;
+    if (!c || !data) return;
+    const servico = getService(c.servicoId)?.servicoApi || 'veterinario';
+    this.http.get<any>(`${environment.apiUrl}/funcionario/agendamento/horarios`, {
+      params: { servico, data }, withCredentials: true
+    }).subscribe({
+      next: (res) => {
+        if (this.reagData !== data) return;
+        this.reagIndisponiveis = res?.profissionais === 0 ? [...this.horariosDoDia] : (res?.indisponiveis || []);
+      },
+      error: () => { this.reagIndisponiveis = []; }
+    });
+  }
+
+  horarioReagIndisponivel(hora: string): boolean {
+    if (!this.reagData) return true;
+    if (this.reagIndisponiveis.includes(hora)) return true;
+    // Hoje: não deixa escolher horário que já passou
+    if (this.reagData === this.hojeStr) {
+      const agora = new Date();
+      const [h, m] = hora.split(':').map(Number);
+      return h * 60 + m <= agora.getHours() * 60 + agora.getMinutes();
+    }
+    return false;
+  }
+
+  get hojeIso(): string { return this.hojeStr; }
+
+  confirmarReagendamento(): void {
+    const c = this.consultaParaReagendar;
+    if (!c) return;
+    if (!this.reagData || !this.reagHora) {
+      this.reagErro = 'Escolha o novo dia e o horário.';
+      return;
+    }
+    if (this.reagData === c.data && this.reagHora === c.hora) {
+      this.reagErro = 'Escolha um dia ou horário diferente do atual.';
+      return;
+    }
+    if (c.idPet == null) {
+      this.reagErro = 'A consulta veio sem o identificador do pet (id_pet). Não dá para reagendar.';
+      return;
+    }
+    const motivo = this.motivoValido();
+    if (!motivo) return;
+    const novoDia = this.formatarData(this.reagData);
+    const novaHora = this.reagHora;
+
+    const servico = getService(c.servicoId);
+    const obsOriginal = c.observacoesApi && c.observacoesApi.startsWith(PREFIXO_SERVICO)
+      ? c.observacoesApi
+      : `${PREFIXO_SERVICO}${servico.nome}.${c.observacoesApi ? ' ' + c.observacoesApi : ''}`;
+    const payload = {
+      servico: servico.servicoApi,
+      tipo_servico: servico.id,
+      id_pet: c.idPet,
+      data_consulta: this.reagData,
+      hora_inicio: this.reagHora,
+      observacoes: `${obsOriginal} Reagendada de ${this.formatarData(c.data)} ${c.hora}. Motivo: ${motivo}`.slice(0, 500)
+    };
+
+    this.reagSalvando = true;
+    this.reagErro = '';
+    // 1) cria a consulta no novo horário  2) cancela a antiga
+    this.http.post<any>(`${environment.apiUrl}/funcionario/agendamento`, payload, { withCredentials: true }).subscribe({
+      next: () => {
+        this.registrarNoProntuario(c, 'reagendada', motivo, `De ${this.quandoMarcada(c)} para ${novoDia} às ${novaHora}`);
+        this.http.put(`${environment.apiUrl}/funcionario/consultas/atualizar/${c.id}`, { novoStatus: 'cancelado' }, { withCredentials: true }).subscribe({
+          next: () => this.terminarReagendamento(`Consulta de ${c.pet} reagendada para ${this.formatarData(this.reagData)} às ${this.reagHora}.`),
+          error: (err) => {
+            this.terminarReagendamento('');
+            this.erroMensagem = `A nova consulta foi marcada, mas a antiga (${this.formatarData(c.data)} ${c.hora}) não pôde ser cancelada: `
+              + (err.error?.mensagem || 'tente cancelar pelo menu ⋮.');
+          }
+        });
+      },
+      error: (err) => {
+        this.reagSalvando = false;
+        this.reagErro = err.error?.mensagem || 'Não foi possível marcar o novo horário.';
+        if (err.status === 409) this.escolherDataReagendamento(this.reagData);
+      }
+    });
+  }
+
+  private terminarReagendamento(mensagem: string): void {
+    this.reagSalvando = false;
+    this.consultaParaReagendar = null;
+    this.mensagemOk = mensagem;
+    this.carregarConsultasDoBanco();
+  }
+
+  private gerarHorarios(): string[] {
+    const lista: string[] = [];
+    for (let min = 8 * 60; min <= 20 * 60; min += 30) {
+      lista.push(`${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`);
+    }
+    return lista;
+  }
+
+  // ---------- Menu de ações (⋮) ----------
+
+  temMenuAcoes(c: ConsultaFuncionario): boolean {
+    return c.status === 'EM ESPERA';
+  }
+
+  abrirMenuAcoes(c: ConsultaFuncionario, evento: MouseEvent): void {
+    evento.stopPropagation();
+    if (this.menuAcoesId === c.id) {
+      this.menuAcoesId = null;
+      return;
+    }
+    const r = (evento.currentTarget as HTMLElement).getBoundingClientRect();
+    const largura = 220;
+    const alturaMenu = 150;
+    const cabeEmbaixo = r.bottom + 6 + alturaMenu < window.innerHeight;
+    this.menuAcoesPos = {
+      top: cabeEmbaixo ? r.bottom + 6 : r.top - 6 - alturaMenu,
+      left: Math.max(8, r.right - largura)
+    };
+    this.menuAcoesId = c.id;
+  }
+
+  @HostListener('document:click')
+  @HostListener('window:resize')
+  @HostListener('window:scroll')
+  fecharMenuAcoes(): void {
+    this.menuAcoesId = null;
+  }
+
+  @HostListener('document:keydown.escape')
+  aoApertarEsc(): void {
+    this.menuAcoesId = null;
+  }
+
+  get consultaDoMenu(): ConsultaFuncionario | null {
+    return this.consultas.find(c => c.id === this.menuAcoesId) || null;
+  }
+
+  // ---------- Cancelar ----------
+
+  pedirCancelamento(c: ConsultaFuncionario): void {
+    this.menuAcoesId = null;
+    this.motivoAcao = '';
+    this.erroMotivo = '';
+    this.consultaParaCancelar = c;
+  }
+
+  confirmarCancelamento(): void {
+    const c = this.consultaParaCancelar;
+    if (!c) return;
+    const motivo = this.motivoValido();
+    if (!motivo) return;
+    this.consultaParaCancelar = null;
+    this.alterarStatus(c, 'CANCELADO', () => {
+      this.registrarNoProntuario(c, 'cancelada', motivo, `Estava marcada para ${this.quandoMarcada(c)}`);
+      this.mensagemOk = `Consulta de ${c.pet} cancelada.`;
+    });
+  }
+
+  voltarCancelamento(): void {
+    this.consultaParaCancelar = null;
+  }
+
+  /** Iniciar no horário vai direto; antes do horário pede confirmação. */
+  pedirInicio(c: ConsultaFuncionario): void {
+    this.menuAcoesId = null;
+    if (this.ehAntecipacao(c)) {
+      this.motivoAcao = '';
+      this.erroMotivo = '';
+      this.consultaParaAntecipar = c;
+      return;
+    }
+    this.alterarStatus(c, 'EM ATENDIMENTO');
+  }
+
+  confirmarAntecipacao(): void {
+    const c = this.consultaParaAntecipar;
+    if (!c) return;
+    const motivo = this.motivoValido();
+    if (!motivo) return;
+    this.consultaParaAntecipar = null;
+    this.motivoAntecipacao = motivo;
+    this.antecipando = true;
+    this.alterarStatus(c, 'EM ATENDIMENTO');
+  }
+
+  cancelarAntecipacao(): void {
+    this.consultaParaAntecipar = null;
+  }
+
+  /** Concluir exige o prontuário preenchido. */
+  concluir(c: ConsultaFuncionario): void {
+    if (!this.temProntuario(c)) {
+      this.abrirProntuario(c, 'Preencha o prontuário antes de concluir a consulta.');
+      return;
+    }
+    this.alterarStatus(c, 'FINALIZADO');
   }
 
   // ---------- Apresentação ----------
@@ -258,6 +693,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
       case 'ATRASADO': return 'pill-danger';
       case 'EM ATENDIMENTO': return 'pill-info';
       case 'EM ESPERA': return 'pill-warn';
+      case 'CANCELADO': return 'pill-danger';
       default: return 'pill-muted';
     }
   }
@@ -268,6 +704,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
       case 'EM ATENDIMENTO': return 'Em atendimento';
       case 'ATRASADO': return 'Atrasada';
       case 'FINALIZADO': return 'Finalizada';
+      case 'CANCELADO': return 'Cancelada';
       default: return status.charAt(0) + status.slice(1).toLowerCase();
     }
   }
@@ -283,6 +720,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
     const st = status.trim().toUpperCase();
     if (st === 'EM_ESPERA') return 'EM ESPERA';
     if (st === 'EM_ANDAMENTO' || st === 'EM_ENDAMENTO' || st === 'EM ANDAMENTO') return 'EM ATENDIMENTO';
+    if (st.startsWith('CANCEL')) return 'CANCELADO';
     return st;
   }
 
@@ -296,6 +734,77 @@ export class ConsultasFuncionarioComponent implements OnInit {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  abrirDetalhes(consulta: ConsultaFuncionario): void { this.consultaSelecionada = consulta; this.modalDetalhesAberto = true; }
-  fecharDetalhes(): void { this.modalDetalhesAberto = false; }
+  /** Todas as consultas do mesmo pet (menos a aberta), da mais recente para a mais antiga */
+  historicoDoPet(c: ConsultaFuncionario | null): ConsultaFuncionario[] {
+    if (!c) return [];
+    const mesmoPet = (o: ConsultaFuncionario) =>
+      (c.idPet != null && o.idPet === c.idPet) ||
+      (c.idPet == null && o.pet === c.pet && o.tutor === c.tutor);
+    return this.consultas
+      .filter(o => o.id !== c.id && mesmoPet(o))
+      .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora));
+  }
+
+  /** Linha curta do cabeçalho: espécie · idade · tutor */
+  resumoPet(c: ConsultaFuncionario): string {
+    const idade = this.idadePelaData(c.nascimento) || (c.idade !== 'Não informada' ? c.idade : '');
+    return [this.capitalizar(c.especie), idade, `Tutor: ${c.tutor}`].filter(Boolean).join(' · ');
+  }
+
+  /** Dados do pet para a ficha (só o que estiver preenchido) */
+  dadosPet(c: ConsultaFuncionario): { rotulo: string; valor: string }[] {
+    const idade = this.idadePelaData(c.nascimento) || (c.idade !== 'Não informada' ? c.idade : '');
+    return [
+      { rotulo: 'Espécie', valor: this.capitalizar(c.especie) },
+      { rotulo: 'Raça', valor: c.raca },
+      { rotulo: 'Sexo', valor: c.sexo },
+      { rotulo: 'Idade', valor: idade },
+      { rotulo: 'Nascimento', valor: c.nascimento ? this.formatarData(c.nascimento) : '' },
+      { rotulo: 'Peso', valor: c.peso },
+      { rotulo: 'Último peso', valor: this.ultimoPeso(c) },
+      { rotulo: 'Consultas', valor: String(this.historicoDoPet(c).length + 1) }
+    ].filter(d => !!d.valor);
+  }
+
+  diaDoMes(data: string): string {
+    return data ? data.split('-')[2] : '';
+  }
+
+  mesAbreviado(data: string): string {
+    const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+    const [ano, mes] = (data || '').split('-');
+    return mes ? `${meses[Number(mes) - 1]} ${ano}` : '';
+  }
+
+  private capitalizar(t: string): string {
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+  }
+
+  /** Peso anotado na consulta mais recente que tem peso */
+  ultimoPeso(c: ConsultaFuncionario): string {
+    const todas = [c, ...this.historicoDoPet(c)]
+      .map(o => this.prontuarioDe(o))
+      .filter((p): p is Prontuario => !!p && !!p.peso)
+      .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora));
+    return todas.length ? `${todas[0].peso} kg (${this.formatarData(todas[0].data)})` : '';
+  }
+
+  idadePelaData(iso: string): string {
+    if (!iso) return '';
+    const nasc = new Date(`${iso}T00:00:00`);
+    if (isNaN(nasc.getTime())) return '';
+    const hoje = new Date();
+    let meses = (hoje.getFullYear() - nasc.getFullYear()) * 12 + (hoje.getMonth() - nasc.getMonth());
+    if (hoje.getDate() < nasc.getDate()) meses--;
+    if (meses < 12) return `${Math.max(meses, 0)} ${meses === 1 ? 'mês' : 'meses'}`;
+    const anos = Math.floor(meses / 12);
+    return `${anos} ${anos === 1 ? 'ano' : 'anos'}`;
+  }
+
+  private sexoRotulo(sexo: any): string {
+    const s = String(sexo || '').trim().toLowerCase();
+    if (s === 'm' || s.startsWith('mac')) return 'Macho';
+    if (s === 'f' || s.startsWith('fem')) return 'Fêmea';
+    return '';
+  }
 }

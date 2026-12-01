@@ -14,3 +14,9 @@ html, body {
 /* Chat do Vitalino aberto: esconde o botão do VLibras, que ficaria por cima da janela */
 body.chat-vitalino-aberto [vw],
 body.chat-vitalino-aberto #vlibras-access-wrapper { display: none !important; }
+
+/* Margem lateral do site: o conteúdo vai do logo até o botão Entrar/Cadastrar.
+   Header, banners e seções da home usam este mesmo valor. */
+:root { --margem-site: 6%; }
+@media (max-width: 1180px) { :root { --margem-site: 4%; } }
+@media (max-width: 900px)  { :root { --margem-site: 20px; } }

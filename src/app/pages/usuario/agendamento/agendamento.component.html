@@ -83,7 +83,7 @@
       <!-- Etapa 2: serviço -->
       @if (etapaAtual === 2 && petSelecionado && planoAtual) {
         <div class="resumo-plano" [style.--cor]="coresPlanos[planoAtual]">
-          <span class="ponto"><span class="ms">workspace_premium</span></span>
+          <span class="ponto"><svg class="ico-coroa" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
           <span><strong>{{ nomesPlanos[planoAtual] }}</strong> de {{ petSelecionado.nome }}</span>
           <a routerLink="/user/meu-plano">Ver cobertura</a>
         </div>
@@ -139,7 +139,7 @@
         }
 
         <label class="obs">Observações ou sintomas <span class="opcional">(opcional)</span>
-          <textarea rows="3" [(ngModel)]="observacoes" [disabled]="carregando"
+          <textarea maxlength="500" rows="3" [(ngModel)]="observacoes" [disabled]="carregando"
             placeholder="Ex.: está tossindo há dois dias, tem a pele sensível…"></textarea>
         </label>
       }
@@ -211,6 +211,18 @@
                 <small>{{ formatarData(c.data_consulta) }} · {{ c.hora_inicio }}</small>
               </span>
               <span class="status" [attr.data-status]="c.status">{{ formatarStatus(c.status) }}</span>
+              @if (prontuarioDa(c); as pr) {
+                <button type="button" class="ver-pront" [attr.aria-expanded]="prontuarioAberto === c.id_consulta" (click)="alternarProntuario(c)">
+                  <span class="ms">description</span>
+                  {{ prontuarioAberto === c.id_consulta ? 'Ocultar prontuário' : 'Ver prontuário' }}
+                </button>
+                <button type="button" class="ver-pront pdf" (click)="baixarPdf(c, pr)">
+                  <span class="ms">download</span> PDF
+                </button>
+                @if (prontuarioAberto === c.id_consulta) {
+                  <div class="item-pront"><app-prontuario-resumo [prontuario]="pr" [paraTutor]="true"></app-prontuario-resumo></div>
+                }
+              }
             </li>
           }
         </ul>

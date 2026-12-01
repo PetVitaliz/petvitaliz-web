@@ -40,8 +40,8 @@
     <form class="col col-form" (ngSubmit)="enviarMensagem()">
       <h3>Envie uma mensagem</h3>
       <div class="linha">
-        <input type="text" name="nome" [(ngModel)]="contato.dados.nome" placeholder="Nome" autocomplete="name" aria-label="Nome" />
-        <input type="email" name="email" [(ngModel)]="contato.dados.email" placeholder="E-mail" autocomplete="email" aria-label="E-mail" />
+        <input maxlength="50" type="text" name="nome" appSoLetras [(ngModel)]="contato.dados.nome" placeholder="Nome" autocomplete="name" aria-label="Nome" />
+        <input maxlength="100" type="email" name="email" [(ngModel)]="contato.dados.email" placeholder="E-mail" autocomplete="email" aria-label="E-mail" />
       </div>
       <span class="select-box">
         <select name="assunto" [(ngModel)]="contato.dados.assunto" aria-label="Assunto">
@@ -51,7 +51,7 @@
         </select>
         <span class="ms">expand_more</span>
       </span>
-      <textarea name="mensagem" rows="3" [(ngModel)]="contato.dados.mensagem" placeholder="Como podemos ajudar você e seu pet?" aria-label="Mensagem"></textarea>
+      <textarea maxlength="500" name="mensagem" rows="3" [(ngModel)]="contato.dados.mensagem" placeholder="Como podemos ajudar você e seu pet?" aria-label="Mensagem"></textarea>
 
       @if (avisoContato) {
         <p class="aviso"><span class="ms">info</span><span>{{ avisoContato }} <a routerLink="/login">Entrar</a></span></p>

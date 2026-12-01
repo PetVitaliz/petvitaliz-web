@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -35,7 +36,7 @@ type Aviso = {
 @Component({
   selector: 'app-minha-conta',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent],
+  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent, SoLetrasDirective],
   templateUrl: './minha-conta.component.html',
   styleUrl: './minha-conta.component.css'
 })

@@ -75,12 +75,12 @@
       <div class="form-grid" *ngIf="!carregando">
         <div class="campo">
           <label for="perfil-nome">Nome</label>
-          <input id="perfil-nome" type="text" [(ngModel)]="dadosTemp.nome" [readonly]="!editando">
+          <input maxlength="50" id="perfil-nome" type="text" appSoLetras [(ngModel)]="dadosTemp.nome" [readonly]="!editando">
         </div>
 
         <div class="campo">
           <label for="perfil-sobrenome">Sobrenome</label>
-          <input id="perfil-sobrenome" type="text" [(ngModel)]="dadosTemp.sobrenome" [readonly]="!editando">
+          <input maxlength="50" id="perfil-sobrenome" type="text" appSoLetras [(ngModel)]="dadosTemp.sobrenome" [readonly]="!editando">
         </div>
 
         <div class="campo">
@@ -91,13 +91,13 @@
 
         <div class="campo">
           <label for="perfil-telefone">Telefone</label>
-          <input id="perfil-telefone" type="text" [(ngModel)]="dadosTemp.telefone" [readonly]="!editando"
+          <input maxlength="15" id="perfil-telefone" type="text" [(ngModel)]="dadosTemp.telefone" [readonly]="!editando"
             appDataMask="phone" placeholder="(00) 00000-0000">
         </div>
 
         <div class="campo">
           <label for="perfil-nascimento">Data de nascimento</label>
-          <input id="perfil-nascimento" type="text" [(ngModel)]="dadosTemp.nascimento" [readonly]="!editando"
+          <input maxlength="10" id="perfil-nascimento" type="text" [(ngModel)]="dadosTemp.nascimento" [readonly]="!editando"
             appDataMask="date" placeholder="DD/MM/AAAA">
           <small>Fica salva apenas neste navegador.</small>
         </div>

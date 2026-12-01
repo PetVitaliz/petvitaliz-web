@@ -6,6 +6,10 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
+import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
+import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
+import { baixarProntuarioPdf } from '../../../core/utils/prontuario-pdf';
 import { IconePetComponent } from '../../../components/icone-pet/icone-pet.component';
 import { lerPlanosDoCliente } from '../../../core/utils/planos-resposta';
 import {
@@ -46,7 +50,7 @@ const IMAGENS: Record<ServiceId, string> = {
 @Component({
   selector: 'app-agendamento',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent],
+  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent, ProntuarioResumoComponent],
   templateUrl: './agendamento.component.html',
   styleUrl: './agendamento.component.css'
 })
@@ -84,7 +88,9 @@ export class AgendamentoComponent implements OnInit {
   private petDaUrl: number | null = null;
   private servicoDaUrl: string | null = null;
 
-  constructor(private http: HttpClient, private router: Router, private route: ActivatedRoute) {
+  prontuarioAberto: number | null = null;
+
+  constructor(private http: HttpClient, private router: Router, private route: ActivatedRoute, private prontuarios: ProntuarioService) {
     this.gerarGradeHorarios();
   }
 
@@ -134,7 +140,7 @@ export class AgendamentoComponent implements OnInit {
   }
 
   private lerConsultas(resposta: any): void {
-    this.consultas = (resposta?.consultas || []).map((c: any) => ({
+    this.consultas = cancelarVencidas(resposta?.consultas || []).map((c: any) => ({
       id_consulta: c.id_consulta,
       id_pet: c.id_pet ?? c.pet?.id_pet ?? null,
       nome_pet: c.pet?.nome || 'Seu pet',
@@ -408,6 +414,25 @@ export class AgendamentoComponent implements OnInit {
     return this.consultas
       .filter((c) => c.status.includes('finaliz') || c.status.includes('cancel'))
       .sort((a, b) => (b.data_consulta + b.hora_inicio).localeCompare(a.data_consulta + a.hora_inicio));
+  }
+
+  /** Anotações do veterinário (e motivos de antecipação/reagendamento/cancelamento) */
+  prontuarioDa(c: Consulta): Prontuario | null {
+    const p = this.prontuarios.obter(c.id_consulta);
+    return this.prontuarios.temRegistro(p) ? p : null;
+  }
+
+  baixarPdf(c: Consulta, p: Prontuario): void {
+    let tutor = '';
+    try {
+      const u = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
+      tutor = `${u?.nome || ''} ${u?.sobrenome || ''}`.trim();
+    } catch { /* sem dados salvos */ }
+    baixarProntuarioPdf({ nome: c.nome_pet, tutor }, [p]);
+  }
+
+  alternarProntuario(c: Consulta): void {
+    this.prontuarioAberto = this.prontuarioAberto === c.id_consulta ? null : c.id_consulta;
   }
 
   nomeServico(id: ServiceId): string {

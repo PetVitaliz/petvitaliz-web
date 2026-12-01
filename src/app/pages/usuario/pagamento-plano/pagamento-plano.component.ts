@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { DataMaskDirective } from './data-mask.directive';
 @Component({
   selector: 'app-pagamento-plano',
   standalone: true,
-  imports: [CommonModule, FormsModule, DataMaskDirective],
+  imports: [CommonModule, FormsModule, DataMaskDirective, SoLetrasDirective],
   templateUrl: './pagamento-plano.component.html',
   styleUrl: './pagamento-plano.component.css'
 })
