@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -5,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-consultas-agendadas',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './consultas-agendadas.component.html',
   styleUrl: './consultas-agendadas.component.css'
 })

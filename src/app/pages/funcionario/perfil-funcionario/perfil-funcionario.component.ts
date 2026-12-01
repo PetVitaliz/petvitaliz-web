@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { DataMaskDirective } from './data-mask.directive';
 @Component({
   selector: 'app-perfil-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, DataMaskDirective],
+  imports: [CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective],
   templateUrl: './perfil-funcionario.component.html',
   styleUrl: './perfil-funcionario.component.css'
 })

@@ -45,7 +45,7 @@
 
           <div class="field full">
             <label>Nome do Pet</label>
-            <input type="text" placeholder="Ex: Maximus Aurelius" [(ngModel)]="nomePet">
+            <input maxlength="30" type="text" placeholder="Ex: Maximus Aurelius" appSoLetras [(ngModel)]="nomePet">
           </div>
 
           <div class="field">
@@ -61,7 +61,7 @@
 
           <div class="field" *ngIf="especie === 'Outro'">
             <label>Qual a espécie?</label>
-            <input type="text" placeholder="Ex: Porquinho da índia" [(ngModel)]="outraEspecie">
+            <input maxlength="40" type="text" placeholder="Ex: Porquinho da índia" appSoLetras [(ngModel)]="outraEspecie">
           </div>
 
           <div class="field">
@@ -95,7 +95,7 @@
           <div class="field">
             <label>Peso (kg)</label>
             <div class="weight-field">
-              <input type="number" placeholder="0.0" [(ngModel)]="peso">
+              <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="0.0" [(ngModel)]="peso">
               <span>KG</span>
             </div>
           </div>

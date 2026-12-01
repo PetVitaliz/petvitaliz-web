@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -5,7 +6,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-contato',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './contato.component.html',
   styleUrl: './contato.component.css'
 })

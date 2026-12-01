@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +20,7 @@ interface Funcionario {
 @Component({
   selector: 'app-equipe-funcionarios',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './equipe-funcionarios.component.html',
   styleUrl: './equipe-funcionarios.component.css'
 })

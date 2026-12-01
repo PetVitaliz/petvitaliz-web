@@ -1,3 +1,4 @@
+import { SoLetrasDirective, SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -5,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-financeiro-adm',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SoLetrasDirective, SoNumerosDirective],
   templateUrl: './financeiro-adm.component.html',
   styleUrl: './financeiro-adm.component.css'
 })

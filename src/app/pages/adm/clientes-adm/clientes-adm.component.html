@@ -70,7 +70,7 @@
   <section class="toolbar">
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" placeholder="Buscar por tutor, pet ou telefone" [(ngModel)]="busca" (input)="aplicarFiltros()">
+      <input maxlength="60" type="text" placeholder="Buscar por tutor, pet ou telefone" [(ngModel)]="busca" (input)="aplicarFiltros()">
       <button *ngIf="busca" type="button" class="clear-btn" (click)="busca = ''; aplicarFiltros()" aria-label="Limpar busca">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -231,17 +231,17 @@
       <div class="form-grid">
         <div class="campo">
           <label>Nome do pet</label>
-          <input type="text" [(ngModel)]="novoCliente.nome">
+          <input maxlength="50" type="text" appSoLetras [(ngModel)]="novoCliente.nome">
         </div>
 
         <div class="campo">
           <label>Raça</label>
-          <input type="text" [(ngModel)]="novoCliente.pet">
+          <input maxlength="30" type="text" appSoLetras [(ngModel)]="novoCliente.pet">
         </div>
 
         <div class="campo">
           <label>Idade</label>
-          <input type="text" [(ngModel)]="novoCliente.idade">
+          <input maxlength="15" type="text" [(ngModel)]="novoCliente.idade">
         </div>
 
         <div class="campo">
@@ -254,12 +254,12 @@
 
         <div class="campo">
           <label>Tutor</label>
-          <input type="text" [(ngModel)]="novoCliente.tutor" disabled>
+          <input maxlength="50" type="text" [(ngModel)]="novoCliente.tutor" disabled>
         </div>
 
         <div class="campo">
           <label>Telefone</label>
-          <input type="text" [(ngModel)]="novoCliente.telefone" disabled>
+          <input maxlength="15" type="text" [(ngModel)]="novoCliente.telefone" disabled>
         </div>
 
         <div class="campo span-2">
@@ -373,7 +373,7 @@
 
         <div class="campo span-2">
           <label>Observação</label>
-          <textarea [(ngModel)]="novaConsulta.observacao" placeholder="Informe detalhes importantes..."></textarea>
+          <textarea maxlength="500" [(ngModel)]="novaConsulta.observacao" placeholder="Informe detalhes importantes..."></textarea>
         </div>
       </div>
     </div>

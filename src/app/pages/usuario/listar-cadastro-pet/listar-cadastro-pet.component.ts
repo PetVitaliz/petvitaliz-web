@@ -1,9 +1,14 @@
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { SoLetrasDirective, SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
+import { Component, OnInit, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { mensagemDeErro } from '../../../core/utils/mensagem-erro';
+import { MSG_PALAVRAO, temPalavrao } from '../../../core/utils/palavroes';
+import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
+import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
+import { baixarProntuarioPdf } from '../../../core/utils/prontuario-pdf';
 import { formatarPreco, nomeDoPlano } from '../../../core/utils/formato-plano';
 import { environment } from '../../../environments/environment';
 import { DataMaskDirective } from './data-mask.directive';
@@ -18,7 +23,7 @@ import { PagamentoPendenteComponent } from '../../../components/pagamento-penden
 @Component({
   selector: 'app-listar-cadastro-pet',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, DataMaskDirective, IconePetComponent, PlanoCheckoutComponent, PagamentoPendenteComponent, ExcluirPetComponent],
+  imports: [CommonModule, FormsModule, RouterModule, DataMaskDirective, IconePetComponent, PlanoCheckoutComponent, PagamentoPendenteComponent, ExcluirPetComponent, SoLetrasDirective, SoNumerosDirective, ProntuarioResumoComponent],
   templateUrl: './listar-cadastro-pet.component.html',
   styleUrl: './listar-cadastro-pet.component.css'
 })
@@ -69,6 +74,8 @@ export class ListarCadastroPetComponent implements OnInit {
   adora: string[] = [];
   bio = '';
   readonly limiteBio = 200;
+  readonly temPalavrao = temPalavrao;
+  readonly msgPalavrao = MSG_PALAVRAO;
   escolherPlano = false;
 
   readonly especies = [
@@ -121,6 +128,9 @@ export class ListarCadastroPetComponent implements OnInit {
       if (!this.dataPelaIdade(this.idadeAprox, this.unidadeIdade)) { this.exibirErro('Informe a idade aproximada do pet.'); return false; }
       if (this.peso === null || Number(this.peso) <= 0) { this.exibirErro('Informe o peso do pet.'); return false; }
     }
+    if (n === 3) {
+      if (temPalavrao(this.bio)) { this.exibirErro(MSG_PALAVRAO); return false; }
+    }
     return true;
   }
 
@@ -163,7 +173,78 @@ export class ListarCadastroPetComponent implements OnInit {
   erro = '';
   sucesso = '';
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(private http: HttpClient, private router: Router, private prontuarios: ProntuarioService) {}
+
+  // ---------- Prontuário (anotações do veterinário) ----------
+
+  prontuarioAberto: number | null = null;
+  menuPetAberto = false;
+  prontuarioCompletoAberto = false;
+
+  alternarMenuPet(evento: MouseEvent): void {
+    evento.stopPropagation();
+    this.menuPetAberto = !this.menuPetAberto;
+  }
+
+  @HostListener('document:click')
+  @HostListener('document:keydown.escape')
+  fecharMenuPet(): void {
+    this.menuPetAberto = false;
+  }
+
+  abrirProntuarioCompleto(): void {
+    this.menuPetAberto = false;
+    this.prontuarioAberto = null;
+    this.prontuarioCompletoAberto = true;
+  }
+
+  fecharProntuarioCompleto(): void {
+    this.prontuarioCompletoAberto = false;
+  }
+
+  editarPeloMenu(): void {
+    this.menuPetAberto = false;
+    this.editarPet();
+  }
+
+  prontuariosDoPet(pet: any): Prontuario[] {
+    if (!pet) return [];
+    return this.prontuarios.listarDoPet(pet.nome, pet.id_pet ?? null).filter(p => this.prontuarios.temRegistro(p));
+  }
+
+  baixarPdf(pet: any): void {
+    const lista = this.prontuariosDoPet(pet);
+    if (!lista.length) return;
+    let tutor = '';
+    try {
+      const u = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
+      tutor = `${u?.nome || ''} ${u?.sobrenome || ''}`.trim();
+    } catch { /* sem dados salvos */ }
+    baixarProntuarioPdf({
+      nome: pet.nome,
+      especie: this.especieTexto(pet),
+      sexo: this.sexoTexto(pet),
+      idade: this.obterIdadeExtenso(pet.data_nascimento),
+      peso: this.pesoTexto(pet),
+      tutor
+    }, lista);
+  }
+
+  alternarProntuario(id: number): void {
+    this.prontuarioAberto = this.prontuarioAberto === id ? null : id;
+  }
+
+  dataProntuario(p: Prontuario): string {
+    const [ano, mes, dia] = (p.data || '').split('-');
+    return dia ? `${dia}/${mes}/${ano}` : '';
+  }
+
+  tituloProntuario(p: Prontuario): string {
+    const ultima = p.ocorrencias?.[p.ocorrencias.length - 1];
+    if (ultima?.tipo === 'cancelada') return 'Consulta cancelada';
+    if (ultima?.tipo === 'reagendada' && !this.prontuarios.temConteudo(p)) return 'Consulta reagendada';
+    return (p.diagnostico || p.procedimentos || p.queixa || 'Atendimento').split('\n')[0];
+  }
 
   ngOnInit(): void {
     this.carregarDadosLocais();
@@ -436,16 +517,31 @@ export class ListarCadastroPetComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;
     const arquivo = input.files[0];
+    if (!this.fotoValida(arquivo, input)) return;
     this.fotoArquivo = arquivo;
     const reader = new FileReader();
     reader.onload = () => this.fotoPreview = reader.result;
     reader.readAsDataURL(arquivo);
   }
 
+  // Formatos aceitos pelo servidor: JPG, PNG e WEBP
+  private fotoValida(arquivo: File, input: HTMLInputElement): boolean {
+    const tipos = ['image/jpeg', 'image/png', 'image/webp'];
+    const extensao = /\.(jpe?g|png|webp)$/i.test(arquivo.name);
+    if (tipos.includes(arquivo.type) || (!arquivo.type && extensao)) {
+      this.erro = '';
+      return true;
+    }
+    input.value = '';
+    this.exibirErro('Formato de foto não aceito. Envie uma imagem JPG, PNG ou WEBP.');
+    return false;
+  }
+
   carregarFotoEdicao(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files || input.files.length === 0) return;
     const arquivo = input.files[0];
+    if (!this.fotoValida(arquivo, input)) return;
     this.fotoArquivoEdicao = arquivo;
     const reader = new FileReader();
     reader.onload = () => this.fotoPreviewEdicao = reader.result;
@@ -459,6 +555,7 @@ export class ListarCadastroPetComponent implements OnInit {
     // Confere as etapas anteriores e volta para a que tiver problema
     if (!this.validarEtapa(1)) { this.etapa = 1; return; }
     if (!this.validarEtapa(2)) { this.etapa = 2; return; }
+    if (!this.validarEtapa(3)) { this.etapa = 3; return; }
 
     // Com plano: confere plano e pagamento antes de cadastrar
     if (this.escolherPlano) {
@@ -625,6 +722,7 @@ export class ListarCadastroPetComponent implements OnInit {
   salvarEdicao(): void {
     this.erro = '';
     if (!this.petForm.nome?.trim()) return this.exibirErro('Informe o nome do pet.');
+    if (temPalavrao(this.petForm.observacoes)) return this.exibirErro(MSG_PALAVRAO);
     
     // Se a idade não mudou, mantém a data de nascimento que já estava salva
     const idadeIgual = `${this.petForm.idadeAprox} ${this.petForm.unidadeIdade}` === this.petForm.idadeOriginal;

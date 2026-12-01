@@ -57,19 +57,18 @@
 }
 
 /* Mostra só o símbolo (coração) da logo.png */
+/* Só o coração da marca (imagem própria, sem recorte) */
 .brand-logo {
   display: block;
   width: 30px;
-  height: 31px;
-  overflow: hidden;
+  height: 30px;
 }
 
 .brand-logo img {
   display: block;
-  height: 31px;
-  width: auto;
-  max-width: none;
-  margin-left: -1px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-text {

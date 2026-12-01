@@ -20,17 +20,17 @@
       <div class="form-box">
         <div class="field">
           <label>Nome Completo</label>
-          <input type="text" [(ngModel)]="nomeCompleto" readonly>
+          <input maxlength="100" type="text" [(ngModel)]="nomeCompleto" readonly>
         </div>
 
         <div class="field">
           <label>CPF</label>
-          <input type="text" [(ngModel)]="cpf" appDataMask="cpf" readonly>
+          <input maxlength="14" type="text" [(ngModel)]="cpf" appDataMask="cpf" readonly>
         </div>
 
         <div class="field full">
           <label>E-mail para confirmação</label>
-          <input type="email" placeholder="a@email.com" [(ngModel)]="email">
+          <input maxlength="100" type="email" placeholder="a@email.com" [(ngModel)]="email">
         </div>
       </div>
     </section>
@@ -44,12 +44,12 @@
       <div class="form-box">
         <div class="field full">
           <label>Número do Cartão</label>
-          <input type="text" placeholder="0000 0000 0000 0000" [(ngModel)]="numeroCartao" appDataMask="card">
+          <input maxlength="19" type="text" placeholder="0000 0000 0000 0000" [(ngModel)]="numeroCartao" appDataMask="card">
         </div>
 
         <div class="field">
           <label>Validade</label>
-          <input type="text" placeholder="MM/AA" [(ngModel)]="validade" appDataMask="expiry">
+          <input maxlength="5" type="text" placeholder="MM/AA" [(ngModel)]="validade" appDataMask="expiry">
         </div>
 
         <div class="field">
@@ -59,7 +59,7 @@
 
         <div class="field full">
           <label>Nome no Cartão</label>
-          <input type="text" placeholder="Como impresso no cartão" [(ngModel)]="nomeCartao">
+          <input maxlength="50" type="text" placeholder="Como impresso no cartão" appSoLetras [(ngModel)]="nomeCartao">
         </div>
 
         <div class="cards-row">

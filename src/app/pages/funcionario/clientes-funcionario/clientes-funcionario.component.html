@@ -92,7 +92,7 @@
   <section class="toolbar">
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text"
+      <input maxlength="60" type="text"
         [placeholder]="aba === 'pets' ? 'Buscar por pet, tutor, espécie ou raça' : 'Buscar por nome, CPF, telefone, e-mail ou pet'"
         [(ngModel)]="searchTerm" (input)="aoBuscar()">
       <button *ngIf="searchTerm" type="button" class="clear-btn" (click)="searchTerm = ''; aoBuscar()" aria-label="Limpar busca">
@@ -343,7 +343,16 @@
               <span>{{ formatarDataParaExibicao(consulta.data_consulta) }} · {{ consulta.hora_inicio || consulta.hora }}</span>
             </div>
             <p>{{ consulta.observacoes || consulta.motivo || 'Consulta de rotina' }}</p>
-            <span class="pill" [ngClass]="statusConsultaPill(consulta.status)"><i></i>{{ statusConsultaRotulo(consulta.status) }}</span>
+            <div class="timeline-rodape">
+              <span class="pill" [ngClass]="statusConsultaPill(consulta.status)"><i></i>{{ statusConsultaRotulo(consulta.status) }}</span>
+              <button type="button" class="link-prontuario" *ngIf="prontuarioDaConsulta(consulta)"
+                [attr.aria-expanded]="prontuarioEstaAberto(consulta)" (click)="alternarProntuario(consulta)">
+                {{ prontuarioEstaAberto(consulta) ? 'Ocultar prontuário' : 'Ver prontuário' }}
+              </button>
+            </div>
+            <div class="prontuario-box" *ngIf="prontuarioEstaAberto(consulta) && prontuarioDaConsulta(consulta) as pront">
+              <app-prontuario-resumo [prontuario]="pront"></app-prontuario-resumo>
+            </div>
           </li>
         </ul>
 
@@ -400,7 +409,16 @@
         </ul>
 
         <h3 class="secao">Prontuário</h3>
-        <p class="observacao">{{ petSelecionado.prontuario || 'Nenhuma anotação registrada.' }}</p>
+        <ul class="timeline" *ngIf="prontuariosDoPet(petSelecionado).length > 0">
+          <li *ngFor="let p of prontuariosDoPet(petSelecionado)">
+            <div class="timeline-topo">
+              <strong>Consulta</strong>
+              <span>{{ dataDoProntuario(p) }}</span>
+            </div>
+            <app-prontuario-resumo [prontuario]="p"></app-prontuario-resumo>
+          </li>
+        </ul>
+        <p class="observacao" *ngIf="prontuariosDoPet(petSelecionado).length === 0">{{ petSelecionado.prontuario || 'Nenhuma anotação registrada.' }}</p>
       </div>
 
       <div class="modal-foot">
@@ -514,7 +532,7 @@
 
               <div class="campo observacoes" *ngIf="horaSelecionada">
                 <label for="agendar-obs">Observações (opcional)</label>
-                <textarea id="agendar-obs" rows="3" [(ngModel)]="observacoesAgendamento"
+                <textarea maxlength="500" id="agendar-obs" rows="3" [(ngModel)]="observacoesAgendamento"
                   placeholder="Ex.: queixa do tutor, retorno, vacina específica..."></textarea>
               </div>
             </ng-container>

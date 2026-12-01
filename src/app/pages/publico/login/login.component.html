@@ -73,7 +73,7 @@
 
             <span class="ms input-icon">mail</span>
 
-            <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email"
+            <input maxlength="100" type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email"
               [(ngModel)]="email">
 
           </div>
@@ -104,7 +104,7 @@
 
             <span class="ms input-icon">lock</span>
 
-            <input [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" placeholder="Digite sua senha"
+            <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" placeholder="Digite sua senha"
               autocomplete="current-password" [(ngModel)]="senha">
 
             <button type="button" class="eye-btn" (click)="senhaVisivel = !senhaVisivel"

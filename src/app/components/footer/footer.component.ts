@@ -1,3 +1,4 @@
+import { SoLetrasDirective } from '../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +8,7 @@ import { ContatoRapidoService } from '../../core/services/contato-rapido.service
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, SoLetrasDirective],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })

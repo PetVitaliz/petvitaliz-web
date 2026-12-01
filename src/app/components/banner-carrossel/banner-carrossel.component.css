@@ -24,14 +24,13 @@
 
 .janela {
   position: relative;
-  max-width: 1280px;
-  margin: 0 auto;
   overflow: hidden;
 }
 
-/* Trilho: cada banner ocupa 88% e o próximo aparece cortado na lateral */
+/* Trilho: o banner atual vai do logo até o botão Entrar (mesma margem do header)
+   e os vizinhos aparecem cortados nas laterais */
 .trilho {
-  --largura: 88%;
+  --largura: calc(100% - 2 * var(--margem-site));
   --espaco: 16px;
   display: flex;
   gap: var(--espaco);
@@ -76,7 +75,7 @@
   flex: 1;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  min-height: 300px;
+  min-height: 440px;
   border-radius: 18px;
   overflow: hidden;
   background: var(--fundo);
@@ -116,7 +115,7 @@
 .texto {
   position: relative;
   z-index: 1;
-  padding: 28px 0 28px 48px;
+  padding: 44px 0 44px clamp(40px, 5vw, 80px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -124,8 +123,8 @@
 }
 
 .etiqueta {
-  margin: 0 0 6px;
-  font-size: 15px;
+  margin: 0 0 10px;
+  font-size: 17px;
   color: var(--suave);
 }
 
@@ -137,11 +136,11 @@
 }
 
 h2 {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   font-family: 'Fraunces', serif;
   font-weight: 900;
   font-variation-settings: 'SOFT' 100;
-  font-size: clamp(28px, 3.3vw, 44px);
+  font-size: clamp(30px, 3.8vw, 58px);
   line-height: 1.02;
 }
 
@@ -157,7 +156,7 @@ h2 span {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 16px;
+  margin: 0 0 22px;
   padding: 0;
   list-style: none;
 }
@@ -166,10 +165,10 @@ h2 span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border: 1.5px solid currentColor;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -182,14 +181,14 @@ h2 span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 42px;
-  padding: 0 18px;
+  height: 48px;
+  padding: 0 22px;
   border: none;
   border-radius: 10px;
   background: var(--botao);
   color: var(--botao-texto);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.2s ease;
@@ -204,8 +203,8 @@ h2 span {
 }
 
 .nota {
-  margin: 10px 0 0;
-  font-size: 11px;
+  margin: 12px 0 0;
+  font-size: 12px;
   color: var(--suave);
 }
 
@@ -292,8 +291,8 @@ h2 span {
   transform: scale(1.06);
 }
 
-.seta-esq { left: calc(6% - 22px); }
-.seta-dir { right: calc(6% - 22px); }
+.seta-esq { left: calc(var(--margem-site) - 22px); }
+.seta-dir { right: calc(var(--margem-site) - 22px); }
 
 .pontos {
   display: flex;
@@ -325,20 +324,20 @@ h2 span {
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 900px) {
-  .trilho { --largura: 90%; --espaco: 12px; }
-  .seta-esq { left: calc(5% - 20px); }
-  .seta-dir { right: calc(5% - 20px); }
+  .trilho { --espaco: 12px; }
+  .seta-esq { left: calc(var(--margem-site) - 20px); }
+  .seta-dir { right: calc(var(--margem-site) - 20px); }
   .seta { width: 42px; height: 42px; margin-top: -21px; }
 
-  .texto { padding: 20px 0 20px 28px; }
+  .texto { padding: 28px 0 28px 32px; }
   .checks li { font-size: 12px; padding: 4px 10px; }
-  .card { min-height: 260px; }
+  .card { min-height: 340px; }
 }
 
 /* Celular: foto em cima do texto */
 @media (max-width: 620px) {
   .carrossel { padding-top: 14px; }
-  .trilho { --largura: 92%; --espaco: 10px; }
+  .trilho { --espaco: 10px; }
   .slide { padding: 8px; border-radius: 22px; }
   .seta { display: none; }
 
@@ -350,7 +349,7 @@ h2 span {
 
   .foto {
     order: -1;
-    height: 170px;
+    height: 220px;
   }
 
   .circulo { height: 112%; top: 58%; }
@@ -360,7 +359,7 @@ h2 span {
   }
 
   .etiqueta { font-size: 14px; }
-  h2 { font-size: 26px; margin-bottom: 10px; }
+  h2 { font-size: 28px; margin-bottom: 12px; }
   .checks { margin-bottom: 14px; }
   .nota { display: none; }
   .botao { width: 100%; justify-content: center; }

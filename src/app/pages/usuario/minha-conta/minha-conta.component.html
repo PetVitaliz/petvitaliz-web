@@ -124,9 +124,9 @@
             </dl>
           } @else {
             <form class="form form-dados" (ngSubmit)="salvarDados()">
-              <label>Nome<input name="nome" [(ngModel)]="edicao.nome" required autocomplete="given-name" /></label>
-              <label>Sobrenome<input name="sobrenome" [(ngModel)]="edicao.sobrenome" autocomplete="family-name" /></label>
-              <label>Telefone<input name="telefone" [ngModel]="edicao.telefone" (ngModelChange)="edicao.telefone = mascaraTelefone($event)" inputmode="tel" placeholder="(11) 91234-5678" autocomplete="tel" /></label>
+              <label>Nome<input maxlength="50" name="nome" appSoLetras [(ngModel)]="edicao.nome" required autocomplete="given-name" /></label>
+              <label>Sobrenome<input maxlength="50" name="sobrenome" appSoLetras [(ngModel)]="edicao.sobrenome" autocomplete="family-name" /></label>
+              <label>Telefone<input maxlength="15" name="telefone" [ngModel]="edicao.telefone" (ngModelChange)="edicao.telefone = mascaraTelefone($event)" inputmode="tel" placeholder="(11) 91234-5678" autocomplete="tel" /></label>
               <label>Data de nascimento<input name="nascimento" type="date" [(ngModel)]="edicao.nascimento" [max]="hojeIso" /></label>
               <label class="travado">E-mail<input [value]="perfil.email" disabled /></label>
               <label class="travado">CPF<input [value]="perfil.cpf" disabled /></label>
@@ -186,19 +186,19 @@
           <form class="card form" (ngSubmit)="adicionarCartao()">
             <h2>Adicionar cartão</h2>
             <label>Número do cartão
-              <input name="numero" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"
+              <input maxlength="19" name="numero" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"
                 [(ngModel)]="novo.numero" (ngModelChange)="mascararNumero()" />
             </label>
             <label>Nome no cartão
-              <input name="nome" autocomplete="cc-name" placeholder="Como está impresso" [(ngModel)]="novo.nome" />
+              <input maxlength="50" name="nome" autocomplete="cc-name" placeholder="Como está impresso" appSoLetras [(ngModel)]="novo.nome" />
             </label>
             <div class="duas">
               <label>Validade
-                <input name="validade" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"
+                <input maxlength="5" name="validade" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA"
                   [(ngModel)]="novo.validade" (ngModelChange)="mascararValidade()" />
               </label>
               <label>CVV
-                <input name="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123"
+                <input maxlength="4" name="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="123"
                   [(ngModel)]="novo.cvv" (ngModelChange)="mascararCvv()" />
               </label>
             </div>

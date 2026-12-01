@@ -11,10 +11,9 @@ interface Pergunta {
 }
 
 /**
- * E-mail que recebe os relatos de problema.
- * TROQUE pelo e-mail real do suporte / administração da clínica.
+ * E-mail que recebe os relatos de problema (o mesmo do site e do rodapé).
  */
-const EMAIL_SUPORTE = 'suporte@petvitaliz.com';
+const EMAIL_SUPORTE = 'equipepetvitaliz@gmail.com';
 
 @Component({
   selector: 'app-ajuda-funcionario',

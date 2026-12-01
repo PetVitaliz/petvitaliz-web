@@ -87,9 +87,24 @@
               <h2>{{ petSelecionado.nome }}</h2>
               <p>{{ especieTexto(petSelecionado) }} · {{ sexoTexto(petSelecionado) }} · {{ obterIdadeExtenso(petSelecionado.data_nascimento) }}</p>
             </div>
-            <button type="button" class="btn btn-contorno" (click)="editarPet()">
-              <span class="ms">edit</span> Editar
-            </button>
+            <div class="menu-pet">
+              <button type="button" class="btn-mais" [class.aberto]="menuPetAberto" aria-label="Mais opções"
+                aria-haspopup="menu" [attr.aria-expanded]="menuPetAberto" (click)="alternarMenuPet($event)">
+                <span class="ms">more_vert</span>
+              </button>
+              @if (menuPetAberto) {
+                <div class="menu-pet-lista" role="menu" (click)="$event.stopPropagation()">
+                  <button type="button" role="menuitem" (click)="abrirProntuarioCompleto()">
+                    <span class="menu-icone azul"><span class="ms">description</span></span>
+                    <span class="menu-texto"><strong>Ver prontuário completo</strong><small>{{ prontuariosDoPet(petSelecionado).length }} {{ prontuariosDoPet(petSelecionado).length === 1 ? 'registro' : 'registros' }}</small></span>
+                  </button>
+                  <button type="button" role="menuitem" (click)="editarPeloMenu()">
+                    <span class="menu-icone roxo"><span class="ms">edit</span></span>
+                    <span class="menu-texto"><strong>Editar perfil do pet</strong><small>Nome, foto, peso e mais</small></span>
+                  </button>
+                </div>
+              }
+            </div>
           </div>
 
           @if (saidaDoPet(petSelecionado)) {
@@ -109,7 +124,7 @@
 
           @if (planoContratado) {
             <a class="plano-card" routerLink="/user/meu-plano">
-              <span class="plano-coroa" [attr.data-nivel]="nivelDoPlano(petSelecionado)"><span class="ms">workspace_premium</span></span>
+              <span class="plano-coroa" [attr.data-nivel]="nivelDoPlano(petSelecionado)"><svg class="ico-coroa" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
               <span class="plano-texto">
                 <strong>{{ planoContratado.nome }}</strong>
                 <small>{{ planoContratado.preco }}/mês{{ planoContratado.descricao ? ' · ' + planoContratado.descricao : '' }}</small>
@@ -214,7 +229,7 @@
         <!-- Etapa 1: identificação -->
         @if (etapa === 1) {
           <label class="foto-upload">
-            <input type="file" accept="image/*" (change)="carregarFoto($event)" #fileInput />
+            <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" (change)="carregarFoto($event)" #fileInput />
             @if (fotoPreview) {
               <img [src]="fotoPreview" alt="Foto do pet" />
             } @else {
@@ -222,11 +237,12 @@
             }
             <span class="camera"><span class="ms">photo_camera</span></span>
             <small>{{ fotoPreview ? 'Trocar foto' : 'Adicionar foto (opcional)' }}</small>
+            <span class="foto-formatos">Formatos aceitos: JPG, PNG ou WEBP</span>
           </label>
 
           <div class="campos">
             <label class="inteiro">Nome
-              <input type="text" placeholder="Ex.: Lua" maxlength="30" [(ngModel)]="nomePet" />
+              <input type="text" placeholder="Ex.: Lua" maxlength="30" appSoLetras [(ngModel)]="nomePet" />
             </label>
 
             <div class="campo inteiro">
@@ -241,12 +257,12 @@
 
             @if (especie === 'outro') {
               <label class="inteiro">Qual a espécie?
-                <input type="text" placeholder="Ex.: Porquinho-da-índia" [(ngModel)]="outraEspecie" />
+                <input maxlength="40" type="text" placeholder="Ex.: Porquinho-da-índia" appSoLetras [(ngModel)]="outraEspecie" />
               </label>
             }
 
             <label class="inteiro"><span>Raça <span class="opcional">(opcional)</span></span>
-              <input type="text" placeholder="Ex.: Golden Retriever ou SRD" [(ngModel)]="raca" />
+              <input maxlength="40" type="text" placeholder="Ex.: Golden Retriever ou SRD" appSoLetras [(ngModel)]="raca" />
             </label>
           </div>
         }
@@ -271,7 +287,7 @@
               <span class="idade">
                 <input id="idade-cadastro" type="text" inputmode="numeric" maxlength="2"
                   [placeholder]="unidadeIdade === 'anos' ? 'Ex.: 4' : 'Ex.: 6'"
-                  [ngModel]="idadeAprox" (ngModelChange)="idadeAprox = soNumeros($event)" />
+                  appSoNumeros [maxDigitos]="2" [(ngModel)]="idadeAprox" />
                 <span class="unidade" role="group" aria-label="Unidade da idade">
                   <button type="button" [class.ativo]="unidadeIdade === 'anos'" [attr.aria-pressed]="unidadeIdade === 'anos'" (click)="unidadeIdade = 'anos'">anos</button>
                   <button type="button" [class.ativo]="unidadeIdade === 'meses'" [attr.aria-pressed]="unidadeIdade === 'meses'" (click)="unidadeIdade = 'meses'">meses</button>
@@ -281,7 +297,7 @@
 
             <label class="inteiro">Peso
               <span class="com-unidade">
-                <input type="number" min="0.1" max="100" step="0.1" placeholder="Ex.: 28,5" [(ngModel)]="peso" />
+                <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="Ex.: 28.5" [(ngModel)]="peso" />
                 <span>kg</span>
               </span>
             </label>
@@ -332,7 +348,11 @@
 
           <div class="campos">
             <label class="inteiro">Algo mais?
-              <textarea rows="3" [maxlength]="limiteBio" placeholder="Ex.: tem medo de trovão, não gosta de banho…" [(ngModel)]="bio"></textarea>
+              <textarea rows="3" [maxlength]="limiteBio" placeholder="Ex.: tem medo de trovão, não gosta de banho…" [(ngModel)]="bio"
+                [class.invalido]="temPalavrao(bio)"></textarea>
+              @if (temPalavrao(bio)) {
+                <span class="aviso-campo"><span class="ms">block</span> {{ msgPalavrao }}</span>
+              }
               <span class="contador">{{ bio.length }}/{{ limiteBio }}</span>
             </label>
           </div>
@@ -378,6 +398,52 @@
     </div>
   }
 
+  <!-- ================= Janela: prontuário completo ================= -->
+  @if (prontuarioCompletoAberto && petSelecionado) {
+    <div class="janela-fundo" (click)="fecharProntuarioCompleto()">
+      <div class="janela janela-prontuario" role="dialog" aria-modal="true" aria-labelledby="titulo-prontuario" (click)="$event.stopPropagation()">
+
+        <div class="janela-topo">
+          <div>
+            <h2 id="titulo-prontuario">Prontuário de {{ petSelecionado.nome }}</h2>
+            <p class="pront-sub">{{ especieTexto(petSelecionado) }} · {{ sexoTexto(petSelecionado) }} · {{ obterIdadeExtenso(petSelecionado.data_nascimento) }} · {{ pesoTexto(petSelecionado) }}</p>
+          </div>
+          <button type="button" class="fechar" (click)="fecharProntuarioCompleto()" aria-label="Fechar"><span class="ms">close</span></button>
+        </div>
+
+        @if (prontuariosDoPet(petSelecionado).length) {
+          <ol class="linha-tempo">
+            @for (pr of prontuariosDoPet(petSelecionado); track pr.idConsulta) {
+              <li>
+                <span class="lt-ponto"></span>
+                <div class="lt-card">
+                  <div class="lt-topo">
+                    <strong>{{ dataProntuario(pr) }}{{ pr.hora ? ' · ' + pr.hora : '' }}</strong>
+                    @if (pr.veterinario) { <span>{{ pr.veterinario }}</span> }
+                  </div>
+                  <app-prontuario-resumo [prontuario]="pr" [paraTutor]="true"></app-prontuario-resumo>
+                </div>
+              </li>
+            }
+          </ol>
+        } @else {
+          <div class="pront-vazio-grande">
+            <span class="ms">description</span>
+            <strong>Nenhum registro ainda</strong>
+            <p>Depois de cada consulta, as anotações do veterinário aparecem aqui.</p>
+          </div>
+        }
+
+        <div class="janela-acoes">
+          <button type="button" class="btn btn-contorno" (click)="fecharProntuarioCompleto()">Fechar</button>
+          <button type="button" class="btn btn-azul" [disabled]="!prontuariosDoPet(petSelecionado).length" (click)="baixarPdf(petSelecionado)">
+            <span class="ms">download</span> Baixar PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
   <!-- ================= Janela: editar pet ================= -->
   @if (editando) {
     <div class="janela-fundo" (click)="cancelarEdicao()">
@@ -391,18 +457,19 @@
         @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ erro }}</p> }
 
         <label class="foto-upload">
-          <input type="file" accept="image/*" (change)="carregarFotoEdicao($event)" />
+          <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" (change)="carregarFotoEdicao($event)" />
           @if (fotoPreviewEdicao) {
             <img [src]="fotoPreviewEdicao" alt="Foto do pet" />
           } @else {
             <span class="ms">add_a_photo</span>
           }
           <small>Trocar foto</small>
+          <span class="foto-formatos">Formatos aceitos: JPG, PNG ou WEBP</span>
         </label>
 
         <div class="campos">
           <label class="inteiro">Nome do pet
-            <input type="text" [(ngModel)]="petForm.nome" />
+            <input appSoLetras type="text" maxlength="30" [(ngModel)]="petForm.nome" />
           </label>
 
           <label>Espécie
@@ -424,7 +491,7 @@
 
           @if (petForm.especie === 'outro') {
             <label class="inteiro">Qual a espécie?
-              <input type="text" [(ngModel)]="petForm.outra_especie" />
+              <input maxlength="40" type="text" appSoLetras [(ngModel)]="petForm.outra_especie" />
             </label>
           }
 
@@ -433,7 +500,7 @@
             <span class="idade">
               <input id="idade-edicao" type="text" inputmode="numeric" maxlength="2"
                 [placeholder]="petForm.unidadeIdade === 'meses' ? 'Ex.: 6' : 'Ex.: 4'"
-                [ngModel]="petForm.idadeAprox" (ngModelChange)="petForm.idadeAprox = soNumeros($event)" />
+                appSoNumeros [maxDigitos]="2" [(ngModel)]="petForm.idadeAprox" />
               <span class="unidade" role="group" aria-label="Unidade da idade">
                 <button type="button" [class.ativo]="petForm.unidadeIdade !== 'meses'" [attr.aria-pressed]="petForm.unidadeIdade !== 'meses'" (click)="petForm.unidadeIdade = 'anos'">anos</button>
                 <button type="button" [class.ativo]="petForm.unidadeIdade === 'meses'" [attr.aria-pressed]="petForm.unidadeIdade === 'meses'" (click)="petForm.unidadeIdade = 'meses'">meses</button>
@@ -443,7 +510,7 @@
 
           <label>Peso
             <span class="com-unidade">
-              <input type="number" min="0.1" max="100" step="0.1" [(ngModel)]="petForm.peso" />
+              <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="Ex.: 28.5" [(ngModel)]="petForm.peso" />
               <span>kg</span>
             </span>
           </label>
@@ -453,7 +520,11 @@
           }
 
           <label class="inteiro">Observações
-            <textarea rows="3" placeholder="Ex.: tem medo de trovão, não gosta de banho…" [(ngModel)]="petForm.observacoes"></textarea>
+            <textarea maxlength="200" rows="3" placeholder="Ex.: tem medo de trovão, não gosta de banho…" [(ngModel)]="petForm.observacoes"
+              [class.invalido]="temPalavrao(petForm.observacoes)"></textarea>
+            @if (temPalavrao(petForm.observacoes)) {
+              <span class="aviso-campo"><span class="ms">block</span> {{ msgPalavrao }}</span>
+            }
           </label>
         </div>
 

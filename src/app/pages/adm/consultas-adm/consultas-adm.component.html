@@ -98,7 +98,7 @@
       <section class="toolbar">
         <label class="search">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" placeholder="Buscar pet, tutor ou procedimento" [(ngModel)]="termoBusca" (input)="aplicarFiltros()">
+          <input maxlength="60" type="text" placeholder="Buscar pet, tutor ou procedimento" [(ngModel)]="termoBusca" (input)="aplicarFiltros()">
           <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="limparBusca()" aria-label="Limpar busca">
             <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>

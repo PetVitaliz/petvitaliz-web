@@ -50,7 +50,7 @@
           <label for="senha">Nova senha</label>
           <div class="input-box">
             <span class="ms input-icon">lock</span>
-            <input [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" placeholder="Digite sua nova senha"
+            <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" placeholder="Digite sua nova senha"
               autocomplete="new-password" [(ngModel)]="senha" (ngModelChange)="erro = ''">
             <button type="button" class="eye-btn" (click)="senhaVisivel = !senhaVisivel" [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
               <span class="ms">{{ senhaVisivel ? 'visibility_off' : 'visibility' }}</span>
@@ -67,7 +67,7 @@
           <label for="confirmarSenha">Confirmar nova senha</label>
           <div class="input-box">
             <span class="ms input-icon">lock</span>
-            <input [type]="confirmarVisivel ? 'text' : 'password'" id="confirmarSenha" name="confirmarSenha" placeholder="Repita a nova senha"
+            <input maxlength="64" [type]="confirmarVisivel ? 'text' : 'password'" id="confirmarSenha" name="confirmarSenha" placeholder="Repita a nova senha"
               autocomplete="new-password" [(ngModel)]="confirmarSenha" (ngModelChange)="erro = ''">
             <button type="button" class="eye-btn" (click)="confirmarVisivel = !confirmarVisivel" [attr.aria-label]="confirmarVisivel ? 'Ocultar senha' : 'Mostrar senha'">
               <span class="ms">{{ confirmarVisivel ? 'visibility_off' : 'visibility' }}</span>

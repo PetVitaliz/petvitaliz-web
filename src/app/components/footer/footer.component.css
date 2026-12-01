@@ -21,13 +21,12 @@
   scroll-margin-top: 120px;
 }
 
+/* Vai do logo até o botão Entrar, igual ao header e à home */
 .footer-conteudo {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 56px 24px 40px;
+  padding: 56px var(--margem-site) 40px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr 1.2fr 1.5fr;
-  gap: 40px;
+  gap: clamp(40px, 4vw, 88px);
 }
 
 h3 {
@@ -155,12 +154,28 @@ select option { color: #183B72; }
 .footer-base {
   border-top: 1px solid rgba(201, 214, 238, .18);
   text-align: center;
-  padding: 18px 24px 22px;
+  padding: 18px var(--margem-site) 22px;
   font-size: 13px;
   color: #9fb0d0;
 }
 
 .footer-base p { margin: 0; }
+
+/* Tela grande: textos e logo acompanham a largura maior */
+@media (min-width: 1600px) {
+  .footer-conteudo { padding-top: 72px; padding-bottom: 52px; }
+  h3 { font-size: 18px; margin-bottom: 22px; }
+  .footer-logo img { width: 210px; }
+  .tagline { font-size: 16px; max-width: 300px; }
+  .links button, .info li { font-size: 16px; }
+  .links li + li { margin-top: 14px; }
+  .info li + li { margin-top: 18px; }
+  .info .link-mapa { font-size: 14px; }
+  input, select, textarea { font-size: 15px; padding: 13px 16px; }
+  .col-form, .linha { gap: 12px; }
+  .btn-enviar { font-size: 15px; padding: 13px 30px; }
+  .footer-base { font-size: 14px; }
+}
 
 @media (max-width: 1080px) {
   .footer-conteudo { grid-template-columns: 1fr 1fr; }
@@ -168,7 +183,7 @@ select option { color: #183B72; }
 
 @media (max-width: 600px) {
   .footer { border-radius: 24px 24px 0 0; }
-  .footer-conteudo { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px 32px; }
+  .footer-conteudo { grid-template-columns: 1fr; gap: 32px; padding: 40px var(--margem-site) 32px; }
   .linha { grid-template-columns: 1fr; }
   .btn-enviar { align-self: stretch; justify-content: center; }
 }
