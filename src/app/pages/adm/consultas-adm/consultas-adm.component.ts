@@ -17,6 +17,7 @@ interface ConsultaAdm {
   tipo: string;
   dataObj: Date;
   passouDoTempo: boolean; 
+  foto: string;
 }
 
 @Component({
@@ -98,6 +99,7 @@ export class ConsultasAdmComponent implements OnInit {
               hora: c.hora_inicio,
               hora_fim: c.hora_fim,
               pet: c.pet?.nome || 'Paciente',
+              foto: c.pet?.foto_url || '',
               tutor: c.pet?.usuario ? `${c.pet.usuario.nome} ${c.pet.usuario.sobrenome || ''}`.trim() : 'Não informado',
               vet: nomeVet,
               motivo: c.observacoes || 'Consulta Clínica',

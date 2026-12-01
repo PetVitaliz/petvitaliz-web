@@ -20,6 +20,7 @@ export interface ConsultaFuncionario {
   hora_fim: string;
   pet: string;
   especie: string;
+  foto: string;
   idade: string;
   sexo: string;
   peso: string;
@@ -138,6 +139,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
               hora_fim: c.hora_fim,
               pet: c.pet?.nome || 'Paciente',
               especie: c.pet?.especie || 'Pet',
+              foto: c.pet?.foto_url || '',
               idade: c.pet?.idade ? `${c.pet.idade} ano(s)` : 'Não informada',
               sexo: this.sexoRotulo(c.pet?.sexo),
               peso: c.pet?.peso ? `${c.pet.peso} kg` : '',

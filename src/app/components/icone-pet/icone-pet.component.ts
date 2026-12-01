@@ -1,10 +1,13 @@
-import { Component, Input } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 
-// Ícone de contorno do pet sem foto, conforme a espécie (mesmo traço dos outros ícones do site)
+// Foto do pet quando houver; sem foto, ícone de contorno conforme a espécie (mesmo traço dos outros ícones do site)
 @Component({
   selector: 'app-icone-pet',
   standalone: true,
   template: `
+    @if (fotoValida) {
+      <img [src]="fotoValida" alt="" loading="lazy" (error)="fotoFalhou = true">
+    } @else {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       @switch (tipo) {
         @case ('cachorro') {
@@ -36,18 +39,36 @@ import { Component, Input } from '@angular/core';
         }
       }
     </svg>
+    }
   `,
   styles: [`
     :host { display: inline-flex; width: 55%; height: 55%; color: #21479B; }
     svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
     .olho { fill: currentColor; stroke: none; }
+    :host(.com-foto) { width: 100%; height: 100%; border-radius: inherit; overflow: hidden; }
+    img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
   `]
 })
 export class IconePetComponent {
   tipo = '';
+  fotoFalhou = false;
+  private fotoUrl = '';
+
+  @Input() set foto(valor: string | null | undefined) {
+    this.fotoUrl = String(valor || '').trim();
+    this.fotoFalhou = false;
+  }
+
+  get fotoValida(): string {
+    return this.fotoFalhou ? '' : this.fotoUrl;
+  }
+
+  @HostBinding('class.com-foto') get comFoto(): boolean {
+    return !!this.fotoValida;
+  }
 
   @Input() set especie(valor: string | null | undefined) {
-    const e = String(valor || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').trim();
+    const e = String(valor || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
     this.tipo = e === 'cao' ? 'cachorro' : e === 'passaro' ? 'ave' : e;
   }
 }
