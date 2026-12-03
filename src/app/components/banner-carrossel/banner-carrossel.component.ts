@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 
 export type AcaoBanner = 'planos' | 'servicos' | 'adocao' | 'agendar';
@@ -23,6 +24,7 @@ export type Banner = {
 @Component({
   selector: 'app-banner-carrossel',
   standalone: true,
+  imports: [TPipe],
   templateUrl: './banner-carrossel.component.html',
   styleUrl: './banner-carrossel.component.css'
 })

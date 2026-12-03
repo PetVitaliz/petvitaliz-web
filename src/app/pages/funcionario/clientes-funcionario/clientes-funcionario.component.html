@@ -7,22 +7,22 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
       </div>
       <div>
-        <h1>Clientes e pets</h1>
-        <p>Tutores, seus animais e o histórico de atendimentos.</p>
+        <h1>{{ 'Clientes e pets' | t }}</h1>
+        <p>{{ 'Tutores, seus animais e o histórico de atendimentos.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" (click)="atualizarTudo()" [disabled]="carregando || carregandoPets">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-        Atualizar
+        {{ 'Atualizar' | t }}
       </button>
     </div>
   </header>
 
   <div class="alert alert-erro" *ngIf="erroMensagem" role="alert">
-    <span>{{ erroMensagem }}</span>
-    <button type="button" class="link-action" (click)="erroMensagem = ''; atualizarTudo()">Tentar novamente</button>
+    <span>{{ (erroMensagem) | t }}</span>
+    <button type="button" class="link-action" (click)="erroMensagem = ''; atualizarTudo()">{{ 'Tentar novamente' | t }}</button>
   </div>
 
   <!-- INDICADORES -->
@@ -32,9 +32,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </span>
       <div>
-        <span>Tutores</span>
-        <strong>{{ carregando ? '–' : clientes.length }}</strong>
-        <small>{{ totalAtivos }} ativos</small>
+        <span>{{ 'Tutores' | t }}</span>
+        <strong>{{ (carregando ? '–' : clientes.length) | t }}</strong>
+        <small>{{ (totalAtivos) | t }} ativos</small>
       </div>
     </button>
 
@@ -43,9 +43,9 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
       </span>
       <div>
-        <span>Pets</span>
-        <strong>{{ carregandoPets ? '–' : pets.length }}</strong>
-        <small>pacientes cadastrados</small>
+        <span>{{ 'Pets' | t }}</span>
+        <strong>{{ (carregandoPets ? '–' : pets.length) | t }}</strong>
+        <small>{{ 'pacientes cadastrados' | t }}</small>
       </div>
     </button>
 
@@ -54,9 +54,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
       </span>
       <div>
-        <span>Pets com plano</span>
-        <strong>{{ carregandoPets ? '–' : totalPetsComPlano }}</strong>
-        <small>de {{ pets.length }} · podem agendar</small>
+        <span>{{ 'Pets com plano' | t }}</span>
+        <strong>{{ (carregandoPets ? '–' : totalPetsComPlano) | t }}</strong>
+        <small>de {{ (pets.length) | t }} {{ '· podem agendar' | t }}</small>
       </div>
     </button>
 
@@ -65,9 +65,9 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m4.9 4.9 14.2 14.2"/></svg>
       </span>
       <div>
-        <span>Inativos</span>
-        <strong>{{ carregando ? '–' : totalInativos }}</strong>
-        <small>contas suspensas</small>
+        <span>{{ 'Inativos' | t }}</span>
+        <strong>{{ (carregando ? '–' : totalInativos) | t }}</strong>
+        <small>{{ 'contas suspensas' | t }}</small>
       </div>
     </button>
   </section>
@@ -77,14 +77,14 @@
     <button type="button" role="tab" class="aba" [class.ativa]="aba === 'tutores'"
       [attr.aria-selected]="aba === 'tutores'" (click)="definirAba('tutores')">
       <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-      Tutores
-      <span class="chip-count">{{ clientes.length }}</span>
+      {{ 'Tutores' | t }}
+      <span class="chip-count">{{ (clientes.length) | t }}</span>
     </button>
     <button type="button" role="tab" class="aba" [class.ativa]="aba === 'pets'"
       [attr.aria-selected]="aba === 'pets'" (click)="definirAba('pets')">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
-      Pets
-      <span class="chip-count">{{ pets.length }}</span>
+      {{ 'Pets' | t }}
+      <span class="chip-count">{{ (pets.length) | t }}</span>
     </button>
   </nav>
 
@@ -95,28 +95,28 @@
       <input maxlength="60" type="text"
         [placeholder]="aba === 'pets' ? 'Buscar por pet, tutor, espécie ou raça' : 'Buscar por nome, CPF, telefone, e-mail ou pet'"
         [(ngModel)]="searchTerm" (input)="aoBuscar()">
-      <button *ngIf="searchTerm" type="button" class="clear-btn" (click)="searchTerm = ''; aoBuscar()" aria-label="Limpar busca">
+      <button *ngIf="searchTerm" type="button" class="clear-btn" (click)="searchTerm = ''; aoBuscar()" [attr.aria-label]="'Limpar busca' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </label>
 
     <div class="chips" *ngIf="aba === 'tutores'">
       <button type="button" class="chip" [class.ativo]="statusFiltro === 'Todos'" (click)="definirStatus('Todos')">
-        Todos <span class="chip-count">{{ contarStatus('Todos') }}</span>
+        {{ 'Todos' | t }} <span class="chip-count">{{ (contarStatus('Todos')) | t }}</span>
       </button>
       <button type="button" class="chip" [class.ativo]="statusFiltro === 'ATIVO'" (click)="definirStatus('ATIVO')">
-        Ativos <span class="chip-count">{{ contarStatus('ATIVO') }}</span>
+        {{ 'Ativos' | t }} <span class="chip-count">{{ (contarStatus('ATIVO')) | t }}</span>
       </button>
       <button type="button" class="chip" [class.ativo]="statusFiltro === 'INATIVO'" (click)="definirStatus('INATIVO')">
-        Inativos <span class="chip-count">{{ contarStatus('INATIVO') }}</span>
+        {{ 'Inativos' | t }} <span class="chip-count">{{ (contarStatus('INATIVO')) | t }}</span>
       </button>
     </div>
 
     <div class="chips" *ngIf="aba === 'pets'">
       <button type="button" class="chip" *ngFor="let especie of especiesDisponiveis"
         [class.ativo]="filtroEspecie === especie" (click)="definirEspecie(especie)">
-        {{ especie === 'Todos' ? 'Todas as espécies' : especie }}
-        <span class="chip-count">{{ contarEspecie(especie) }}</span>
+        {{ (especie === 'Todos' ? 'Todas as espécies' : especie) | t }}
+        <span class="chip-count">{{ (contarEspecie(especie)) | t }}</span>
       </button>
     </div>
   </section>
@@ -125,19 +125,19 @@
   <div class="table-card" *ngIf="aba === 'tutores'">
     <div class="carregando" *ngIf="carregando">
       <div class="loader"></div>
-      <span>Carregando tutores...</span>
+      <span>{{ 'Carregando tutores...' | t }}</span>
     </div>
 
     <div class="table-wrap" *ngIf="!carregando">
       <table class="tbl">
         <thead>
           <tr>
-            <th>Tutor</th>
-            <th>CPF</th>
-            <th>Telefone</th>
-            <th>Pets</th>
-            <th>Status</th>
-            <th class="col-acoes">Ações</th>
+            <th>{{ 'Tutor' | t }}</th>
+            <th>{{ 'CPF' | t }}</th>
+            <th>{{ 'Telefone' | t }}</th>
+            <th>{{ 'Pets' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th class="col-acoes">{{ 'Ações' | t }}</th>
           </tr>
         </thead>
 
@@ -145,43 +145,43 @@
           <tr *ngFor="let cliente of clientesPaginados" class="linha" [class.inativo]="cliente.status === 'INATIVO'" (click)="abrirDetalhes(cliente)">
             <td>
               <div class="pessoa">
-                <div class="avatar">{{ inicialCliente(cliente) }}</div>
+                <div class="avatar">{{ (inicialCliente(cliente)) | t }}</div>
                 <div>
-                  <strong>{{ cliente.nome }}</strong>
-                  <small>{{ cliente.email || 'Sem e-mail' }}</small>
+                  <strong>{{ (cliente.nome) | t }}</strong>
+                  <small>{{ (cliente.email || 'Sem e-mail') | t }}</small>
                 </div>
               </div>
             </td>
 
-            <td class="cell-muted">{{ cliente.cpf || '—' }}</td>
-            <td class="cell-muted">{{ cliente.telefone || '—' }}</td>
+            <td class="cell-muted">{{ (cliente.cpf || '—') | t }}</td>
+            <td class="cell-muted">{{ (cliente.telefone || '—') | t }}</td>
 
             <td>
               <div class="pets-nomes" *ngIf="cliente.petsLista.length > 0; else semPets">
-                <span class="tag" *ngFor="let nome of cliente.petsLista.slice(0, 2)">{{ nome }}</span>
-                <span class="mais" *ngIf="cliente.petsLista.length > 2">+{{ cliente.petsLista.length - 2 }}</span>
+                <span class="tag" *ngFor="let nome of cliente.petsLista.slice(0, 2)">{{ (nome) | t }}</span>
+                <span class="mais" *ngIf="cliente.petsLista.length > 2">+{{ (cliente.petsLista.length - 2) | t }}</span>
               </div>
-              <ng-template #semPets><span class="cell-muted">{{ cliente.pets || 0 }}</span></ng-template>
+              <ng-template #semPets><span class="cell-muted">{{ (cliente.pets || 0) | t }}</span></ng-template>
             </td>
 
             <td>
-              <span class="pill" [ngClass]="statusPill(cliente.status)"><i></i>{{ statusRotulo(cliente.status) }}</span>
+              <span class="pill" [ngClass]="statusPill(cliente.status)"><i></i>{{ (statusRotulo(cliente.status)) | t }}</span>
             </td>
 
             <td class="col-acoes" (click)="$event.stopPropagation()">
               <div class="acoes">
-                <button type="button" class="btn btn-ghost btn-sm" (click)="verPetsDoTutor(cliente)">Ver pets</button>
-                <button type="button" class="btn btn-primary btn-sm" (click)="agendarConsulta(cliente)" [disabled]="cliente.status === 'INATIVO'">Agendar</button>
+                <button type="button" class="btn btn-ghost btn-sm" (click)="verPetsDoTutor(cliente)">{{ 'Ver pets' | t }}</button>
+                <button type="button" class="btn btn-primary btn-sm" (click)="agendarConsulta(cliente)" [disabled]="cliente.status === 'INATIVO'">{{ 'Agendar' | t }}</button>
               </div>
             </td>
           </tr>
 
           <tr *ngIf="clientesFiltrados.length === 0">
             <td colspan="6" class="empty">
-              <ng-container *ngIf="!searchTerm && statusFiltro === 'Todos'">Nenhum tutor cadastrado ainda.</ng-container>
+              <ng-container *ngIf="!searchTerm && statusFiltro === 'Todos'">{{ 'Nenhum tutor cadastrado ainda.' | t }}</ng-container>
               <ng-container *ngIf="searchTerm || statusFiltro !== 'Todos'">
-                Nenhum tutor encontrado com esses filtros.
-                <button type="button" class="link-action" (click)="limparBusca()">Limpar filtros</button>
+                {{ 'Nenhum tutor encontrado com esses filtros.' | t }}
+                <button type="button" class="link-action" (click)="limparBusca()">{{ 'Limpar filtros' | t }}</button>
               </ng-container>
             </td>
           </tr>
@@ -190,7 +190,7 @@
     </div>
 
     <div class="table-footer" *ngIf="!carregando && clientesFiltrados.length > 0">
-      <span>Mostrando {{ clientesPaginados.length }} de {{ clientesFiltrados.length }} tutores</span>
+      <span>{{ 'Mostrando' | t }} {{ (clientesPaginados.length) | t }} de {{ (clientesFiltrados.length) | t }} tutores</span>
       <ng-container *ngTemplateOutlet="paginacao"></ng-container>
     </div>
   </div>
@@ -199,19 +199,19 @@
   <div class="table-card" *ngIf="aba === 'pets'">
     <div class="carregando" *ngIf="carregandoPets">
       <div class="loader"></div>
-      <span>Carregando pets...</span>
+      <span>{{ 'Carregando pets...' | t }}</span>
     </div>
 
     <div class="table-wrap" *ngIf="!carregandoPets">
       <table class="tbl">
         <thead>
           <tr>
-            <th>Pet</th>
-            <th>Espécie</th>
-            <th>Idade</th>
-            <th>Tutor</th>
-            <th>Plano</th>
-            <th class="col-acoes">Ações</th>
+            <th>{{ 'Pet' | t }}</th>
+            <th>{{ 'Espécie' | t }}</th>
+            <th>{{ 'Idade' | t }}</th>
+            <th>{{ 'Tutor' | t }}</th>
+            <th>{{ 'Plano' | t }}</th>
+            <th class="col-acoes">{{ 'Ações' | t }}</th>
           </tr>
         </thead>
 
@@ -221,34 +221,34 @@
               <div class="pessoa">
                 <ng-container *ngTemplateOutlet="iconeEspecie; context: { $implicit: especieDoPet(pet) }"></ng-container>
                 <div>
-                  <strong>{{ pet.nome }}</strong>
-                  <small>{{ pet.detalheEspecie || 'Raça não informada' }}</small>
+                  <strong>{{ (pet.nome) | t }}</strong>
+                  <small>{{ (pet.detalheEspecie || 'Raça não informada') | t }}</small>
                 </div>
               </div>
             </td>
 
-            <td><span class="tag">{{ pet.especie || '—' }}</span></td>
-            <td class="cell-muted">{{ pet.idadeTexto || '—' }}</td>
+            <td><span class="tag">{{ (pet.especie || '—') | t }}</span></td>
+            <td class="cell-muted">{{ (pet.idadeTexto || '—') | t }}</td>
 
             <td (click)="$event.stopPropagation()">
               <button type="button" class="link-tutor" *ngIf="tutorDoPet(pet); else tutorTexto" (click)="abrirTutorDoPet(pet)">
-                {{ pet.tutor }}
+                {{ (pet.tutor) | t }}
               </button>
-              <ng-template #tutorTexto><span class="cell-muted">{{ pet.tutor || '—' }}</span></ng-template>
+              <ng-template #tutorTexto><span class="cell-muted">{{ (pet.tutor || '—') | t }}</span></ng-template>
             </td>
 
             <td>
               <span class="plano-badge" [class.sem-plano]="!planoDoPet(pet)" [style.--cor-plano]="corPlano(pet)">
-                <i></i>{{ nomePlano(pet) }}
+                <i></i>{{ (nomePlano(pet)) | t }}
               </span>
             </td>
 
             <td class="col-acoes" (click)="$event.stopPropagation()">
               <div class="acoes">
-                <button type="button" class="btn btn-ghost btn-sm" (click)="abrirPet(pet)">Ficha</button>
+                <button type="button" class="btn btn-ghost btn-sm" (click)="abrirPet(pet)">{{ 'Ficha' | t }}</button>
                 <button type="button" class="btn btn-primary btn-sm" (click)="agendarParaPet(pet)"
                   [disabled]="!planoDoPet(pet)" [title]="planoDoPet(pet) ? 'Agendar atendimento' : 'Pet sem plano: não pode agendar'">
-                  Agendar
+                  {{ 'Agendar' | t }}
                 </button>
               </div>
             </td>
@@ -256,10 +256,10 @@
 
           <tr *ngIf="petsFiltrados.length === 0">
             <td colspan="6" class="empty">
-              <ng-container *ngIf="!searchTerm && filtroEspecie === 'Todos'">Nenhum pet cadastrado ainda.</ng-container>
+              <ng-container *ngIf="!searchTerm && filtroEspecie === 'Todos'">{{ 'Nenhum pet cadastrado ainda.' | t }}</ng-container>
               <ng-container *ngIf="searchTerm || filtroEspecie !== 'Todos'">
-                Nenhum pet encontrado com esses filtros.
-                <button type="button" class="link-action" (click)="limparBusca()">Limpar filtros</button>
+                {{ 'Nenhum pet encontrado com esses filtros.' | t }}
+                <button type="button" class="link-action" (click)="limparBusca()">{{ 'Limpar filtros' | t }}</button>
               </ng-container>
             </td>
           </tr>
@@ -268,16 +268,16 @@
     </div>
 
     <div class="table-footer" *ngIf="!carregandoPets && petsFiltrados.length > 0">
-      <span>Mostrando {{ petsPaginados.length }} de {{ petsFiltrados.length }} pets</span>
+      <span>{{ 'Mostrando' | t }} {{ (petsPaginados.length) | t }} de {{ (petsFiltrados.length) | t }} pets</span>
       <ng-container *ngTemplateOutlet="paginacao"></ng-container>
     </div>
   </div>
 
   <ng-template #paginacao>
     <div class="paginas" *ngIf="totalPaginas > 1">
-      <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-      <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ p }}</button>
-      <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" aria-label="Próxima"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" [attr.aria-label]="'Anterior' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ (p) | t }}</button>
+      <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" [attr.aria-label]="'Próxima' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
   </ng-template>
 
@@ -286,68 +286,68 @@
     <div class="modal modal-lg" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa">
-          <span class="avatar">{{ inicialCliente(clienteSelecionado) }}</span>
+          <span class="avatar">{{ (inicialCliente(clienteSelecionado)) | t }}</span>
           <div>
-            <h2>{{ clienteSelecionado.nome }}</h2>
-            <p>{{ clienteSelecionado.email || 'Sem e-mail' }}</p>
+            <h2>{{ (clienteSelecionado.nome) | t }}</h2>
+            <p>{{ (clienteSelecionado.email || 'Sem e-mail') | t }}</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" aria-label="Fechar" (click)="fecharDetalhes()">
+        <button type="button" class="icon-btn" [attr.aria-label]="'Fechar' | t" (click)="fecharDetalhes()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <div class="modal-body">
         <div class="detalhes">
-          <div class="detalhe"><small>CPF</small><strong>{{ clienteSelecionado.cpf || '—' }}</strong></div>
-          <div class="detalhe"><small>Telefone</small><strong>{{ clienteSelecionado.telefone || '—' }}</strong></div>
-          <div class="detalhe"><small>Status da conta</small><strong><span class="pill" [ngClass]="statusPill(clienteSelecionado.status)"><i></i>{{ statusRotulo(clienteSelecionado.status) }}</span></strong></div>
-          <div class="detalhe"><small>Pets</small><strong>{{ petsDoTutor(clienteSelecionado).length }}</strong></div>
+          <div class="detalhe"><small>{{ 'CPF' | t }}</small><strong>{{ (clienteSelecionado.cpf || '—') | t }}</strong></div>
+          <div class="detalhe"><small>{{ 'Telefone' | t }}</small><strong>{{ (clienteSelecionado.telefone || '—') | t }}</strong></div>
+          <div class="detalhe"><small>{{ 'Status da conta' | t }}</small><strong><span class="pill" [ngClass]="statusPill(clienteSelecionado.status)"><i></i>{{ (statusRotulo(clienteSelecionado.status)) | t }}</span></strong></div>
+          <div class="detalhe"><small>{{ 'Pets' | t }}</small><strong>{{ (petsDoTutor(clienteSelecionado).length) | t }}</strong></div>
         </div>
 
-        <h3 class="secao">Pets</h3>
+        <h3 class="secao">{{ 'Pets' | t }}</h3>
         <ul class="pets-lista" *ngIf="petsDoTutor(clienteSelecionado).length > 0">
           <li *ngFor="let pet of petsDoTutor(clienteSelecionado)">
             <ng-container *ngTemplateOutlet="iconeEspecie; context: { $implicit: especieDoPet(pet) }"></ng-container>
             <div class="pet-info">
               <div class="pet-topo">
-                <strong>{{ pet.nome || pet }}</strong>
-                <span class="tag">{{ pet.especie || 'Não informada' }}</span>
-                <span class="plano-badge" *ngIf="pet.nome" [class.sem-plano]="!planoDoPet(pet)" [style.--cor-plano]="corPlano(pet)"><i></i>{{ nomePlano(pet) }}</span>
+                <strong>{{ (pet.nome || pet) | t }}</strong>
+                <span class="tag">{{ (pet.especie || 'Não informada') | t }}</span>
+                <span class="plano-badge" *ngIf="pet.nome" [class.sem-plano]="!planoDoPet(pet)" [style.--cor-plano]="corPlano(pet)"><i></i>{{ (nomePlano(pet)) | t }}</span>
               </div>
               <small *ngIf="pet.nome">
-                {{ sexoRotulo(pet.sexo) }} ·
-                {{ pet.peso ? pet.peso + ' kg' : 'Peso não informado' }}
-                <ng-container *ngIf="pet.idadeTexto"> · {{ pet.idadeTexto }}</ng-container>
-                <ng-container *ngIf="!pet.idadeTexto && pet.data_nascimento"> · Nasc. {{ formatarDataParaExibicao(pet.data_nascimento) }}</ng-container>
+                {{ (sexoRotulo(pet.sexo)) | t }} ·
+                {{ (pet.peso ? pet.peso + ' kg' : 'Peso não informado') | t }}
+                <ng-container *ngIf="pet.idadeTexto"> · {{ (pet.idadeTexto) | t }}</ng-container>
+                <ng-container *ngIf="!pet.idadeTexto && pet.data_nascimento"> {{ '· Nasc.' | t }} {{ (formatarDataParaExibicao(pet.data_nascimento)) | t }}</ng-container>
               </small>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" *ngIf="pet.nome" (click)="fecharDetalhes(); abrirPet(pet)">Ficha</button>
+            <button type="button" class="btn btn-ghost btn-sm" *ngIf="pet.nome" (click)="fecharDetalhes(); abrirPet(pet)">{{ 'Ficha' | t }}</button>
           </li>
         </ul>
         <div class="vazio" *ngIf="petsDoTutor(clienteSelecionado).length === 0">
-          Este tutor ainda não tem nenhum pet cadastrado.
+          {{ 'Este tutor ainda não tem nenhum pet cadastrado.' | t }}
         </div>
 
-        <h3 class="secao">Histórico de atendimentos</h3>
+        <h3 class="secao">{{ 'Histórico de atendimentos' | t }}</h3>
 
         <div class="carregando" *ngIf="carregandoHistorico">
           <div class="loader"></div>
-          <span>Buscando atendimentos...</span>
+          <span>{{ 'Buscando atendimentos...' | t }}</span>
         </div>
 
         <ul class="timeline" *ngIf="!carregandoHistorico && historicoConsultas.length > 0">
           <li *ngFor="let consulta of historicoConsultas">
             <div class="timeline-topo">
-              <strong>{{ consulta.pet?.nome || consulta.pet }}</strong>
-              <span>{{ formatarDataParaExibicao(consulta.data_consulta) }} · {{ consulta.hora_inicio || consulta.hora }}</span>
+              <strong>{{ (consulta.pet?.nome || consulta.pet) | t }}</strong>
+              <span>{{ (formatarDataParaExibicao(consulta.data_consulta)) | t }} · {{ (consulta.hora_inicio || consulta.hora) | t }}</span>
             </div>
-            <p>{{ consulta.observacoes || consulta.motivo || 'Consulta de rotina' }}</p>
+            <p>{{ (consulta.observacoes || consulta.motivo || 'Consulta de rotina') | t }}</p>
             <div class="timeline-rodape">
-              <span class="pill" [ngClass]="statusConsultaPill(consulta.status)"><i></i>{{ statusConsultaRotulo(consulta.status) }}</span>
+              <span class="pill" [ngClass]="statusConsultaPill(consulta.status)"><i></i>{{ (statusConsultaRotulo(consulta.status)) | t }}</span>
               <button type="button" class="link-prontuario" *ngIf="prontuarioDaConsulta(consulta)"
                 [attr.aria-expanded]="prontuarioEstaAberto(consulta)" (click)="alternarProntuario(consulta)">
-                {{ prontuarioEstaAberto(consulta) ? 'Ocultar prontuário' : 'Ver prontuário' }}
+                {{ (prontuarioEstaAberto(consulta) ? 'Ocultar prontuário' : 'Ver prontuário') | t }}
               </button>
             </div>
             <div class="prontuario-box" *ngIf="prontuarioEstaAberto(consulta) && prontuarioDaConsulta(consulta) as pront">
@@ -357,15 +357,15 @@
         </ul>
 
         <div class="vazio" *ngIf="!carregandoHistorico && historicoConsultas.length === 0">
-          Nenhum atendimento seu encontrado para os pets deste tutor.
+          {{ 'Nenhum atendimento seu encontrado para os pets deste tutor.' | t }}
         </div>
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" (click)="fecharDetalhes()">Fechar</button>
+        <button type="button" class="btn btn-ghost" (click)="fecharDetalhes()">{{ 'Fechar' | t }}</button>
         <button type="button" class="btn btn-primary" (click)="agendarConsulta(clienteSelecionado)"
           [disabled]="clienteSelecionado.status === 'INATIVO' || petsDoTutor(clienteSelecionado).length === 0">
-          Agendar consulta
+          {{ 'Agendar consulta' | t }}
         </button>
       </div>
     </div>
@@ -378,53 +378,53 @@
         <div class="pessoa">
           <ng-container *ngTemplateOutlet="iconeEspecie; context: { $implicit: especieDoPet(petSelecionado), grande: true }"></ng-container>
           <div>
-            <h2>{{ petSelecionado.nome }}</h2>
-            <p>{{ petSelecionado.especie || 'Espécie não informada' }} · {{ petSelecionado.detalheEspecie || 'Raça não informada' }}</p>
+            <h2>{{ (petSelecionado.nome) | t }}</h2>
+            <p>{{ (petSelecionado.especie || 'Espécie não informada') | t }} · {{ (petSelecionado.detalheEspecie || 'Raça não informada') | t }}</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" aria-label="Fechar" (click)="fecharPet()">
+        <button type="button" class="icon-btn" [attr.aria-label]="'Fechar' | t" (click)="fecharPet()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <div class="modal-body">
         <div class="detalhes">
-          <div class="detalhe"><small>Idade</small><strong>{{ petSelecionado.idadeTexto || '—' }}</strong></div>
-          <div class="detalhe"><small>Sexo</small><strong>{{ sexoRotulo(petSelecionado.sexo) }}</strong></div>
-          <div class="detalhe"><small>Peso</small><strong>{{ petSelecionado.peso ? petSelecionado.peso + ' kg' : '—' }}</strong></div>
-          <div class="detalhe"><small>Plano</small><strong><span class="plano-badge" [class.sem-plano]="!planoDoPet(petSelecionado)" [style.--cor-plano]="corPlano(petSelecionado)"><i></i>{{ nomePlano(petSelecionado) }}</span></strong></div>
-          <div class="detalhe span-2"><small>Tutor</small><strong>{{ petSelecionado.tutor || '—' }}</strong></div>
+          <div class="detalhe"><small>{{ 'Idade' | t }}</small><strong>{{ (petSelecionado.idadeTexto || '—') | t }}</strong></div>
+          <div class="detalhe"><small>{{ 'Sexo' | t }}</small><strong>{{ (sexoRotulo(petSelecionado.sexo)) | t }}</strong></div>
+          <div class="detalhe"><small>{{ 'Peso' | t }}</small><strong>{{ (petSelecionado.peso ? petSelecionado.peso + ' kg' : '—') | t }}</strong></div>
+          <div class="detalhe"><small>{{ 'Plano' | t }}</small><strong><span class="plano-badge" [class.sem-plano]="!planoDoPet(petSelecionado)" [style.--cor-plano]="corPlano(petSelecionado)"><i></i>{{ (nomePlano(petSelecionado)) | t }}</span></strong></div>
+          <div class="detalhe span-2"><small>{{ 'Tutor' | t }}</small><strong>{{ (petSelecionado.tutor || '—') | t }}</strong></div>
         </div>
 
-        <h3 class="secao">O que o plano cobre este mês</h3>
+        <h3 class="secao">{{ 'O que o plano cobre este mês' | t }}</h3>
         <div class="alert alert-info" *ngIf="!planoDoPet(petSelecionado)">
-          {{ petSelecionado.nome }} não tem plano ativo. O tutor precisa contratar um plano para agendar atendimentos.
+          {{ (petSelecionado.nome) | t }} {{ 'não tem plano ativo. O tutor precisa contratar um plano para agendar atendimentos.' | t }}
         </div>
         <ul class="cobertura" *ngIf="planoDoPet(petSelecionado)">
           <li *ngFor="let sit of coberturaDoPet(petSelecionado)" [class.bloqueado]="!sit.liberado">
             <span class="servico-icone"><ng-container *ngTemplateOutlet="iconeServico; context: { $implicit: sit.servico.id }"></ng-container></span>
-            <strong>{{ sit.servico.nome }}</strong>
-            <span class="cobertura-status">{{ sit.motivo }}</span>
+            <strong>{{ (sit.servico.nome) | t }}</strong>
+            <span class="cobertura-status">{{ (sit.motivo) | t }}</span>
           </li>
         </ul>
 
-        <h3 class="secao">Prontuário</h3>
+        <h3 class="secao">{{ 'Prontuário' | t }}</h3>
         <ul class="timeline" *ngIf="prontuariosDoPet(petSelecionado).length > 0">
           <li *ngFor="let p of prontuariosDoPet(petSelecionado)">
             <div class="timeline-topo">
-              <strong>Consulta</strong>
-              <span>{{ dataDoProntuario(p) }}</span>
+              <strong>{{ 'Consulta' | t }}</strong>
+              <span>{{ (dataDoProntuario(p)) | t }}</span>
             </div>
             <app-prontuario-resumo [prontuario]="p"></app-prontuario-resumo>
           </li>
         </ul>
-        <p class="observacao" *ngIf="prontuariosDoPet(petSelecionado).length === 0">{{ petSelecionado.prontuario || 'Nenhuma anotação registrada.' }}</p>
+        <p class="observacao" *ngIf="prontuariosDoPet(petSelecionado).length === 0">{{ (petSelecionado.prontuario || 'Nenhuma anotação registrada.') | t }}</p>
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" *ngIf="tutorDoPet(petSelecionado)" (click)="abrirTutorDoPet(petSelecionado)">Ver tutor</button>
-        <button type="button" class="btn btn-ghost" (click)="fecharPet()">Fechar</button>
-        <button type="button" class="btn btn-primary" (click)="agendarParaPet(petSelecionado)" [disabled]="!planoDoPet(petSelecionado)">Agendar atendimento</button>
+        <button type="button" class="btn btn-ghost" *ngIf="tutorDoPet(petSelecionado)" (click)="abrirTutorDoPet(petSelecionado)">{{ 'Ver tutor' | t }}</button>
+        <button type="button" class="btn btn-ghost" (click)="fecharPet()">{{ 'Fechar' | t }}</button>
+        <button type="button" class="btn btn-primary" (click)="agendarParaPet(petSelecionado)" [disabled]="!planoDoPet(petSelecionado)">{{ 'Agendar atendimento' | t }}</button>
       </div>
     </div>
   </div>
@@ -434,26 +434,26 @@
     <div class="modal modal-lg" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div>
-          <h2>Agendar atendimento</h2>
-          <p>Tutor: {{ agendarTutor }}</p>
+          <h2>{{ 'Agendar atendimento' | t }}</h2>
+          <p>{{ 'Tutor:' | t }} {{ (agendarTutor) | t }}</p>
         </div>
-        <button type="button" class="icon-btn" aria-label="Fechar" (click)="fecharAgendar()">
+        <button type="button" class="icon-btn" [attr.aria-label]="'Fechar' | t" (click)="fecharAgendar()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <div class="modal-body">
-        <div class="alert alert-erro" *ngIf="erroAgendamento" role="alert">{{ erroAgendamento }}</div>
+        <div class="alert alert-erro" *ngIf="erroAgendamento" role="alert">{{ (erroAgendamento) | t }}</div>
 
         <div class="vazio" *ngIf="agendarPets.length === 0">
-          Este tutor ainda não tem pets cadastrados.
+          {{ 'Este tutor ainda não tem pets cadastrados.' | t }}
         </div>
 
         <ng-container *ngIf="agendarPets.length > 0">
           <!-- 1. Pet -->
           <div class="passo">
             <span class="passo-num">1</span>
-            <h3>Pet</h3>
+            <h3>{{ 'Pet' | t }}</h3>
           </div>
 
           <div class="pet-escolha">
@@ -462,27 +462,27 @@
               <select *ngIf="agendarPets.length > 1" class="sort" aria-label="Escolher pet"
                 [(ngModel)]="agendarPetId" (ngModelChange)="trocarPetAgendamento()">
                 <option *ngFor="let p of agendarPets" [ngValue]="p.id_pet ?? p.id ?? p.nome">
-                  {{ p.nome }} — {{ nomePlano(p) }}
+                  {{ (p.nome) | t }} — {{ (nomePlano(p)) | t }}
                 </option>
               </select>
-              <strong *ngIf="agendarPets.length === 1">{{ petAgendamento?.nome }}</strong>
-              <small>{{ petAgendamento?.especie || 'Espécie não informada' }}</small>
+              <strong *ngIf="agendarPets.length === 1">{{ (petAgendamento?.nome) | t }}</strong>
+              <small>{{ (petAgendamento?.especie || 'Espécie não informada') | t }}</small>
             </div>
             <span class="plano-badge" [class.sem-plano]="!planoDoPet(petAgendamento)" [style.--cor-plano]="corPlano(petAgendamento)">
-              <i></i>{{ nomePlano(petAgendamento) }}
+              <i></i>{{ (nomePlano(petAgendamento)) | t }}
             </span>
           </div>
 
           <div class="alert alert-info" *ngIf="petAgendamento && !planoDoPet(petAgendamento)">
-            {{ petAgendamento.nome }} não tem plano ativo, então não pode ser agendado. O tutor precisa contratar um plano.
+            {{ (petAgendamento.nome) | t }} {{ 'não tem plano ativo, então não pode ser agendado. O tutor precisa contratar um plano.' | t }}
           </div>
 
           <ng-container *ngIf="petAgendamento && planoDoPet(petAgendamento)">
             <!-- 2. Serviço -->
             <div class="passo">
               <span class="passo-num">2</span>
-              <h3>Serviço</h3>
-              <small>Coberto pelo {{ nomesPlanos[planoDoPet(petAgendamento)!] }}</small>
+              <h3>{{ 'Serviço' | t }}</h3>
+              <small>{{ 'Coberto pelo' | t }} {{ (nomesPlanos[planoDoPet(petAgendamento)!]) | t }}</small>
             </div>
 
             <div class="servicos-grid">
@@ -500,8 +500,8 @@
                     <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                   </ng-template>
                 </span>
-                <strong>{{ sit.servico.nome }}</strong>
-                <small>{{ sit.motivo }}</small>
+                <strong>{{ (sit.servico.nome) | t }}</strong>
+                <small>{{ (sit.motivo) | t }}</small>
               </button>
             </div>
 
@@ -509,14 +509,14 @@
             <ng-container *ngIf="servicoSelecionado">
               <div class="passo">
                 <span class="passo-num">3</span>
-                <h3>Data e horário</h3>
-                <small>Próximos 14 dias, sem domingos</small>
+                <h3>{{ 'Data e horário' | t }}</h3>
+                <small>{{ 'Próximos 14 dias, sem domingos' | t }}</small>
               </div>
 
               <div class="datas">
                 <button type="button" class="chip" *ngFor="let d of datasDisponiveis"
                   [class.ativo]="dataSelecionada === d" (click)="escolherData(d)">
-                  {{ rotuloData(d) }}
+                  {{ (rotuloData(d)) | t }}
                 </button>
               </div>
 
@@ -526,14 +526,14 @@
                   [disabled]="horarioOcupado(h)"
                   [title]="horarioOcupado(h) ? 'Sem profissional livre ou pet já agendado' : ''"
                   (click)="horaSelecionada = h">
-                  {{ h }}
+                  {{ (h) | t }}
                 </button>
               </div>
 
               <div class="campo observacoes" *ngIf="horaSelecionada">
-                <label for="agendar-obs">Observações (opcional)</label>
+                <label for="agendar-obs">{{ 'Observações (opcional)' | t }}</label>
                 <textarea maxlength="500" id="agendar-obs" rows="3" [(ngModel)]="observacoesAgendamento"
-                  placeholder="Ex.: queixa do tutor, retorno, vacina específica..."></textarea>
+                  [placeholder]="'Ex.: queixa do tutor, retorno, vacina específica...' | t"></textarea>
               </div>
             </ng-container>
           </ng-container>
@@ -541,10 +541,10 @@
       </div>
 
       <div class="modal-foot">
-        <span class="resumo-agendamento" *ngIf="resumoAgendamento">{{ resumoAgendamento }}</span>
-        <button type="button" class="btn btn-ghost" (click)="fecharAgendar()">Cancelar</button>
+        <span class="resumo-agendamento" *ngIf="resumoAgendamento">{{ (resumoAgendamento) | t }}</span>
+        <button type="button" class="btn btn-ghost" (click)="fecharAgendar()">{{ 'Cancelar' | t }}</button>
         <button type="button" class="btn btn-primary" (click)="salvarAgendamento()" [disabled]="!podeConfirmar">
-          {{ salvandoAgendamento ? 'Agendando...' : 'Confirmar agendamento' }}
+          {{ (salvandoAgendamento ? 'Agendando...' : 'Confirmar agendamento') | t }}
         </button>
       </div>
     </div>
@@ -562,7 +562,7 @@
     </ng-container>
   </ng-template>
 
-  <div class="toast" *ngIf="toastMensagem" role="status">{{ toastMensagem }}</div>
+  <div class="toast" *ngIf="toastMensagem" role="status">{{ (toastMensagem) | t }}</div>
 
 
   <!-- Ícone da espécie (o mesmo do painel do admin) -->
@@ -579,4 +579,4 @@
     </div>
   </ng-template>
 
-</div>
+</div>

@@ -15,42 +15,42 @@
         <span class="ms">location_on</span>
         <span class="cep-texto">
           @if (cepInfo) {
-            <small>Atendimento para</small>
-            <strong>{{ cepInfo.cidade }} - {{ cepInfo.uf }}</strong>
+            <small>{{ 'Atendimento para' | t }}</small>
+            <strong>{{ (cepInfo.cidade) | t }} - {{ (cepInfo.uf) | t }}</strong>
           } @else {
-            <strong>Informar CEP</strong>
+            <strong>{{ 'Informar CEP' | t }}</strong>
           }
         </span>
       </button>
 
       @if (cepAberto) {
-        <div class="cep-pop" role="dialog" aria-label="Informar CEP">
-          <p class="cep-titulo">Informe seu CEP</p>
-          <p class="cep-sub">Para ver o atendimento PetVitaliz perto de você.</p>
+        <div class="cep-pop" role="dialog" [attr.aria-label]="'Informar CEP' | t">
+          <p class="cep-titulo">{{ 'Informe seu CEP' | t }}</p>
+          <p class="cep-sub">{{ 'Para ver o atendimento PetVitaliz perto de você.' | t }}</p>
 
           <form class="cep-form" (ngSubmit)="buscarCep()">
             <input type="text" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"
-              autocomplete="postal-code" aria-label="CEP" [(ngModel)]="cepDigitado" (ngModelChange)="mascararCep()" />
-            <button type="submit" [disabled]="buscandoCep">{{ buscandoCep ? 'Buscando…' : 'Confirmar' }}</button>
+              autocomplete="postal-code" [attr.aria-label]="'CEP' | t" [(ngModel)]="cepDigitado" (ngModelChange)="mascararCep()" />
+            <button type="submit" [disabled]="buscandoCep">{{ (buscandoCep ? 'Buscando…' : 'Confirmar') | t }}</button>
           </form>
 
           @if (erroCep) {
-            <p class="cep-erro">{{ erroCep }}</p>
+            <p class="cep-erro">{{ (erroCep) | t }}</p>
           }
 
           @if (cepInfo && !erroCep) {
             <div class="cep-resultado">
               <span class="ms">pin_drop</span>
               <div>
-                <strong>{{ cepInfo.bairro ? cepInfo.bairro + ', ' : '' }}{{ cepInfo.cidade }} - {{ cepInfo.uf }}</strong>
-                <p>{{ mensagemCep }}</p>
+                <strong>{{ (cepInfo.bairro ? cepInfo.bairro + ', ' : '') | t }}{{ (cepInfo.cidade) | t }} - {{ (cepInfo.uf) | t }}</strong>
+                <p>{{ (mensagemCep) | t }}</p>
               </div>
             </div>
-            <button type="button" class="cep-limpar" (click)="limparCep()">Remover CEP</button>
+            <button type="button" class="cep-limpar" (click)="limparCep()">{{ 'Remover CEP' | t }}</button>
           }
 
           <a class="cep-link" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank"
-            rel="noopener">Não sei meu CEP</a>
+            rel="noopener">{{ 'Não sei meu CEP' | t }}</a>
         </div>
       }
 
@@ -58,27 +58,27 @@
 
     <form class="busca" role="search" (ngSubmit)="buscar()" (focusout)="fecharSugestoes()">
 
-      <input maxlength="60" type="search" name="busca" placeholder="O que seu pet precisa?" autocomplete="off"
-        aria-label="Buscar no site" role="combobox" aria-controls="sugestoes-busca"
+      <input maxlength="60" type="search" name="busca" [placeholder]="'O que seu pet precisa?' | t" autocomplete="off"
+        [attr.aria-label]="'Buscar no site' | t" role="combobox" aria-controls="sugestoes-busca"
         [attr.aria-expanded]="sugestoesVisiveis && sugestoesFiltradas.length > 0"
         [attr.aria-activedescendant]="indiceAtivo >= 0 ? 'sugestao-' + indiceAtivo : null"
         [(ngModel)]="termoBusca" (ngModelChange)="aoDigitar()" (focus)="abrirSugestoes()"
         (keydown)="aoTeclar($event)" />
 
-      <button type="submit" class="busca-btn" aria-label="Buscar">
+      <button type="submit" class="busca-btn" [attr.aria-label]="'Buscar' | t">
         <span class="ms">search</span>
       </button>
 
       @if (sugestoesVisiveis && sugestoesFiltradas.length) {
         <ul class="sugestoes" id="sugestoes-busca" role="listbox">
           @if (!termoBusca.trim()) {
-            <li class="sugestoes-titulo" role="presentation">Buscas populares</li>
+            <li class="sugestoes-titulo" role="presentation">{{ 'Buscas populares' | t }}</li>
           }
           @for (s of sugestoesFiltradas; track s.texto; let i = $index) {
             <li class="sugestao" role="option" [id]="'sugestao-' + i" [class.ativa]="i === indiceAtivo"
               [attr.aria-selected]="i === indiceAtivo" (mousedown)="$event.preventDefault(); escolher(s)"
               (mouseenter)="indiceAtivo = i">
-              {{ s.antes }}<strong>{{ s.destaque }}</strong>{{ s.depois }}
+              {{ (s.antes) | t }}<strong>{{ (s.destaque) | t }}</strong>{{ (s.depois) | t }}
             </li>
           }
         </ul>
@@ -89,25 +89,25 @@
     @if (logado) {
       <a class="btn-agendar buttons-desktop" routerLink="/user/agendamento">
         <span class="ms">calendar_add_on</span>
-        Agendar consulta
+        {{ 'Agendar consulta' | t }}
       </a>
 
       <!-- Conta do cliente -->
       <div class="conta" #contaArea>
         <button type="button" class="conta-btn" (click)="toggleConta()" [attr.aria-expanded]="contaAberta"
-          aria-haspopup="menu" aria-label="Minha conta">
-          <span class="conta-avatar">{{ inicialUsuario }}</span>
-          <span class="conta-nome"><small>Olá,</small><strong>{{ primeiroNome }}</strong></span>
+          aria-haspopup="menu" [attr.aria-label]="'Minha conta' | t">
+          <span class="conta-avatar">{{ (inicialUsuario) | t }}</span>
+          <span class="conta-nome"><small>{{ 'Olá,' | t }}</small><strong>{{ (primeiroNome) | t }}</strong></span>
           <span class="ms conta-seta">expand_more</span>
         </button>
 
         @if (contaAberta) {
           <div class="conta-menu" role="menu">
             <a class="conta-topo" routerLink="/user/conta" (click)="fecharConta()">
-              <span class="conta-avatar">{{ inicialUsuario }}</span>
+              <span class="conta-avatar">{{ (inicialUsuario) | t }}</span>
               <span>
-                <strong>{{ nomeUsuario }}</strong>
-                <small>Ver minha conta</small>
+                <strong>{{ (nomeUsuario) | t }}</strong>
+                <small>{{ 'Ver minha conta' | t }}</small>
               </span>
             </a>
             @for (item of menuConta; track item.rota) {
@@ -115,13 +115,13 @@
                 @if (item.icone === 'pets') {
                   <svg class="ico-pata" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.6" cy="10.4" r="1.8"/><circle cx="10.1" cy="6.3" r="1.8"/><circle cx="13.9" cy="6.3" r="1.8"/><circle cx="17.4" cy="10.4" r="1.8"/><path d="M12 11.6c-2.4 0-4.8 3-4.8 5.2 0 1.5 1.2 2.3 2.5 2.3.9 0 1.5-.5 2.3-.5s1.4.5 2.3.5c1.3 0 2.5-.8 2.5-2.3 0-2.2-2.4-5.2-4.8-5.2z"/></svg>
                 } @else {
-                  <span class="ms">{{ item.icone }}</span>
+                  <span class="ms">{{ (item.icone) | t }}</span>
                 }
-                {{ item.texto }}
+                {{ item.texto | t }}
               </a>
             }
             <button type="button" class="conta-item conta-sair" role="menuitem" (click)="sair()">
-              <span class="ms">logout</span>Sair
+              <span class="ms">logout</span>{{ 'Sair' | t }}
             </button>
           </div>
         }
@@ -129,13 +129,13 @@
     } @else {
       <a class="btn-entrar buttons-desktop" routerLink="/login">
         <span class="ms">account_circle</span>
-        Entrar | Cadastrar
+        {{ 'Entrar | Cadastrar' | t }}
       </a>
     }
 
     <button class="menu-mobile" type="button" (click)="toggleMenu()"
       [attr.aria-label]="menuAberto ? 'Fechar menu' : 'Abrir menu'" [attr.aria-expanded]="menuAberto">
-      <span class="ms">{{ menuAberto ? 'close' : 'menu' }}</span>
+      <span class="ms">{{ (menuAberto ? 'close' : 'menu') | t }}</span>
     </button>
 
   </div>
@@ -143,21 +143,21 @@
   <!-- Barra de categorias (no celular vira o menu aberto) -->
   <div class="menu-area" [class.open]="menuAberto">
 
-    <nav class="catbar" aria-label="Navegação principal">
+    <nav class="catbar" [attr.aria-label]="'Navegação principal' | t">
 
       @if (logado) {
         @for (l of linksLogado; track l.rota) {
-          <a class="cat-link" [routerLink]="l.rota" routerLinkActive="ativo" (click)="fecharMenu()">{{ l.texto }}</a>
+          <a class="cat-link" [routerLink]="l.rota" routerLinkActive="ativo" (click)="fecharMenu()">{{ l.texto | t }}</a>
         }
       } @else {
-        <a class="cat-link" href="/" [class.ativo]="secaoAtiva === 'topo'" (click)="irPara($event, 'topo')">Home</a>
+        <a class="cat-link" href="/" [class.ativo]="secaoAtiva === 'topo'" (click)="irPara($event, 'topo')">{{ 'Home' | t }}</a>
 
         <!-- Planos de saúde -->
         <div class="cat-dropdown" [class.aberto]="submenuAberto === 'planos'">
 
           <button type="button" class="cat-link" [class.ativo]="secaoAtiva === 'planos'" (click)="toggleSubmenu('planos')"
             [attr.aria-expanded]="submenuAberto === 'planos'">
-            Planos de saúde
+            {{ 'Planos de saúde' | t }}
             <span class="ms chevron">expand_more</span>
           </button>
 
@@ -165,22 +165,22 @@
             <a class="dropdown-item" href="/#planos" (click)="irPara($event, 'planos')">
               <span class="ms item-icon">health_and_safety</span>
               <span>
-                <strong>Conheça os planos</strong>
-                <small>Compare preços e coberturas</small>
+                <strong>{{ 'Conheça os planos' | t }}</strong>
+                <small>{{ 'Compare preços e coberturas' | t }}</small>
               </span>
             </a>
             <a class="dropdown-item" routerLink="/cadastro" (click)="fecharMenu()">
               <span class="ms item-icon">assignment_turned_in</span>
               <span>
-                <strong>Contratar um plano</strong>
-                <small>Crie sua conta de tutor</small>
+                <strong>{{ 'Contratar um plano' | t }}</strong>
+                <small>{{ 'Crie sua conta de tutor' | t }}</small>
               </span>
             </a>
             <a class="dropdown-item" routerLink="/login" (click)="fecharMenu()">
               <span class="ms item-icon">account_circle</span>
               <span>
-                <strong>Já sou cliente</strong>
-                <small>Acesse seu plano</small>
+                <strong>{{ 'Já sou cliente' | t }}</strong>
+                <small>{{ 'Acesse seu plano' | t }}</small>
               </span>
             </a>
           </div>
@@ -192,22 +192,22 @@
 
           <button type="button" class="cat-link" [class.ativo]="secaoAtiva === 'servicos'" (click)="toggleSubmenu('servicos')"
             [attr.aria-expanded]="submenuAberto === 'servicos'">
-            Serviços
+            {{ 'Serviços' | t }}
             <span class="ms chevron">expand_more</span>
           </button>
 
           <div class="dropdown-menu">
             @for (item of servicos; track item.titulo) {
               <a class="dropdown-item" href="/#servicos" (click)="irPara($event, 'servicos')">
-                <span class="ms item-icon">{{ item.icone }}</span>
+                <span class="ms item-icon">{{ (item.icone) | t }}</span>
                 <span>
-                  <strong>{{ item.titulo }}</strong>
-                  <small>{{ item.descricao }}</small>
+                  <strong>{{ item.titulo | t }}</strong>
+                  <small>{{ item.descricao | t }}</small>
                 </span>
               </a>
             }
             <a class="dropdown-all" href="/#servicos" (click)="irPara($event, 'servicos')">
-              Ver todos os serviços
+              {{ 'Ver todos os serviços' | t }}
               <span class="ms">arrow_forward</span>
             </a>
           </div>
@@ -215,11 +215,11 @@
         </div>
 
         <a class="cat-link" href="/#adocao" [class.ativo]="secaoAtiva === 'adocao'"
-          (click)="irPara($event, 'adocao')">Adoção</a>
+          (click)="irPara($event, 'adocao')">{{ 'Adoção' | t }}</a>
         <a class="cat-link" href="/#sobre" [class.ativo]="secaoAtiva === 'sobre'"
-          (click)="irPara($event, 'sobre')">Sobre nós</a>
+          (click)="irPara($event, 'sobre')">{{ 'Sobre nós' | t }}</a>
         <a class="cat-link" href="/#contato" [class.ativo]="secaoAtiva === 'contato'"
-          (click)="irPara($event, 'contato')">Contato</a>
+          (click)="irPara($event, 'contato')">{{ 'Contato' | t }}</a>
       }
 
     </nav>
@@ -229,12 +229,12 @@
       @if (logado) {
         <a class="btn-agendar" routerLink="/user/agendamento" (click)="fecharMenu()">
           <span class="ms">calendar_add_on</span>
-          Agendar consulta
+          {{ 'Agendar consulta' | t }}
         </a>
       } @else {
         <a class="btn-entrar" routerLink="/login" (click)="fecharMenu()">
           <span class="ms">account_circle</span>
-          Entrar | Cadastrar
+          {{ 'Entrar | Cadastrar' | t }}
         </a>
       }
     </div>

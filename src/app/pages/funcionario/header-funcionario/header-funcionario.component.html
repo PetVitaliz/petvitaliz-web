@@ -1,12 +1,12 @@
 <!-- Barra superior (só em telas pequenas) -->
 <div class="mobile-bar">
-  <button type="button" class="hamburguer" (click)="toggleMenu()" aria-label="Abrir menu">
+  <button type="button" class="hamburguer" (click)="toggleMenu()" [attr.aria-label]="'Abrir menu' | t">
     <svg viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
   </button>
   <img src="assets/img/logo.png" alt="PetVitaliz" class="mobile-logo">
   <span class="mobile-avatar">
     <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="">
-    <span *ngIf="!fotoPerfil">{{ iniciais }}</span>
+    <span *ngIf="!fotoPerfil">{{ (iniciais) | t }}</span>
   </span>
 </div>
 
@@ -24,23 +24,23 @@
 
     <div class="brand-text">
       <strong>PetVitaliz</strong>
-      <span>Painel do colaborador</span>
+      <span>{{ 'Painel do colaborador' | t }}</span>
     </div>
   </a>
 
   <!-- PERFIL -->
-  <a class="profile-card" routerLink="/funcionario/perfil" (click)="fecharMenus()" title="Meu perfil">
+  <a class="profile-card" routerLink="/funcionario/perfil" (click)="fecharMenus()" [attr.title]="'Meu perfil' | t">
     <div class="profile-avatar">
-      <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Foto do funcionário">
-      <span *ngIf="!fotoPerfil">{{ iniciais }}</span>
+      <img *ngIf="fotoPerfil" [src]="fotoPerfil" [attr.alt]="'Foto do funcionário' | t">
+      <span *ngIf="!fotoPerfil">{{ (iniciais) | t }}</span>
     </div>
 
     <div class="profile-info">
-      <span class="profile-name" [title]="nomeFuncionario">{{ nomeFuncionario }}</span>
-      <span class="profile-email" [title]="funcao">{{ funcao }}</span>
+      <span class="profile-name" [title]="nomeFuncionario">{{ (nomeFuncionario) | t }}</span>
+      <span class="profile-email" [title]="funcao">{{ (funcao) | t }}</span>
     </div>
 
-    <span class="profile-status" title="Sessão ativa"></span>
+    <span class="profile-status" [attr.title]="'Sessão ativa' | t"></span>
   </a>
 
   <div class="menu-scroll">
@@ -57,28 +57,28 @@
     </ng-template>
 
     <div class="menu-section">
-      <span class="menu-label">MENU PRINCIPAL</span>
+      <span class="menu-label">{{ 'MENU PRINCIPAL' | t }}</span>
       <ul>
         <li *ngFor="let item of menuPrincipal">
           <a [routerLink]="item.rota" routerLinkActive="active"
              [routerLinkActiveOptions]="{ exact: !!item.exato }"
              [title]="item.rotulo" (click)="fecharMenus()">
             <ng-container *ngTemplateOutlet="icone; context: { $implicit: item.icone }"></ng-container>
-            <span>{{ item.rotulo }}</span>
+            <span>{{ item.rotulo | t }}</span>
           </a>
         </li>
       </ul>
     </div>
 
     <div class="menu-section">
-      <span class="menu-label">CONTA</span>
+      <span class="menu-label">{{ 'CONTA' | t }}</span>
       <ul>
         <li *ngFor="let item of menuConta">
           <a [routerLink]="item.rota" routerLinkActive="active"
              [routerLinkActiveOptions]="{ exact: !!item.exato }"
              [title]="item.rotulo" (click)="fecharMenus()">
             <ng-container *ngTemplateOutlet="icone; context: { $implicit: item.icone }"></ng-container>
-            <span>{{ item.rotulo }}</span>
+            <span>{{ item.rotulo | t }}</span>
           </a>
         </li>
       </ul>
@@ -92,10 +92,10 @@
 
     <button type="button" class="logout-button" (click)="logout()">
       <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-      <span>Sair da conta</span>
+      <span>{{ 'Sair da conta' | t }}</span>
     </button>
 
-    <span class="sidebar-version">PetVitaliz · Clínica Veterinária</span>
+    <span class="sidebar-version">{{ 'PetVitaliz · Clínica Veterinária' | t }}</span>
   </div>
 
-</nav>
+</nav>

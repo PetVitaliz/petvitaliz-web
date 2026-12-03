@@ -1,9 +1,11 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, HostListener } from '@angular/core';
 import { SairService } from '../../core/services/sair.service';
 
 @Component({
   selector: 'app-confirmar-sair',
   standalone: true,
+  imports: [TPipe],
   template: `
     @if (sair.aberto) {
       <div class="fundo" (click)="sair.cancelar()">
@@ -11,11 +13,11 @@ import { SairService } from '../../core/services/sair.service';
           <span class="icone" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
           </span>
-          <h2 id="titulo-sair">{{ sair.nome ? 'Já vai, ' + sair.nome + '?' : 'Sair da conta?' }}</h2>
-          <p id="texto-sair">Você vai sair da sua conta neste aparelho. Para ver seus pets, planos e consultas, é só entrar de novo.</p>
+          <h2 id="titulo-sair">{{ (sair.nome ? 'Já vai, ' + sair.nome + '?' : 'Sair da conta?') | t }}</h2>
+          <p id="texto-sair">{{ 'Você vai sair da sua conta neste aparelho. Para ver seus pets, planos e consultas, é só entrar de novo.' | t }}</p>
           <div class="acoes">
-            <button type="button" class="btn sair" [disabled]="sair.saindo" (click)="sair.confirmar()">{{ sair.saindo ? 'Saindo…' : 'Sair da conta' }}</button>
-            <button type="button" class="btn ficar" [disabled]="sair.saindo" (click)="sair.cancelar()" #ficar>Continuar conectado</button>
+            <button type="button" class="btn sair" [disabled]="sair.saindo" (click)="sair.confirmar()">{{ (sair.saindo ? 'Saindo…' : 'Sair da conta') | t }}</button>
+            <button type="button" class="btn ficar" [disabled]="sair.saindo" (click)="sair.cancelar()" #ficar>{{ 'Continuar conectado' | t }}</button>
           </div>
         </div>
       </div>

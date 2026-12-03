@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { DataMaskDirective } from './data-mask.directive';
 @Component({
   selector: 'app-pagamento-plano',
   standalone: true,
-  imports: [CommonModule, FormsModule, DataMaskDirective, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, DataMaskDirective, SoLetrasDirective],
   templateUrl: './pagamento-plano.component.html',
   styleUrl: './pagamento-plano.component.css'
 })
@@ -96,4 +97,4 @@ export class PagamentoPlanoComponent implements OnInit {
     if (v.length !== 11) return v;
     return v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
   }
-}
+}

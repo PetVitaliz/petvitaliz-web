@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,7 +23,7 @@ interface ConsultaAdm {
 @Component({
   selector: 'app-consultas-adm',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [TPipe, CommonModule, FormsModule],
   templateUrl: './consultas-adm.component.html',
   styleUrl: './consultas-adm.component.css'
 })
@@ -36,7 +37,7 @@ export class ConsultasAdmComponent implements OnInit {
   periodoSelecionado = 'Todos';
 
   paginaAtual = 1;
-  itensPorPagina = 5;
+  itensPorPagina = 6;
 
   menuAberto: number | null = null;
   erroMensagem = '';
@@ -365,4 +366,4 @@ export class ConsultasAdmComponent implements OnInit {
     if (st.startsWith('CANCEL')) return 'Cancelada';
     return status;
   }
-}
+}

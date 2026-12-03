@@ -6,6 +6,8 @@ import { HeaderComponent } from './components/header/header.component';
 import { ConfirmarSairComponent } from './components/confirmar-sair/confirmar-sair.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { AssistenteComponent } from './components/assistente/assistente.component';
+import { PreferenciasComponent } from './components/preferencias/preferencias.component';
+import { TPipe } from './core/i18n/t.pipe';
 
 import { HeaderFuncionarioComponent } from './pages/funcionario/header-funcionario/header-funcionario.component';
 import { HeaderAdmComponent } from './pages/adm/header-adm/header-adm.component';
@@ -20,7 +22,9 @@ import { HeaderAdmComponent } from './pages/adm/header-adm/header-adm.component'
     HeaderFuncionarioComponent,
     HeaderAdmComponent,
     FooterComponent,
-    AssistenteComponent
+    AssistenteComponent,
+    PreferenciasComponent,
+    TPipe
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
@@ -28,6 +32,14 @@ import { HeaderAdmComponent } from './pages/adm/header-adm/header-adm.component'
 export class AppComponent {
 
   constructor(private router: Router) {}
+
+  /** Link "Pular para o conteúdo": leva o foco direto para a área principal. */
+  pularParaConteudo(e: Event): void {
+    e.preventDefault();
+    const alvo = document.getElementById('conteudo');
+    alvo?.focus();
+    alvo?.scrollIntoView();
+  }
 
   isFuncionarioRoute(): boolean {
     return this.router.url.includes('/funcionario');
@@ -46,4 +58,4 @@ export class AppComponent {
   isUsuarioRoute(): boolean {
     return this.router.url.includes('/user');
   }
-}
+}

@@ -1,3 +1,6 @@
+<!-- Acessibilidade: atalho de teclado para pular o menu -->
+<a class="pular-conteudo" href="#conteudo" (click)="pularParaConteudo($event)">{{ 'Pular para o conteúdo' | t }}</a>
+
 @if (isAdmRoute() || isFuncionarioRoute()) {
 
   <!-- PAINÉIS (admin e funcionário): sidebar + conteúdo, sem header/footer públicos -->
@@ -8,7 +11,7 @@
       <app-header-funcionario></app-header-funcionario>
     }
 
-    <main class="adm-main">
+    <main class="adm-main" id="conteudo" tabindex="-1">
       <router-outlet></router-outlet>
     </main>
   </div>
@@ -16,14 +19,18 @@
 } @else if (isAuthRoute()) {
 
   <!-- LOGIN e CADASTRO: tela cheia, sem header/footer públicos -->
-  <router-outlet></router-outlet>
+  <main id="conteudo" tabindex="-1">
+    <router-outlet></router-outlet>
+  </main>
 
 } @else {
 
   <!-- Mesmo topo do site; na área do cliente mostra os atalhos da conta -->
   <app-header [logado]="isUsuarioRoute()"></app-header>
 
-  <router-outlet></router-outlet>
+  <main id="conteudo" tabindex="-1">
+    <router-outlet></router-outlet>
+  </main>
 
   <app-footer></app-footer>
 
@@ -34,3 +41,7 @@
 
 <!-- Card de confirmação ao sair da conta -->
 <app-confirmar-sair></app-confirmar-sair>
+
+
+<!-- Idioma, tema (claro/escuro) e acessibilidade -->
+<app-preferencias></app-preferencias>

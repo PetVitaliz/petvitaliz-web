@@ -1,12 +1,12 @@
 <section class="pagamento-page">
 
   <div class="page-header">
-    <h1>Pagamento do Plano</h1>
-    <p>Preencha as informações para continuar.</p>
+    <h1>{{ 'Pagamento do Plano' | t }}</h1>
+    <p>{{ 'Preencha as informações para continuar.' | t }}</p>
   </div>
 
   <p class="erro-banner" *ngIf="erroMensagem" style="background: #fef2f2; color: #dc2626; padding: 12px; margin: 15px auto; max-width: 800px; border-radius: 6px; font-weight: 500; text-align: center;">
-    ⚠️ {{ erroMensagem }}
+    ⚠️ {{ (erroMensagem) | t }}
   </p>
 
   <main class="payment-card" *ngIf="plano">
@@ -14,22 +14,22 @@
     <section class="form-section">
       <div class="section-title">
         <span>♙</span>
-        <h2>Dados Pessoais</h2>
+        <h2>{{ 'Dados Pessoais' | t }}</h2>
       </div>
 
       <div class="form-box">
         <div class="field">
-          <label>Nome Completo</label>
+          <label>{{ 'Nome Completo' | t }}</label>
           <input maxlength="100" type="text" [(ngModel)]="nomeCompleto" readonly>
         </div>
 
         <div class="field">
-          <label>CPF</label>
+          <label>{{ 'CPF' | t }}</label>
           <input maxlength="14" type="text" [(ngModel)]="cpf" appDataMask="cpf" readonly>
         </div>
 
         <div class="field full">
-          <label>E-mail para confirmação</label>
+          <label>{{ 'E-mail para confirmação' | t }}</label>
           <input maxlength="100" type="email" placeholder="a@email.com" [(ngModel)]="email">
         </div>
       </div>
@@ -38,60 +38,60 @@
     <section class="form-section">
       <div class="section-title">
         <span>▣</span>
-        <h2>Pagamento</h2>
+        <h2>{{ 'Pagamento' | t }}</h2>
       </div>
 
       <div class="form-box">
         <div class="field full">
-          <label>Número do Cartão</label>
+          <label>{{ 'Número do Cartão' | t }}</label>
           <input maxlength="19" type="text" placeholder="0000 0000 0000 0000" [(ngModel)]="numeroCartao" appDataMask="card">
         </div>
 
         <div class="field">
-          <label>Validade</label>
-          <input maxlength="5" type="text" placeholder="MM/AA" [(ngModel)]="validade" appDataMask="expiry">
+          <label>{{ 'Validade' | t }}</label>
+          <input maxlength="5" type="text" [placeholder]="'MM/AA' | t" [(ngModel)]="validade" appDataMask="expiry">
         </div>
 
         <div class="field">
-          <label>CVV</label>
+          <label>{{ 'CVV' | t }}</label>
           <input type="text" placeholder="123" [(ngModel)]="cvv" maxlength="3" oninput="this.value = this.value.replace(/\D/g, '')">
         </div>
 
         <div class="field full">
-          <label>Nome no Cartão</label>
-          <input maxlength="50" type="text" placeholder="Como impresso no cartão" appSoLetras [(ngModel)]="nomeCartao">
+          <label>{{ 'Nome no Cartão' | t }}</label>
+          <input maxlength="50" type="text" [placeholder]="'Como impresso no cartão' | t" appSoLetras [(ngModel)]="nomeCartao">
         </div>
 
         <div class="cards-row">
           <span>💳</span>
           <span>🏦</span>
           <span>🔒</span>
-          <small>Pagamento 100% criptografado</small>
+          <small>{{ 'Pagamento 100% criptografado' | t }}</small>
         </div>
       </div>
     </section>
 
     <section class="summary-box">
       <div>
-        <span>PLANO SELECIONADO</span>
-        <h3>{{ plano.nome }}</h3>
-        <p>{{ plano.descricao }}</p>
+        <span>{{ 'PLANO SELECIONADO' | t }}</span>
+        <h3>{{ (plano.nome) | t }}</h3>
+        <p>{{ (plano.descricao) | t }}</p>
       </div>
 
       <strong>
-        {{ plano.preco }}
-        <small>/mês</small>
+        {{ (plano.preco) | t }}
+        <small>{{ '/mês' | t }}</small>
       </strong>
     </section>
 
     <div class="secure-note">
-      Ao clicar em “Confirmar pagamento”, você concorda com nossos termos e será redirecionado para o contrato.
+      {{ 'Ao clicar em “Confirmar pagamento”, você concorda com nossos termos e será redirecionado para o contrato.' | t }}
     </div>
 
     <button type="button" class="confirm-btn" [disabled]="carregando" (click)="confirmarPagamento()">
-      {{ carregando ? 'Processando assinatura...' : 'Confirmar' }}
+      {{ (carregando ? 'Processando assinatura...' : 'Confirmar') | t }}
     </button>
 
   </main>
 
-</section>
+</section>

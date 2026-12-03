@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
@@ -7,7 +8,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-header-usuario',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [TPipe, CommonModule, RouterModule],
   templateUrl: './header-usuario.component.html',
   styleUrl: './header-usuario.component.css'
 })

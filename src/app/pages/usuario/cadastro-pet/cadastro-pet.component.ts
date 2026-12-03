@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective, SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { DataMaskDirective } from './data-mask.directive';
 @Component({
   selector: 'app-cadastro-pet',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective, SoNumerosDirective],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective, SoNumerosDirective],
   templateUrl: './cadastro-pet.component.html',
   styleUrl: './cadastro-pet.component.css'
 })

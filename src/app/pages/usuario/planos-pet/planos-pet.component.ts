@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -8,7 +9,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-planos-pet',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [TPipe, CommonModule, RouterModule],
   templateUrl: './planos-pet.component.html',
   styleUrl: './planos-pet.component.css'
 })
@@ -123,4 +124,4 @@ export class PlanosPetComponent implements OnInit {
 
     this.router.navigate(['/user/pagamento-plano']);
   }
-}
+}

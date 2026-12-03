@@ -7,27 +7,27 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
       </div>
       <div>
-        <h1>Minha agenda</h1>
-        <p>Seus atendimentos, status e fichas dos pacientes.</p>
+        <h1>{{ 'Minha agenda' | t }}</h1>
+        <p>{{ 'Seus atendimentos, status e fichas dos pacientes.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" (click)="carregarConsultasDoBanco()" [disabled]="carregando">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-        Atualizar
+        {{ 'Atualizar' | t }}
       </button>
     </div>
   </header>
 
   <div class="alert alert-ok" *ngIf="mensagemOk" role="status">
-    <span>{{ mensagemOk }}</span>
-    <button type="button" class="link-action" (click)="mensagemOk = ''">Fechar</button>
+    <span>{{ (mensagemOk) | t }}</span>
+    <button type="button" class="link-action" (click)="mensagemOk = ''">{{ 'Fechar' | t }}</button>
   </div>
 
   <div class="alert alert-erro" *ngIf="erroMensagem" role="alert">
-    <span>{{ erroMensagem }}</span>
-    <button type="button" class="link-action" (click)="erroMensagem = ''">Fechar</button>
+    <span>{{ (erroMensagem) | t }}</span>
+    <button type="button" class="link-action" (click)="erroMensagem = ''">{{ 'Fechar' | t }}</button>
   </div>
 
   <!-- INDICADORES -->
@@ -37,9 +37,9 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       </span>
       <div>
-        <span>Hoje</span>
-        <strong>{{ carregando ? '–' : totalHoje }}</strong>
-        <small>consultas no dia</small>
+        <span>{{ 'Hoje' | t }}</span>
+        <strong>{{ (carregando ? '–' : totalHoje) | t }}</strong>
+        <small>{{ 'consultas no dia' | t }}</small>
       </div>
     </button>
 
@@ -48,9 +48,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg>
       </span>
       <div>
-        <span>Em espera</span>
-        <strong>{{ carregando ? '–' : totalEmEspera }}</strong>
-        <small>aguardando atendimento</small>
+        <span>{{ 'Em espera' | t }}</span>
+        <strong>{{ (carregando ? '–' : totalEmEspera) | t }}</strong>
+        <small>{{ 'aguardando atendimento' | t }}</small>
       </div>
     </button>
 
@@ -59,9 +59,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </span>
       <div>
-        <span>Em atendimento</span>
-        <strong>{{ carregando ? '–' : totalEmAtendimento }}</strong>
-        <small>no consultório agora</small>
+        <span>{{ 'Em atendimento' | t }}</span>
+        <strong>{{ (carregando ? '–' : totalEmAtendimento) | t }}</strong>
+        <small>{{ 'no consultório agora' | t }}</small>
       </div>
     </button>
 
@@ -70,9 +70,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
       </span>
       <div>
-        <span>Finalizadas</span>
-        <strong>{{ carregando ? '–' : totalFinalizadas }}</strong>
-        <small>atendimentos concluídos</small>
+        <span>{{ 'Finalizadas' | t }}</span>
+        <strong>{{ (carregando ? '–' : totalFinalizadas) | t }}</strong>
+        <small>{{ 'atendimentos concluídos' | t }}</small>
       </div>
     </button>
   </section>
@@ -81,31 +81,31 @@
   <section class="toolbar">
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" placeholder="Buscar pet ou tutor" [(ngModel)]="termoBusca" (input)="aplicarFiltros()">
-      <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="limparBusca()" aria-label="Limpar busca">
+      <input type="text" [placeholder]="'Buscar pet ou tutor' | t" [(ngModel)]="termoBusca" (input)="aplicarFiltros()">
+      <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="limparBusca()" [attr.aria-label]="'Limpar busca' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </label>
 
-    <div class="segmented" role="group" aria-label="Período">
-      <button type="button" [class.ativo]="periodo === 'hoje'" (click)="definirPeriodo('hoje')">Hoje</button>
-      <button type="button" [class.ativo]="periodo === 'proximas'" (click)="definirPeriodo('proximas')">Próximas</button>
-      <button type="button" [class.ativo]="periodo === 'todas'" (click)="definirPeriodo('todas')">Todas</button>
+    <div class="segmented" role="group" [attr.aria-label]="'Período' | t">
+      <button type="button" [class.ativo]="periodo === 'hoje'" (click)="definirPeriodo('hoje')">{{ 'Hoje' | t }}</button>
+      <button type="button" [class.ativo]="periodo === 'proximas'" (click)="definirPeriodo('proximas')">{{ 'Próximas' | t }}</button>
+      <button type="button" [class.ativo]="periodo === 'todas'" (click)="definirPeriodo('todas')">{{ 'Todas' | t }}</button>
     </div>
 
-    <input type="date" class="sort" aria-label="Filtrar por data"
+    <input type="date" class="sort" [attr.aria-label]="'Filtrar por data' | t"
       [(ngModel)]="dataSelecionada" (change)="periodo = 'todas'; aplicarFiltros()">
 
     <button type="button" class="btn btn-ghost btn-sm" *ngIf="temFiltroAtivo" (click)="limparFiltros()">
-      Limpar filtros
+      {{ 'Limpar filtros' | t }}
     </button>
   </section>
 
   <div class="chips chips-linha">
     <button type="button" class="chip" *ngFor="let f of filtrosStatus"
       [class.ativo]="statusSelecionado === f.valor" (click)="definirStatus(f.valor)">
-      {{ f.rotulo }}
-      <span class="chip-count">{{ contarStatus(f.valor) }}</span>
+      {{ f.rotulo | t }}
+      <span class="chip-count">{{ (contarStatus(f.valor)) | t }}</span>
     </button>
   </div>
 
@@ -113,18 +113,18 @@
   <div class="table-card">
     <div class="carregando" *ngIf="carregando">
       <div class="loader"></div>
-      <span>Sincronizando sua agenda...</span>
+      <span>{{ 'Sincronizando sua agenda...' | t }}</span>
     </div>
 
     <div class="table-wrap" *ngIf="!carregando">
       <table class="tbl">
         <thead>
           <tr>
-            <th>Horário</th>
-            <th>Paciente</th>
-            <th>Tutor</th>
-            <th>Status</th>
-            <th class="col-acoes">Ações</th>
+            <th>{{ 'Horário' | t }}</th>
+            <th>{{ 'Paciente' | t }}</th>
+            <th>{{ 'Tutor' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th class="col-acoes">{{ 'Ações' | t }}</th>
           </tr>
         </thead>
 
@@ -132,11 +132,11 @@
           <tr *ngFor="let c of consultasPaginadas" class="linha" (click)="abrirProntuario(c)">
             <td>
               <div class="horario">
-                <strong>{{ horaReal(c) }}{{ foiAntecipada(c) ? '' : ' – ' + c.hora_fim }}</strong>
+                <strong>{{ (horaReal(c)) | t }}{{ (foiAntecipada(c) ? '' : ' – ' + c.hora_fim) | t }}</strong>
                 <small>
-                  <span class="tag tag-hoje" *ngIf="ehHoje(dataReal(c))">Hoje</span>
-                  <ng-container *ngIf="!ehHoje(dataReal(c))">{{ formatarData(dataReal(c)) }}</ng-container>
-                  <span class="tag tag-antecipada" *ngIf="foiAntecipada(c)" [title]="'Marcada para ' + formatarData(c.data) + ' às ' + c.hora">Antecipada</span>
+                  <span class="tag tag-hoje" *ngIf="ehHoje(dataReal(c))">{{ 'Hoje' | t }}</span>
+                  <ng-container *ngIf="!ehHoje(dataReal(c))">{{ (formatarData(dataReal(c))) | t }}</ng-container>
+                  <span class="tag tag-antecipada" *ngIf="foiAntecipada(c)" [title]="'Marcada para ' + formatarData(c.data) + ' às ' + c.hora">{{ 'Antecipada' | t }}</span>
                 </small>
               </div>
             </td>
@@ -145,17 +145,17 @@
               <div class="pessoa">
                 <div class="avatar avatar-pet" [title]="c.especie"><app-icone-pet [especie]="c.especie"></app-icone-pet></div>
                 <div>
-                  <strong>{{ c.pet }}</strong>
-                  <small>{{ c.especie }} · {{ c.idade }}</small>
+                  <strong>{{ (c.pet) | t }}</strong>
+                  <small>{{ (c.especie) | t }} · {{ (c.idade) | t }}</small>
                 </div>
               </div>
             </td>
 
-            <td class="cell-muted">{{ c.tutor }}</td>
+            <td class="cell-muted">{{ (c.tutor) | t }}</td>
 
             <td>
-              <span class="pill" [ngClass]="pillClasse(c.status)"><i></i>{{ statusRotulo(c.status) }}</span>
-              <small class="aviso-tempo" *ngIf="c.expirado && c.status !== 'FINALIZADO' && c.status !== 'ATRASADO'">Prazo expirado</small>
+              <span class="pill" [ngClass]="pillClasse(c.status)"><i></i>{{ statusRotulo(c.status) | t }}</span>
+              <small class="aviso-tempo" *ngIf="c.expirado && c.status !== 'FINALIZADO' && c.status !== 'ATRASADO'">{{ 'Prazo expirado' | t }}</small>
             </td>
 
             <td class="col-acoes" (click)="$event.stopPropagation()">
@@ -163,22 +163,22 @@
                 <button type="button" class="btn btn-primary btn-sm"
                   *ngIf="podeIniciarAgora(c)" [disabled]="salvando"
                   (click)="pedirInicio(c)">
-                  Iniciar
+                  {{ 'Iniciar' | t }}
                 </button>
 
-                <button type="button" class="btn btn-ghost btn-sm" (click)="abrirProntuario(c)">Prontuário</button>
+                <button type="button" class="btn btn-ghost btn-sm" (click)="abrirProntuario(c)">{{ 'Prontuário' | t }}</button>
 
                 <button type="button" class="btn btn-primary btn-sm"
                   *ngIf="c.status === 'EM ATENDIMENTO' || c.status === 'ATRASADO'"
                   [disabled]="salvando"
                   [title]="c.podeFinalizar ? 'Encerrar consulta' : 'Consulta programada até ' + c.hora_fim"
                   (click)="concluir(c)">
-                  Concluir
+                  {{ 'Concluir' | t }}
                 </button>
 
                 <button type="button" class="btn-mais" *ngIf="temMenuAcoes(c)"
                   [class.aberto]="menuAcoesId === c.id"
-                  aria-label="Mais ações" aria-haspopup="menu" [attr.aria-expanded]="menuAcoesId === c.id"
+                  [attr.aria-label]="'Mais ações' | t" aria-haspopup="menu" [attr.aria-expanded]="menuAcoesId === c.id"
                   (click)="abrirMenuAcoes(c, $event)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
                 </button>
@@ -189,10 +189,10 @@
 
           <tr *ngIf="consultasFiltradas.length === 0">
             <td colspan="5" class="empty">
-              <ng-container *ngIf="!temFiltroAtivo">Você ainda não tem consultas na agenda.</ng-container>
+              <ng-container *ngIf="!temFiltroAtivo">{{ 'Você ainda não tem consultas na agenda.' | t }}</ng-container>
               <ng-container *ngIf="temFiltroAtivo">
-                Nenhuma consulta encontrada com esses filtros.
-                <button type="button" class="link-action" (click)="limparFiltros()">Limpar filtros</button>
+                {{ 'Nenhuma consulta encontrada com esses filtros.' | t }}
+                <button type="button" class="link-action" (click)="limparFiltros()">{{ 'Limpar filtros' | t }}</button>
               </ng-container>
             </td>
           </tr>
@@ -201,44 +201,44 @@
     </div>
 
     <div class="table-footer" *ngIf="!carregando && consultasFiltradas.length > 0">
-      <span>Mostrando {{ consultasPaginadas.length }} de {{ consultasFiltradas.length }} consultas</span>
+      <span>{{ 'Mostrando' | t }} {{ (consultasPaginadas.length) | t }} de {{ (consultasFiltradas.length) | t }} consultas</span>
 
       <div class="paginas" *ngIf="totalPaginas > 1">
-        <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ p }}</button>
-        <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" aria-label="Próxima"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" [attr.aria-label]="'Anterior' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ (p) | t }}</button>
+        <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" [attr.aria-label]="'Próxima' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
   </div>
 
   <!-- MODAL: PRONTUÁRIO -->
   <div class="modal-backdrop" *ngIf="modalProntuarioAberto && prontuarioForm && consultaDoProntuario" (click)="fecharProntuario()">
-    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="titulo-prontuario" (click)="$event.stopPropagation()">
+    <div class="modal modal-lg" [class.modal-soap]="ehAbaSoap()" role="dialog" aria-modal="true" aria-labelledby="titulo-prontuario" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa">
           <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaDoProntuario.especie"></app-icone-pet></span>
           <div>
-            <h2 id="titulo-prontuario">{{ consultaDoProntuario.pet }}</h2>
-            <p>{{ resumoPet(consultaDoProntuario) }}</p>
+            <h2 id="titulo-prontuario">{{ (consultaDoProntuario.pet) | t }}</h2>
+            <p>{{ (resumoPet(consultaDoProntuario)) | t }}</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" aria-label="Fechar" (click)="fecharProntuario()">
+        <button type="button" class="icon-btn" [attr.aria-label]="'Fechar' | t" (click)="fecharProntuario()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <!-- Abas -->
       <div class="abas-wrap">
-        <div class="abas" role="tablist" aria-label="Seções do prontuário">
+        <div class="abas" role="tablist" [attr.aria-label]="'Seções do prontuário' | t">
           <button type="button" role="tab" [class.ativo]="abaProntuario === 'ficha'" [attr.aria-selected]="abaProntuario === 'ficha'" (click)="abaProntuario = 'ficha'">
-            Ficha
-          </button>
-          <button type="button" role="tab" [class.ativo]="abaProntuario === 'historico'" [attr.aria-selected]="abaProntuario === 'historico'" (click)="abaProntuario = 'historico'">
-            Histórico <span class="contagem">{{ historicoDoPet(consultaDoProntuario).length }}</span>
+            {{ 'Ficha' | t }}
           </button>
           <button type="button" role="tab" *ngIf="podeEditarProntuario(consultaDoProntuario)" class="aba-consulta"
-            [class.ativo]="abaProntuario === 'consulta'" [attr.aria-selected]="abaProntuario === 'consulta'" (click)="abaProntuario = 'consulta'">
-            <i class="ponto-vivo"></i> Consulta em andamento
+            [class.ativo]="ehAbaSoap()" [attr.aria-selected]="ehAbaSoap()" (click)="irParaConsulta()">
+            <i class="ponto-vivo"></i> {{ 'Consulta em andamento' | t }}
+          </button>
+          <button type="button" role="tab" [class.ativo]="abaProntuario === 'historico'" [attr.aria-selected]="abaProntuario === 'historico'" (click)="abaProntuario = 'historico'">
+            {{ 'Histórico' | t }} <span class="contagem">{{ (historicoDoPet(consultaDoProntuario).length) | t }}</span>
           </button>
         </div>
       </div>
@@ -247,136 +247,328 @@
 
         <!-- ABA: FICHA DO PET -->
         <ng-container *ngIf="abaProntuario === 'ficha'">
-          <div class="alert alert-erro" *ngIf="erroMensagem && consultaDoProntuario.status === 'EM ESPERA'" role="alert">{{ erroMensagem }}</div>
+          <div class="alert alert-erro" *ngIf="erroMensagem && consultaDoProntuario.status === 'EM ESPERA'" role="alert">{{ (erroMensagem) | t }}</div>
 
           <!-- Consulta de agora -->
           <div class="faixa-consulta">
-            <div class="faixa-data">
-              <strong>{{ diaDoMes(dataReal(consultaDoProntuario)) }}</strong>
-              <small>{{ mesAbreviado(dataReal(consultaDoProntuario)) }}</small>
-            </div>
+            <span class="calendario grande" [attr.aria-label]="formatarData(dataReal(consultaDoProntuario))">
+              <span class="hd-mes">{{ (mesCurto(dataReal(consultaDoProntuario))) | t }}</span>
+              <strong class="hd-dia">{{ (diaDoMes(dataReal(consultaDoProntuario))) | t }}</strong>
+              <span class="hd-ano">{{ (dataReal(consultaDoProntuario).slice(0, 4)) | t }}</span>
+            </span>
             <div class="faixa-info">
-              <strong>{{ consultaDoProntuario.motivo }}</strong>
-              <span *ngIf="!foiAntecipada(consultaDoProntuario)">{{ consultaDoProntuario.hora }} – {{ consultaDoProntuario.hora_fim }}</span>
+              <strong>{{ (consultaDoProntuario.motivo) | t }}</strong>
+              <span *ngIf="!foiAntecipada(consultaDoProntuario)">{{ (consultaDoProntuario.hora) | t }} – {{ (consultaDoProntuario.hora_fim) | t }}</span>
               <span *ngIf="foiAntecipada(consultaDoProntuario)">
-                Iniciada às {{ horaReal(consultaDoProntuario) }} · antecipada de {{ formatarData(consultaDoProntuario.data) }} {{ consultaDoProntuario.hora }}
+                {{ 'Iniciada às' | t }} {{ (horaReal(consultaDoProntuario)) | t }} {{ '· estava marcada para' | t }} {{ (marcadaOriginal(consultaDoProntuario)) | t }}
               </span>
             </div>
-            <span class="pill" [ngClass]="pillClasse(consultaDoProntuario.status)"><i></i>{{ statusRotulo(consultaDoProntuario.status) }}</span>
+            <span class="pill" [ngClass]="pillClasse(consultaDoProntuario.status)"><i></i>{{ statusRotulo(consultaDoProntuario.status) | t }}</span>
           </div>
 
           <div class="colunas">
             <section class="bloco">
-              <h3>Paciente</h3>
+              <h3>{{ 'Paciente' | t }}</h3>
               <dl class="dados">
                 <ng-container *ngFor="let d of dadosPet(consultaDoProntuario)">
-                  <dt>{{ d.rotulo }}</dt><dd>{{ d.valor }}</dd>
+                  <dt>{{ d.rotulo | t }}</dt><dd>{{ (d.valor) | t }}</dd>
                 </ng-container>
               </dl>
-              <p class="sobre-pet" *ngIf="consultaDoProntuario.sobrePet">{{ consultaDoProntuario.sobrePet }}</p>
+              <p class="sobre-pet" *ngIf="consultaDoProntuario.sobrePet">{{ (consultaDoProntuario.sobrePet) | t }}</p>
             </section>
 
             <section class="bloco">
-              <h3>Tutor</h3>
-              <p class="tutor-nome">{{ consultaDoProntuario.tutor }}</p>
+              <h3>{{ 'Tutor' | t }}</h3>
+              <p class="tutor-nome">{{ (consultaDoProntuario.tutor) | t }}</p>
               <a class="contato" *ngIf="consultaDoProntuario.tutorTelefone" [href]="'tel:' + consultaDoProntuario.tutorTelefone">
                 <svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-                {{ consultaDoProntuario.tutorTelefone }}
+                {{ (consultaDoProntuario.tutorTelefone) | t }}
               </a>
               <a class="contato" *ngIf="consultaDoProntuario.tutorEmail" [href]="'mailto:' + consultaDoProntuario.tutorEmail">
                 <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                {{ consultaDoProntuario.tutorEmail }}
+                {{ (consultaDoProntuario.tutorEmail) | t }}
               </a>
-              <p class="sem-contato" *ngIf="!consultaDoProntuario.tutorTelefone && !consultaDoProntuario.tutorEmail">Contato não informado</p>
+              <p class="sem-contato" *ngIf="!consultaDoProntuario.tutorTelefone && !consultaDoProntuario.tutorEmail">{{ 'Contato não informado' | t }}</p>
             </section>
           </div>
 
-          <ng-container *ngIf="!podeEditarProntuario(consultaDoProntuario)">
-            <h3 class="titulo-anotacoes">Anotações desta consulta</h3>
-            <app-prontuario-resumo *ngIf="temRegistro(consultaDoProntuario)" [prontuario]="prontuarioDe(consultaDoProntuario)!"></app-prontuario-resumo>
-            <p class="vazio-suave" *ngIf="!temRegistro(consultaDoProntuario)">
-              {{ consultaDoProntuario.status === 'EM ESPERA' ? 'Ao iniciar a consulta, abre a aba para anotar o atendimento.' : consultaDoProntuario.status === 'CANCELADO' ? 'Consulta cancelada: o dia passou e ela não foi realizada.' : 'Nenhuma anotação registrada.' }}
-            </p>
-          </ng-container>
+          <!-- As anotações ficam todas no Histórico; aqui só um atalho -->
+          <div class="atalho-historico" *ngIf="!podeEditarProntuario(consultaDoProntuario)">
+            <span>{{ (temRegistro(consultaDoProntuario) ? 'As anotações desta consulta estão no histórico do pet.' : consultaDoProntuario.status === 'EM ESPERA' ? 'Ao iniciar a consulta, abre a aba para anotar o atendimento.' : 'Nenhuma anotação registrada nesta consulta.') | t }}</span>
+            <button type="button" class="btn btn-ghost btn-sm" *ngIf="historicoDoPet(consultaDoProntuario).length" (click)="abaProntuario = 'historico'">{{ 'Ver histórico' | t }}</button>
+          </div>
         </ng-container>
 
-        <!-- ABA: HISTÓRICO -->
+        <!-- ABA: HISTÓRICO (com busca por dia, mês, ano ou palavra) -->
         <ng-container *ngIf="abaProntuario === 'historico'">
-          <ul class="historico" *ngIf="historicoDoPet(consultaDoProntuario).length > 0">
-            <li *ngFor="let h of historicoDoPet(consultaDoProntuario)">
-              <div class="historico-topo">
-                <strong>{{ formatarData(h.data) }} · {{ h.hora }}</strong>
-                <span class="pill" [ngClass]="pillClasse(h.status)"><i></i>{{ statusRotulo(h.status) }}</span>
+          <ng-container *ngIf="historicoDoPet(consultaDoProntuario).length > 0">
+            <div class="busca-historico">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label for="busca-hist" class="sr-only">{{ 'Pesquisar no histórico' | t }}</label>
+              <input id="busca-hist" type="search" [placeholder]="'Pesquise um dia (14/08/2026), mês (maio) ou palavra (vacina)' | t"
+                [(ngModel)]="buscaHistorico" />
+              <button type="button" class="btn btn-ghost btn-sm" *ngIf="buscaHistorico || anoHistorico !== 'Todos'" (click)="limparBuscaHistorico()">{{ 'Limpar' | t }}</button>
+            </div>
+            <div class="anos-historico">
+              <span>{{ 'Ano:' | t }}</span>
+              <button type="button" *ngFor="let ano of anosHistorico(consultaDoProntuario)" class="chip-ano"
+                [class.ativo]="anoHistorico === ano" [attr.aria-pressed]="anoHistorico === ano" (click)="anoHistorico = ano">{{ (ano) | t }}</button>
+              <small class="contagem-busca">{{ (historicoFiltrado(consultaDoProntuario).length) | t }} de {{ (historicoDoPet(consultaDoProntuario).length) | t }}</small>
+            </div>
+          </ng-container>
+          <ul class="historico" *ngIf="historicoFiltrado(consultaDoProntuario).length > 0">
+            <li *ngFor="let h of historicoFiltrado(consultaDoProntuario)" [class.aberto]="historicoAberto === h.id">
+              <!-- Linha compacta: clica para abrir tudo -->
+              <button type="button" class="hist-linha" [attr.aria-expanded]="historicoAberto === h.id" (click)="alternarHistorico(h.id)">
+                <span class="calendario" [attr.aria-label]="formatarData(dataReal(h))">
+                  <span class="hd-mes">{{ (mesCurto(dataReal(h))) | t }}</span>
+                  <strong class="hd-dia">{{ (diaDoMes(dataReal(h))) | t }}</strong>
+                  <span class="hd-ano">{{ (dataReal(h).slice(0, 4)) | t }}</span>
+                </span>
+                <span class="hist-texto">
+                  <strong>{{ (tituloHistorico(h)) | t }}</strong>
+                  <small>{{ (h.motivo) | t }} · {{ (horaReal(h)) | t }}{{ (veterinarioDe(h) ? ' · ' + veterinarioDe(h) : '') | t }}</small>
+                </span>
+                <span class="pill" [ngClass]="pillClasse(h.status)"><i></i>{{ (statusRotulo(h.status)) | t }}</span>
+                <svg class="ico hist-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="hist-detalhe" *ngIf="historicoAberto === h.id">
+                <div class="doc-acoes" *ngIf="temRegistro(h)">
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="baixarPdfHistorico(h)">{{ 'Baixar PDF' | t }}</button>
+                </div>
+                <app-prontuario-documento *ngIf="temRegistro(h)" [prontuario]="prontuarioDe(h)!" [paciente]="pacienteDoc(h)"></app-prontuario-documento>
+                <p class="nota" *ngIf="!temRegistro(h)">{{ 'Sem anotações nesta consulta.' | t }}</p>
+
+              <!-- Adendo: correção sem rasura, só em registro assinado -->
+              <ng-container *ngIf="temProntuario(h)">
+                <button type="button" class="btn btn-ghost btn-sm btn-adendo" *ngIf="adendoConsultaId !== h.id" (click)="abrirAdendo(h.id)">{{ '+ Adicionar adendo' | t }}</button>
+                <div class="adendo-form" *ngIf="adendoConsultaId === h.id">
+                  <p class="nota">{{ 'O registro assinado não muda. O adendo fica abaixo dele, com seu nome, CRMV, data e motivo.' | t }}</p>
+                  <div class="alert alert-erro" *ngIf="adendoErro" role="alert">{{ (adendoErro) | t }}</div>
+                  <div class="campo">
+                    <label [for]="'ad-texto-' + h.id">{{ 'Adendo' | t }}</label>
+                    <textarea [id]="'ad-texto-' + h.id" rows="3" maxlength="2000" [placeholder]="'O que precisa ser corrigido ou acrescentado' | t" [(ngModel)]="adendoTexto"></textarea>
+                  </div>
+                  <div class="campo">
+                    <label [for]="'ad-motivo-' + h.id">{{ 'Motivo' | t }}</label>
+                    <input [id]="'ad-motivo-' + h.id" type="text" maxlength="300" [placeholder]="'Ex.: chegada do laudo do ultrassom' | t" [(ngModel)]="adendoMotivo" />
+                  </div>
+                  <div class="linha-botoes">
+                    <button type="button" class="btn btn-ghost btn-sm" (click)="fecharAdendo()">{{ 'Cancelar' | t }}</button>
+                    <button type="button" class="btn btn-primary btn-sm" (click)="salvarAdendo()">{{ 'Salvar adendo' | t }}</button>
+                  </div>
+                </div>
+              </ng-container>
               </div>
-              <p class="historico-motivo">{{ h.motivo }}</p>
-              <app-prontuario-resumo *ngIf="temRegistro(h)" [prontuario]="prontuarioDe(h)!"></app-prontuario-resumo>
-              <p class="nota" *ngIf="!temRegistro(h)">Sem anotações nesta consulta.</p>
             </li>
           </ul>
+          <p class="vazio-suave" *ngIf="historicoDoPet(consultaDoProntuario).length > 0 && historicoFiltrado(consultaDoProntuario).length === 0">
+            {{ 'Nenhum atendimento encontrado para essa busca.' | t }}
+          </p>
           <p class="vazio-suave" *ngIf="historicoDoPet(consultaDoProntuario).length === 0">
-            Esta é a primeira consulta de {{ consultaDoProntuario.pet }} registrada.
+            {{ 'Esta é a primeira consulta de' | t }} {{ (consultaDoProntuario.pet) | t }} {{ 'registrada.' | t }}
           </p>
         </ng-container>
 
-        <!-- ABA: CONSULTA EM ANDAMENTO (só aparece depois de iniciar) -->
-        <ng-container *ngIf="abaProntuario === 'consulta' && podeEditarProntuario(consultaDoProntuario)">
-          <p class="nota topo-consulta">{{ formatarData(consultaDoProntuario.data) }} · {{ consultaDoProntuario.hora }} – {{ consultaDoProntuario.hora_fim }} · {{ consultaDoProntuario.motivo }}</p>
-          <div class="alert alert-info" *ngIf="avisoProntuario">{{ avisoProntuario }}</div>
-          <div class="alert alert-erro" *ngIf="erroProntuario" role="alert">{{ erroProntuario }}</div>
+        <!-- ABAS S / O / A / P (só com a consulta iniciada e o registro em rascunho) -->
+        <div class="soap" *ngIf="ehAbaSoap() && podeEditarProntuario(consultaDoProntuario)">
+          <div class="soap-form" (input)="agendarAutosave()" (change)="agendarAutosave()">
+            <!-- Etapas do atendimento: avança com Próximo / Voltar -->
+            <ol class="etapas" [attr.aria-label]="'Etapas do atendimento' | t">
+              <li *ngFor="let a of abasSoap; let i = index" [class.atual]="abaProntuario === a.id" [class.feita]="indicePasso() > i">
+                <button type="button" (click)="abaProntuario = a.id" [attr.aria-current]="abaProntuario === a.id ? 'step' : null">
+                  <span class="num">{{ (i + 1) | t }}</span>{{ a.rotulo | t }}
+                </button>
+              </li>
+            </ol>
+            <div class="faixa-registro">
+              <span><strong>{{ (formatarData(prontuarioForm.data)) | t }}</strong> · {{ (prontuarioForm.hora) | t }}</span>
+              <label class="sr-only" for="pr-mod">{{ 'Modalidade' | t }}</label>
+              <select id="pr-mod" [(ngModel)]="prontuarioForm.modalidade">
+                <option *ngFor="let m of modalidades" [ngValue]="m.valor">{{ m.rotulo | t }}</option>
+              </select>
+              <span>{{ (prontuarioForm.responsavel.nome || 'Veterinário(a)') | t }} ·
+                <strong [class.falta]="!prontuarioForm.responsavel.crmv">{{ (prontuarioForm.responsavel.crmv ? 'CRMV ' + prontuarioForm.responsavel.crmv : 'sem CRMV') | t }}</strong></span>
+            </div>
+            <div class="alert alert-info" *ngIf="avisoProntuario">{{ (avisoProntuario) | t }}</div>
+            <div class="alert alert-erro" *ngIf="erroProntuario" role="alert">{{ (erroProntuario) | t }}</div>
 
-          <div class="form-grid">
-            <div class="campo">
-              <label for="pr-peso">Peso (kg)</label>
-              <input id="pr-peso" type="text" inputmode="decimal" maxlength="5" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3"
-                placeholder="Ex.: 12.5" [(ngModel)]="prontuarioForm.peso" />
+            <!-- S -->
+            <div class="form-grid" *ngIf="abaProntuario === 'S'">
+              <p class="nota span-2">{{ 'O que o tutor conta sobre o animal.' | t }}</p>
+              <div class="campo span-2">
+                <label for="pr-queixa">{{ 'Queixa principal *' | t }}</label>
+                <textarea id="pr-queixa" maxlength="1000" rows="2" [placeholder]="'Ex.: vômito há 2 dias, sem apetite' | t" [(ngModel)]="prontuarioForm.subjetivo.queixaPrincipal"></textarea>
+              </div>
+              <div class="campo span-2">
+                <label for="pr-hist">{{ 'Histórico (início, alimentação, ambiente)' | t }}</label>
+                <textarea id="pr-hist" maxlength="2000" rows="3" [(ngModel)]="prontuarioForm.subjetivo.historico"></textarea>
+              </div>
+              <div class="campo span-2">
+                <label for="pr-meds">{{ 'Medicamentos em uso' | t }}</label>
+                <input id="pr-meds" type="text" maxlength="500" [placeholder]="'Nenhum' | t" [(ngModel)]="prontuarioForm.subjetivo.medicamentosEmUso" />
+              </div>
             </div>
-            <div class="campo">
-              <label for="pr-temp">Temperatura (°C)</label>
-              <input id="pr-temp" type="text" inputmode="decimal" maxlength="4" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3"
-                placeholder="Ex.: 38.5" [(ngModel)]="prontuarioForm.temperatura" />
+
+            <!-- O -->
+            <div *ngIf="abaProntuario === 'O'">
+              <p class="nota">{{ 'O que foi medido e examinado.' | t }}</p>
+              <div class="sinais-grid">
+                <div class="campo"><label for="pr-peso">{{ 'Peso (kg) *' | t }}</label>
+                  <input id="pr-peso" type="text" inputmode="decimal" maxlength="6" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="12.5" [(ngModel)]="prontuarioForm.objetivo.sinais.pesoKg" /></div>
+                <div class="campo"><label for="pr-temp">{{ 'Temperatura (°C) *' | t }}</label>
+                  <input id="pr-temp" type="text" inputmode="decimal" maxlength="4" appSoNumeros [permitirDecimal]="true" [maxDigitos]="2" placeholder="38.5" [(ngModel)]="prontuarioForm.objetivo.sinais.temperaturaC" /></div>
+                <div class="campo"><label for="pr-fc">{{ 'FC (bpm)' | t }}</label>
+                  <input id="pr-fc" type="text" inputmode="numeric" maxlength="3" appSoNumeros [maxDigitos]="3" [(ngModel)]="prontuarioForm.objetivo.sinais.frequenciaCardiaca" /></div>
+                <div class="campo"><label for="pr-fr">{{ 'FR (mpm)' | t }}</label>
+                  <input id="pr-fr" type="text" inputmode="numeric" maxlength="3" appSoNumeros [maxDigitos]="3" [(ngModel)]="prontuarioForm.objetivo.sinais.frequenciaRespiratoria" /></div>
+                <div class="campo"><label for="pr-tpc">{{ 'TPC (s)' | t }}</label>
+                  <input id="pr-tpc" type="text" inputmode="decimal" maxlength="3" appSoNumeros [permitirDecimal]="true" [maxDigitos]="2" [(ngModel)]="prontuarioForm.objetivo.sinais.tpcSegundos" /></div>
+                <div class="campo"><label for="pr-muc">{{ 'Mucosas' | t }}</label>
+                  <select id="pr-muc" [(ngModel)]="prontuarioForm.objetivo.sinais.mucosas">
+                    <option value="">{{ 'Não avaliado' | t }}</option><option value="Normocoradas">{{ 'Normocoradas' | t }}</option><option value="Hipocoradas">{{ 'Hipocoradas' | t }}</option>
+                    <option value="Hiperêmicas">{{ 'Hiperêmicas' | t }}</option><option value="Ictéricas">{{ 'Ictéricas' | t }}</option><option value="Cianóticas">{{ 'Cianóticas' | t }}</option>
+                  </select></div>
+                <div class="campo"><label for="pr-hid">{{ 'Desidratação' | t }}</label>
+                  <select id="pr-hid" [(ngModel)]="prontuarioForm.objetivo.sinais.desidratacao">
+                    <option value="">{{ 'Não avaliado' | t }}</option><option value="Ausente">{{ 'Ausente' | t }}</option><option value="Leve">{{ 'Leve' | t }}</option><option value="Moderada">{{ 'Moderada' | t }}</option><option value="Grave">{{ 'Grave' | t }}</option>
+                  </select></div>
+                <div class="campo"><label for="pr-ecc">{{ 'Escore corporal (1 a 9)' | t }}</label>
+                  <input id="pr-ecc" type="text" inputmode="numeric" maxlength="1" appSoNumeros [maxDigitos]="1" [(ngModel)]="prontuarioForm.objetivo.sinais.escoreCorporal" /></div>
+              </div>
+              <div class="form-grid">
+                <div class="campo span-2" *ngIf="!prontuarioForm.objetivo.sinais.pesoKg || !prontuarioForm.objetivo.sinais.temperaturaC">
+                  <label for="pr-semmed">{{ 'Não deu para medir peso ou temperatura? Explique' | t }}</label>
+                  <input id="pr-semmed" type="text" maxlength="300" [placeholder]="'Ex.: animal agressivo; teleorientação' | t" [(ngModel)]="prontuarioForm.objetivo.sinais.motivoSemMedida" />
+                </div>
+                <div class="campo span-2">
+                  <label for="pr-geral">{{ 'Estado geral' | t }}</label>
+                  <input id="pr-geral" type="text" maxlength="200" [placeholder]="'Alerta, apático, prostrado…' | t" [(ngModel)]="prontuarioForm.objetivo.sinais.estadoGeral" />
+                </div>
+                <div class="campo span-2">
+                  <label for="pr-exame">{{ 'Exame físico' | t }}</label>
+                  <textarea id="pr-exame" maxlength="2000" rows="3" [placeholder]="'Ausculta, palpação, linfonodos…' | t" [(ngModel)]="prontuarioForm.objetivo.exameFisico"></textarea>
+                </div>
+                <div class="campo span-2">
+                  <label for="pr-novoexame">{{ 'Exames solicitados' | t }}</label>
+                  <div class="chips-exames">
+                    <span class="chip-exame" *ngFor="let ex of prontuarioForm.objetivo.examesSolicitados; let i = index">
+                      {{ (ex) | t }} <button type="button" [attr.aria-label]="'Remover ' + ex" (click)="removerExame(i)">{{ '×' | t }}</button>
+                    </span>
+                  </div>
+                  <div class="linha-add">
+                    <input id="pr-novoexame" type="text" maxlength="100" [placeholder]="'Ex.: hemograma' | t" [(ngModel)]="novoExame" (keydown.enter)="adicionarExame(); $event.preventDefault()" />
+                    <button type="button" class="btn btn-ghost btn-sm" (click)="adicionarExame()">{{ 'Adicionar' | t }}</button>
+                  </div>
+                </div>
+                <div class="campo span-2">
+                  <label for="pr-res">{{ 'Resultados de exames' | t }}</label>
+                  <textarea id="pr-res" maxlength="2000" rows="2" [(ngModel)]="prontuarioForm.objetivo.resultadosExames"></textarea>
+                </div>
+              </div>
             </div>
-            <div class="campo span-2">
-              <label for="pr-queixa">Queixa principal</label>
-              <textarea id="pr-queixa" maxlength="1000" rows="2" placeholder="O que o tutor relatou" [(ngModel)]="prontuarioForm.queixa"></textarea>
+
+            <!-- A -->
+            <div class="form-grid" *ngIf="abaProntuario === 'A'">
+              <p class="nota span-2">{{ 'A conclusão do veterinário.' | t }}</p>
+              <div class="campo span-2">
+                <label for="pr-dp">{{ 'Diagnóstico presuntivo *' | t }}</label>
+                <input id="pr-dp" type="text" maxlength="300" [placeholder]="'Pode ser “a esclarecer” enquanto os exames não chegam' | t" [(ngModel)]="prontuarioForm.avaliacao.diagnosticoPresuntivo" />
+              </div>
+              <div class="campo span-2">
+                <label for="pr-dc">{{ 'Diagnóstico conclusivo' | t }}</label>
+                <input id="pr-dc" type="text" maxlength="300" [placeholder]="'Quando houver confirmação' | t" [(ngModel)]="prontuarioForm.avaliacao.diagnosticoConclusivo" />
+              </div>
+              <div class="campo span-2">
+                <label for="pr-dd">{{ 'Diagnósticos diferenciais' | t }}</label>
+                <textarea id="pr-dd" maxlength="1000" rows="2" [(ngModel)]="prontuarioForm.avaliacao.diferenciais"></textarea>
+              </div>
             </div>
-            <div class="campo span-2">
-              <label for="pr-exame">Exame físico</label>
-              <textarea id="pr-exame" maxlength="1000" rows="2" placeholder="Mucosas, hidratação, ausculta, palpação…" [(ngModel)]="prontuarioForm.exame"></textarea>
-            </div>
-            <div class="campo span-2">
-              <label for="pr-diag">Diagnóstico</label>
-              <textarea id="pr-diag" maxlength="1000" rows="2" placeholder="Diagnóstico ou suspeita" [(ngModel)]="prontuarioForm.diagnostico"></textarea>
-            </div>
-            <div class="campo span-2">
-              <label for="pr-proc">Procedimentos realizados</label>
-              <textarea id="pr-proc" maxlength="1000" rows="3" placeholder="Ex.: aplicação da vacina V10, limpeza de ouvido…" [(ngModel)]="prontuarioForm.procedimentos"></textarea>
-            </div>
-            <div class="campo span-2">
-              <label for="pr-presc">Prescrição e orientações</label>
-              <textarea id="pr-presc" maxlength="1000" rows="2" placeholder="Medicamentos, doses e cuidados em casa" [(ngModel)]="prontuarioForm.prescricao"></textarea>
-            </div>
-            <div class="campo span-2">
-              <label for="pr-obs">Observações / retorno</label>
-              <textarea id="pr-obs" maxlength="1000" rows="2" placeholder="Ex.: retorno em 15 dias" [(ngModel)]="prontuarioForm.observacoes"></textarea>
+
+            <!-- P -->
+            <div *ngIf="abaProntuario === 'P'">
+              <p class="nota">{{ 'O que foi feito e o que fazer daqui para frente.' | t }}</p>
+
+              <h4 class="sub">{{ 'Procedimentos realizados' | t }}</h4>
+              <div class="linha-item" *ngFor="let pr of prontuarioForm.plano.procedimentos; let i = index">
+                <input type="text" maxlength="300" [attr.aria-label]="'Procedimento ' + (i + 1)" [placeholder]="'Ex.: aplicação de antiemético SC' | t" [(ngModel)]="pr.descricao" />
+                <small>{{ (horaDe(pr.realizadoEm)) | t }} · {{ (pr.profissional.nome) | t }}{{ (pr.profissional.crmv ? ', CRMV ' + pr.profissional.crmv : '') | t }}</small>
+                <button type="button" class="icon-btn" [attr.aria-label]="'Remover procedimento ' + (i + 1)" (click)="removerItem(prontuarioForm.plano.procedimentos, i)">{{ '×' | t }}</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" (click)="adicionarProcedimento()">{{ '+ Procedimento' | t }}</button>
+
+              <h4 class="sub">{{ 'Prescrição' | t }}</h4>
+              <div class="linha-presc" *ngFor="let rx of prontuarioForm.plano.prescricoes; let i = index">
+                <input type="text" maxlength="120" [placeholder]="'Medicamento' | t" [attr.aria-label]="'Medicamento' | t" [(ngModel)]="rx.medicamento" />
+                <input type="text" maxlength="60" [placeholder]="'Dose' | t" [attr.aria-label]="'Dose' | t" [(ngModel)]="rx.dose" />
+                <input type="text" maxlength="40" [placeholder]="'Via' | t" [attr.aria-label]="'Via' | t" [(ngModel)]="rx.via" />
+                <input type="text" maxlength="60" [placeholder]="'Frequência' | t" [attr.aria-label]="'Frequência' | t" [(ngModel)]="rx.frequencia" />
+                <input type="text" maxlength="60" [placeholder]="'Duração' | t" [attr.aria-label]="'Duração' | t" [(ngModel)]="rx.duracao" />
+                <button type="button" class="icon-btn" [attr.aria-label]="'Remover medicamento' | t" (click)="removerItem(prontuarioForm.plano.prescricoes, i)">{{ '×' | t }}</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" (click)="adicionarPrescricao()">{{ '+ Medicamento' | t }}</button>
+
+              <h4 class="sub">{{ 'Vacinas aplicadas' | t }}</h4>
+              <div class="linha-presc" *ngFor="let v of prontuarioForm.plano.imunizacoes; let i = index">
+                <input type="text" maxlength="80" [placeholder]="'Vacina' | t" [attr.aria-label]="'Vacina' | t" [(ngModel)]="v.vacina" />
+                <input type="text" maxlength="80" [placeholder]="'Fabricante' | t" [attr.aria-label]="'Fabricante' | t" [(ngModel)]="v.fabricante" />
+                <input type="text" maxlength="40" [placeholder]="'Lote' | t" [attr.aria-label]="'Lote' | t" [(ngModel)]="v.lote" />
+                <input type="date" [attr.aria-label]="'Próxima dose' | t" [attr.title]="'Próxima dose' | t" [(ngModel)]="v.proximaDose" />
+                <span></span>
+                <button type="button" class="icon-btn" [attr.aria-label]="'Remover vacina' | t" (click)="removerItem(prontuarioForm.plano.imunizacoes, i)">{{ '×' | t }}</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" (click)="adicionarVacina()">{{ '+ Vacina' | t }}</button>
+
+              <div class="form-grid" style="margin-top: 14px">
+                <div class="campo">
+                  <label for="pr-ori">{{ 'Orientações ao tutor' | t }}</label>
+                  <textarea id="pr-ori" maxlength="2000" rows="3" [placeholder]="'Cuidados em casa, sinais de alerta' | t" [(ngModel)]="prontuarioForm.plano.orientacoes"></textarea>
+                </div>
+                <div class="campo">
+                  <label for="pr-ret">{{ 'Data do retorno' | t }}</label>
+                  <input id="pr-ret" type="date" [min]="hojeIso" [(ngModel)]="prontuarioForm.plano.retornoEm" />
+                  <small class="dica">{{ 'O tutor vê um aviso com essa data na página dele.' | t }}</small>
+                </div>
+              </div>
             </div>
           </div>
-        </ng-container>
+
+          <!-- Lista do que falta para finalizar -->
+          <aside class="checklist" *ngIf="validacao">
+            <h4>{{ 'Para finalizar' | t }}</h4>
+            <ul>
+              <li *ngFor="let item of validacao.itens" [class.ok]="item.ok" [class.falta]="!item.ok">
+                <button type="button" (click)="irParaAba(item.aba)">
+                  <span aria-hidden="true">{{ (item.ok ? '✓' : '○') | t }}</span> {{ item.rotulo | t }}
+                </button>
+              </li>
+            </ul>
+            <p class="aviso-faixa" *ngFor="let a of validacao.avisos">{{ (a) | t }}</p>
+            <p class="nota">{{ 'Depois de assinado, o texto não muda. Correções viram adendos.' | t }}</p>
+          </aside>
+        </div>
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" (click)="fecharProntuario()">Fechar</button>
+        <span class="salvo-as" *ngIf="podeEditarProntuario(consultaDoProntuario) && salvoAs">{{ 'Rascunho salvo às' | t }} {{ (salvoAs) | t }}</span>
+        <button type="button" class="btn btn-ghost" (click)="fecharProntuario()">{{ (podeEditarProntuario(consultaDoProntuario) ? 'Fechar e continuar depois' : 'Fechar') | t }}</button>
         <button type="button" class="btn btn-primary"
           *ngIf="consultaDoProntuario.status === 'EM ESPERA'" [disabled]="salvando"
           (click)="pedirInicio(consultaDoProntuario)">
-          {{ ehAntecipacao(consultaDoProntuario) ? 'Antecipar atendimento' : 'Iniciar consulta' }}
+          {{ (ehAntecipacao(consultaDoProntuario) ? 'Antecipar atendimento' : 'Iniciar consulta') | t }}
         </button>
         <ng-container *ngIf="podeEditarProntuario(consultaDoProntuario)">
-          <button type="button" class="btn btn-ghost" *ngIf="abaProntuario !== 'consulta'" (click)="abaProntuario = 'consulta'">Ir para a consulta</button>
-          <ng-container *ngIf="abaProntuario === 'consulta'">
-            <button type="button" class="btn btn-ghost" (click)="salvarProntuario()">Salvar</button>
-            <button type="button" class="btn btn-primary" [disabled]="salvando" (click)="salvarProntuario(true)">Salvar e concluir consulta</button>
-          </ng-container>
+          <button type="button" class="btn btn-ghost" *ngIf="!ehAbaSoap()" (click)="irParaConsulta()">{{ 'Ir para a consulta' | t }}</button>
+          <button type="button" class="btn btn-ghost" *ngIf="ehAbaSoap() && abaProntuario !== 'S'" (click)="passo(-1)">{{ '← Voltar' | t }}</button>
+          <button type="button" class="btn btn-primary" *ngIf="ehAbaSoap() && abaProntuario !== 'P'" (click)="passo(1)">
+            {{ 'Próximo:' | t }} {{ (abasSoap[indicePasso() + 1].rotulo) | t }} →
+          </button>
+          <button type="button" class="btn btn-primary" *ngIf="abaProntuario === 'P'" [disabled]="salvando || finalizando" (click)="finalizarEAssinar()">
+            {{ (finalizando ? 'Assinando…' : itensFaltando() ? 'Finalizar e assinar (' + itensFaltando() + ' pendente' + (itensFaltando() > 1 ? 's' : '') + ')' : 'Finalizar e assinar') | t }}
+          </button>
         </ng-container>
+        <button type="button" class="btn btn-primary" *ngIf="temProntuario(consultaDoProntuario) && (consultaDoProntuario.status === 'EM ATENDIMENTO' || consultaDoProntuario.status === 'ATRASADO')"
+          [disabled]="salvando" (click)="concluir(consultaDoProntuario)">{{ 'Concluir consulta' | t }}</button>
       </div>
     </div>
   </div>
@@ -388,24 +580,24 @@
         <span class="modal-icon icone-antecipar">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         </span>
-        <h2 id="titulo-antecipar">Antecipar atendimento?</h2>
+        <h2 id="titulo-antecipar">{{ 'Antecipar atendimento?' | t }}</h2>
         <p>
-          A consulta de <strong>{{ consultaParaAntecipar.pet }}</strong> está marcada para
-          <strong>{{ quandoMarcada(consultaParaAntecipar) }}</strong>. Quer começar agora?
+          {{ 'A consulta de' | t }} <strong>{{ (consultaParaAntecipar.pet) | t }}</strong> {{ 'está marcada para' | t }}
+          <strong>{{ (quandoMarcada(consultaParaAntecipar)) | t }}</strong>{{ '. Quer começar agora?' | t }}
         </p>
         <div class="campo motivo-acao">
-          <label for="motivo-antecipar">Por que antecipar? <span class="obrigatorio">*</span></label>
-          <textarea id="motivo-antecipar" rows="3" maxlength="300" placeholder="Ex.: o tutor chegou mais cedo e o pet está com dor"
+          <label for="motivo-antecipar">{{ 'Por que antecipar?' | t }} <span class="obrigatorio">*</span></label>
+          <textarea id="motivo-antecipar" rows="3" maxlength="300" [placeholder]="'Ex.: o tutor chegou mais cedo e o pet está com dor' | t"
             [(ngModel)]="motivoAcao" (ngModelChange)="erroMotivo = ''" [class.invalido]="!!erroMotivo"></textarea>
           <div class="motivo-rodape">
-            <small class="erro-campo" *ngIf="erroMotivo">{{ erroMotivo }}</small>
-            <small class="contador-motivo">{{ motivoAcao.length }}/300 · fica registrado no prontuário</small>
+            <small class="erro-campo" *ngIf="erroMotivo">{{ (erroMotivo) | t }}</small>
+            <small class="contador-motivo">{{ (motivoAcao.length) | t }}{{ '/300 · fica registrado no prontuário' | t }}</small>
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" (click)="cancelarAntecipacao()">Voltar</button>
-        <button type="button" class="btn btn-primary" [disabled]="salvando" (click)="confirmarAntecipacao()">Começar agora</button>
+        <button type="button" class="btn btn-ghost" (click)="cancelarAntecipacao()">{{ 'Voltar' | t }}</button>
+        <button type="button" class="btn btn-primary" [disabled]="salvando" (click)="confirmarAntecipacao()">{{ 'Começar agora' | t }}</button>
       </div>
     </div>
   </div>
@@ -416,22 +608,22 @@
     <button type="button" role="menuitem" class="item-azul" (click)="pedirInicio(m)">
       <span class="item-icone"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
       <span class="item-texto">
-        <strong>{{ ehAntecipacao(m) ? 'Antecipar' : 'Iniciar agora' }}</strong>
-        <small>{{ ehAntecipacao(m) ? 'Era ' + quandoMarcada(m) : 'Já está no horário' }}</small>
+        <strong>{{ (ehAntecipacao(m) ? 'Antecipar' : 'Iniciar agora') | t }}</strong>
+        <small>{{ (ehAntecipacao(m) ? 'Era ' + quandoMarcada(m) : 'Já está no horário') | t }}</small>
       </span>
     </button>
     <button type="button" role="menuitem" class="item-roxo" (click)="pedirReagendamento(m)">
       <span class="item-icone"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
       <span class="item-texto">
-        <strong>Reagendar</strong>
-        <small>Outro dia ou horário</small>
+        <strong>{{ 'Reagendar' | t }}</strong>
+        <small>{{ 'Outro dia ou horário' | t }}</small>
       </span>
     </button>
     <hr />
     <button type="button" role="menuitem" class="item-vermelho" (click)="pedirCancelamento(m)">
       <span class="item-icone"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
       <span class="item-texto">
-        <strong>Cancelar consulta</strong>
+        <strong>{{ 'Cancelar consulta' | t }}</strong>
       </span>
     </button>
   </div>
@@ -443,24 +635,23 @@
         <span class="modal-icon">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
         </span>
-        <h2 id="titulo-cancelar">Cancelar consulta?</h2>
+        <h2 id="titulo-cancelar">{{ 'Cancelar consulta?' | t }}</h2>
         <p>
-          A consulta de <strong>{{ consultaParaCancelar.pet }}</strong> ({{ quandoMarcada(consultaParaCancelar) }})
-          será cancelada. Isso não pode ser desfeito.
+          {{ 'A consulta de' | t }} <strong>{{ (consultaParaCancelar.pet) | t }}</strong> ({{ (quandoMarcada(consultaParaCancelar)) | t }}{{ ') será cancelada. Isso não pode ser desfeito.' | t }}
         </p>
         <div class="campo motivo-acao">
-          <label for="motivo-cancelar">Por que cancelar? <span class="obrigatorio">*</span></label>
-          <textarea id="motivo-cancelar" rows="3" maxlength="300" placeholder="Ex.: o tutor avisou que não vai conseguir vir"
+          <label for="motivo-cancelar">{{ 'Por que cancelar?' | t }} <span class="obrigatorio">*</span></label>
+          <textarea id="motivo-cancelar" rows="3" maxlength="300" [placeholder]="'Ex.: o tutor avisou que não vai conseguir vir' | t"
             [(ngModel)]="motivoAcao" (ngModelChange)="erroMotivo = ''" [class.invalido]="!!erroMotivo"></textarea>
           <div class="motivo-rodape">
-            <small class="erro-campo" *ngIf="erroMotivo">{{ erroMotivo }}</small>
-            <small class="contador-motivo">{{ motivoAcao.length }}/300 · fica registrado no prontuário</small>
+            <small class="erro-campo" *ngIf="erroMotivo">{{ (erroMotivo) | t }}</small>
+            <small class="contador-motivo">{{ (motivoAcao.length) | t }}{{ '/300 · fica registrado no prontuário' | t }}</small>
           </div>
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" (click)="voltarCancelamento()">Voltar</button>
-        <button type="button" class="btn btn-danger" [disabled]="salvando" (click)="confirmarCancelamento()">Cancelar consulta</button>
+        <button type="button" class="btn btn-ghost" (click)="voltarCancelamento()">{{ 'Voltar' | t }}</button>
+        <button type="button" class="btn btn-danger" [disabled]="salvando" (click)="confirmarCancelamento()">{{ 'Cancelar consulta' | t }}</button>
       </div>
     </div>
   </div>
@@ -472,52 +663,52 @@
         <div class="pessoa">
           <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaParaReagendar.especie"></app-icone-pet></span>
           <div>
-            <h2 id="titulo-reagendar">Reagendar · {{ consultaParaReagendar.pet }}</h2>
-            <p>Hoje marcada para {{ quandoMarcada(consultaParaReagendar) }} · {{ consultaParaReagendar.motivo }}</p>
+            <h2 id="titulo-reagendar">{{ 'Reagendar ·' | t }} {{ (consultaParaReagendar.pet) | t }}</h2>
+            <p>{{ 'Hoje marcada para' | t }} {{ (quandoMarcada(consultaParaReagendar)) | t }} · {{ (consultaParaReagendar.motivo) | t }}</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" aria-label="Fechar" (click)="fecharReagendamento()">
+        <button type="button" class="icon-btn" [attr.aria-label]="'Fechar' | t" (click)="fecharReagendamento()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <div class="modal-body">
-        <div class="alert alert-erro reag-alerta" *ngIf="reagErro" role="alert">{{ reagErro }}</div>
+        <div class="alert alert-erro reag-alerta" *ngIf="reagErro" role="alert">{{ (reagErro) | t }}</div>
 
         <div class="campo">
-          <label for="reag-data">Novo dia</label>
+          <label for="reag-data">{{ 'Novo dia' | t }}</label>
           <input id="reag-data" type="date" [min]="hojeIso" [ngModel]="reagData" (ngModelChange)="escolherDataReagendamento($event)" />
         </div>
 
-        <p class="campo-label reag-titulo">Novo horário</p>
-        <p class="nota" *ngIf="!reagData">Escolha o dia para ver os horários livres.</p>
+        <p class="campo-label reag-titulo">{{ 'Novo horário' | t }}</p>
+        <p class="nota" *ngIf="!reagData">{{ 'Escolha o dia para ver os horários livres.' | t }}</p>
         <div class="slots" *ngIf="reagData">
           <button type="button" *ngFor="let h of horariosDoDia" class="slot"
             [class.ativo]="reagHora === h" [disabled]="horarioReagIndisponivel(h)"
             (click)="reagHora = h; reagErro = ''">
-            {{ h }}
+            {{ (h) | t }}
           </button>
         </div>
 
         <p class="reag-resumo" *ngIf="reagData && reagHora">
-          Nova data: <strong>{{ formatarData(reagData) }} às {{ reagHora }}</strong>. A consulta antiga será cancelada.
+          {{ 'Nova data:' | t }} <strong>{{ (formatarData(reagData)) | t }} {{ 'às' | t }} {{ (reagHora) | t }}</strong>{{ '. A consulta antiga será cancelada.' | t }}
         </p>
 
         <div class="campo motivo-acao">
-          <label for="motivo-reagendar">Por que reagendar? <span class="obrigatorio">*</span></label>
-          <textarea id="motivo-reagendar" rows="3" maxlength="300" placeholder="Ex.: o veterinário precisou mudar a agenda"
+          <label for="motivo-reagendar">{{ 'Por que reagendar?' | t }} <span class="obrigatorio">*</span></label>
+          <textarea id="motivo-reagendar" rows="3" maxlength="300" [placeholder]="'Ex.: o veterinário precisou mudar a agenda' | t"
             [(ngModel)]="motivoAcao" (ngModelChange)="erroMotivo = ''" [class.invalido]="!!erroMotivo"></textarea>
           <div class="motivo-rodape">
-            <small class="erro-campo" *ngIf="erroMotivo">{{ erroMotivo }}</small>
-            <small class="contador-motivo">{{ motivoAcao.length }}/300 · fica registrado no prontuário</small>
+            <small class="erro-campo" *ngIf="erroMotivo">{{ (erroMotivo) | t }}</small>
+            <small class="contador-motivo">{{ (motivoAcao.length) | t }}{{ '/300 · fica registrado no prontuário' | t }}</small>
           </div>
         </div>
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" [disabled]="reagSalvando" (click)="fecharReagendamento()">Voltar</button>
+        <button type="button" class="btn btn-ghost" [disabled]="reagSalvando" (click)="fecharReagendamento()">{{ 'Voltar' | t }}</button>
         <button type="button" class="btn btn-primary" [disabled]="reagSalvando || !reagData || !reagHora" (click)="confirmarReagendamento()">
-          {{ reagSalvando ? 'Reagendando…' : 'Confirmar reagendamento' }}
+          {{ (reagSalvando ? 'Reagendando…' : 'Confirmar reagendamento') | t }}
         </button>
       </div>
     </div>

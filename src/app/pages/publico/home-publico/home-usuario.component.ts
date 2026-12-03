@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { CommonModule, ViewportScroller } from '@angular/common';
@@ -13,7 +14,7 @@ import { ServicoPetVitaliz, ServicosHomeComponent } from '../../../components/se
 @Component({
   selector: 'app-home-usuario',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, BannerCarrosselComponent, ServicosHomeComponent],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, BannerCarrosselComponent, ServicosHomeComponent],
   templateUrl: './home-usuario.component.html',
   styleUrl: './home-usuario.component.css'
 })

@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -50,7 +51,7 @@ const IMAGENS: Record<ServiceId, string> = {
 @Component({
   selector: 'app-agendamento',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent, ProntuarioResumoComponent],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, IconePetComponent, ProntuarioResumoComponent],
   templateUrl: './agendamento.component.html',
   styleUrl: './agendamento.component.css'
 })
@@ -419,7 +420,8 @@ export class AgendamentoComponent implements OnInit {
   /** Anotações do veterinário (e motivos de antecipação/reagendamento/cancelamento) */
   prontuarioDa(c: Consulta): Prontuario | null {
     const p = this.prontuarios.obter(c.id_consulta);
-    return this.prontuarios.temRegistro(p) ? p : null;
+    // Tutor só vê o conteúdo depois de assinado (ou ocorrências como cancelamento)
+    return p && (this.prontuarios.finalizado(p) || p.ocorrencias.length > 0) ? p : null;
   }
 
   baixarPdf(c: Consulta, p: Prontuario): void {

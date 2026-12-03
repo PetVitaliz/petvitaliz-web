@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -11,6 +12,7 @@ import { lerPlanosDoCliente } from '../../../core/utils/planos-resposta';
 import { IconePetComponent } from '../../../components/icone-pet/icone-pet.component';
 import { montarPlano } from '../../../core/utils/montar-plano';
 import { SairService } from '../../../core/services/sair.service';
+import { ProntuarioService } from '../../../core/services/prontuario.service';
 import { processarCancelamentosVencidos } from '../../../core/utils/assinaturas';
 
 type Secao = 'dados' | 'pagamento' | 'notificacoes' | 'seguranca' | 'termos';
@@ -36,7 +38,7 @@ type Aviso = {
 @Component({
   selector: 'app-minha-conta',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, IconePetComponent, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, IconePetComponent, SoLetrasDirective],
   templateUrl: './minha-conta.component.html',
   styleUrl: './minha-conta.component.css'
 })
@@ -82,7 +84,7 @@ export class MinhaContaComponent implements OnInit, OnDestroy {
   qtdPlanos = 0;
   avisos: Aviso[] = [];
 
-  constructor(private http: HttpClient, private route: ActivatedRoute, private router: Router, private sairService: SairService) {}
+  constructor(private http: HttpClient, private route: ActivatedRoute, private router: Router, private sairService: SairService, private prontuarios: ProntuarioService) {}
 
   ngOnInit(): void {
     this.sub = this.route.paramMap.subscribe((p) => {
@@ -179,6 +181,11 @@ export class MinhaContaComponent implements OnInit, OnDestroy {
 
       // Avisos (como na tela de notificações do app)
       this.avisos = [
+        // Do prontuário: retorno marcado pelo veterinário, vacinas e prontuário novo
+        ...this.prontuarios.avisosDoTutor(
+          pets.map((x: any) => ({ id_pet: Number(x.id_pet), nome: x.nome || 'seu pet' })),
+          { vacinas: this.prefs.vacinas }
+        ).map(a => ({ icone: a.icone, tom: a.tom, titulo: a.titulo, texto: a.texto, rota: a.rota })),
         ...(this.prefs.consultas ? proximas.slice(0, 3).map((c: any) => ({
           icone: 'event',
           tom: 'azul' as const,

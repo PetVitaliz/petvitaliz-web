@@ -3,26 +3,26 @@
   <!-- Topo -->
   <header class="pets-topo">
     <div>
-      <h1>Meus pets</h1>
+      <h1>{{ 'Meus pets' | t }}</h1>
       @if (pets.length) {
-        <p>{{ pets.length }} {{ pets.length === 1 ? 'pet cadastrado' : 'pets cadastrados' }}
-          · {{ qtdComPlano }} com plano ativo</p>
+        <p>{{ (pets.length) | t }} {{ (pets.length === 1 ? 'pet cadastrado' : 'pets cadastrados') | t }}
+          · {{ (qtdComPlano) | t }} {{ 'com plano ativo' | t }}</p>
       } @else {
-        <p>Cadastre seus pets para agendar consultas e contratar planos.</p>
+        <p>{{ 'Cadastre seus pets para agendar consultas e contratar planos.' | t }}</p>
       }
     </div>
     @if (pets.length) {
       <button type="button" class="btn btn-amarelo" (click)="abrirCadastroPet()">
-        <span class="ms">add</span> Adicionar pet
+        <span class="ms">add</span> {{ 'Adicionar pet' | t }}
       </button>
     }
   </header>
 
   @if (sucesso && !modalCadastroAberto && !editando) {
-    <p class="alerta ok"><span class="ms">check_circle</span> {{ sucesso }}</p>
+    <p class="alerta ok"><span class="ms">check_circle</span> {{ (sucesso) | t }}</p>
   }
   @if (erro && !modalCadastroAberto && !editando) {
-    <p class="alerta erro"><span class="ms">error</span> {{ erro }}</p>
+    <p class="alerta erro"><span class="ms">error</span> {{ (erro) | t }}</p>
   }
 
   @if (!pets.length) {
@@ -30,10 +30,10 @@
     <!-- Nenhum pet -->
     <section class="vazio">
       <span class="vazio-icone"><ng-container *ngTemplateOutlet="iconePet; context: { $implicit: '' }"></ng-container></span>
-      <h2>Cadastre seu primeiro pet</h2>
-      <p>Com o pet cadastrado você agenda consultas e contrata um plano de saúde para ele.</p>
+      <h2>{{ 'Cadastre seu primeiro pet' | t }}</h2>
+      <p>{{ 'Com o pet cadastrado você agenda consultas e contrata um plano de saúde para ele.' | t }}</p>
       <button type="button" class="btn btn-amarelo" (click)="abrirCadastroPet()">
-        <span class="ms">add</span> Cadastrar pet
+        <span class="ms">add</span> {{ 'Cadastrar pet' | t }}
       </button>
     </section>
 
@@ -42,7 +42,7 @@
     <div class="pets-layout">
 
       <!-- Lista de pets -->
-      <nav class="pets-lista" aria-label="Seus pets">
+      <nav class="pets-lista" [attr.aria-label]="'Seus pets' | t">
         @for (p of pets; track p.id_pet) {
           <button type="button" class="pet-item" [class.ativo]="p.id_pet === petSelecionado?.id_pet"
             (click)="selecionarPet(p)" [attr.aria-current]="p.id_pet === petSelecionado?.id_pet ? 'true' : null">
@@ -54,26 +54,36 @@
               }
             </span>
             <span class="pet-item-info">
-              <strong>{{ p.nome }}</strong>
-              <small>{{ especieTexto(p) }} · {{ obterIdadeExtenso(p.data_nascimento) }}</small>
+              <strong>{{ (p.nome) | t }}</strong>
+              <small>{{ (especieTexto(p)) | t }} · {{ (obterIdadeExtenso(p.data_nascimento)) | t }}</small>
               @if (saidaDoPet(p)) {
-                <span class="etiqueta saida">Sai em {{ saidaDoPet(p) }}</span>
+                <span class="etiqueta saida">{{ 'Sai em' | t }} {{ (saidaDoPet(p)) | t }}</span>
               } @else if (planoDoPet(p)) {
-                <span class="etiqueta" [attr.data-nivel]="nivelDoPlano(p)">{{ planoDoPet(p).nome }}</span>
+                <span class="etiqueta" [attr.data-nivel]="nivelDoPlano(p)">{{ (planoDoPet(p).nome) | t }}</span>
               } @else {
-                <span class="etiqueta sem">Sem plano</span>
+                <span class="etiqueta sem">{{ 'Sem plano' | t }}</span>
               }
             </span>
           </button>
         }
         <button type="button" class="pet-novo" (click)="abrirCadastroPet()">
-          <span class="ms">add</span> Novo pet
+          <span class="ms">add</span> {{ 'Novo pet' | t }}
         </button>
       </nav>
 
       <!-- Detalhes do pet -->
       @if (petSelecionado) {
         <section class="pet-detalhe">
+
+          <!-- Avisos do prontuário: retorno marcado pelo veterinário, vacina, prontuário novo -->
+          @for (a of avisosDoPet(petSelecionado); track a.tipo + a.data) {
+            <a class="aviso-pront" [attr.data-tom]="a.tom" [routerLink]="a.tipo === 'prontuario' ? null : a.rota"
+              (click)="a.tipo === 'prontuario' && abrirProntuarioCompleto()">
+              <span class="ms">{{ (a.icone) | t }}</span>
+              <span><strong>{{ (a.titulo) | t }}</strong><small>{{ (a.texto) | t }}</small></span>
+              <span class="aviso-acao">{{ (a.tipo === 'prontuario' ? 'Ver prontuário' : 'Agendar') | t }}</span>
+            </a>
+          }
 
           <div class="detalhe-topo">
             <span class="pet-foto grande">
@@ -84,11 +94,11 @@
               }
             </span>
             <div class="detalhe-nome">
-              <h2>{{ petSelecionado.nome }}</h2>
-              <p>{{ especieTexto(petSelecionado) }} · {{ sexoTexto(petSelecionado) }} · {{ obterIdadeExtenso(petSelecionado.data_nascimento) }}</p>
+              <h2>{{ (petSelecionado.nome) | t }}</h2>
+              <p>{{ (especieTexto(petSelecionado)) | t }} · {{ (sexoTexto(petSelecionado)) | t }} · {{ (obterIdadeExtenso(petSelecionado.data_nascimento)) | t }}</p>
             </div>
             <div class="menu-pet">
-              <button type="button" class="btn-mais" [class.aberto]="menuPetAberto" aria-label="Mais opções"
+              <button type="button" class="btn-mais" [class.aberto]="menuPetAberto" [attr.aria-label]="'Mais opções' | t"
                 aria-haspopup="menu" [attr.aria-expanded]="menuPetAberto" (click)="alternarMenuPet($event)">
                 <span class="ms">more_vert</span>
               </button>
@@ -96,11 +106,11 @@
                 <div class="menu-pet-lista" role="menu" (click)="$event.stopPropagation()">
                   <button type="button" role="menuitem" (click)="abrirProntuarioCompleto()">
                     <span class="menu-icone azul"><span class="ms">description</span></span>
-                    <span class="menu-texto"><strong>Ver prontuário completo</strong><small>{{ prontuariosDoPet(petSelecionado).length }} {{ prontuariosDoPet(petSelecionado).length === 1 ? 'registro' : 'registros' }}</small></span>
+                    <span class="menu-texto"><strong>{{ 'Ver prontuário completo' | t }}</strong><small>{{ (prontuariosDoPet(petSelecionado).length) | t }} {{ (prontuariosDoPet(petSelecionado).length === 1 ? 'registro' : 'registros') | t }}</small></span>
                   </button>
                   <button type="button" role="menuitem" (click)="editarPeloMenu()">
                     <span class="menu-icone roxo"><span class="ms">edit</span></span>
-                    <span class="menu-texto"><strong>Editar perfil do pet</strong><small>Nome, foto, peso e mais</small></span>
+                    <span class="menu-texto"><strong>{{ 'Editar perfil do pet' | t }}</strong><small>{{ 'Nome, foto, peso e mais' | t }}</small></span>
                   </button>
                 </div>
               }
@@ -110,50 +120,50 @@
           @if (saidaDoPet(petSelecionado)) {
             <div class="alerta saida">
               <span class="ms">event_busy</span>
-              <span><strong>{{ petSelecionado.nome }} será excluído em {{ saidaDoPet(petSelecionado) }} ({{ diasParaSaida(petSelecionado) }}).</strong> O plano foi cancelado e não renova. Até lá, tudo funciona normalmente.</span>
-              <button type="button" (click)="desfazerExclusao()">Desfazer</button>
+              <span><strong>{{ (petSelecionado.nome) | t }} {{ 'será excluído em' | t }} {{ (saidaDoPet(petSelecionado)) | t }} ({{ (diasParaSaida(petSelecionado)) | t }}).</strong> {{ 'O plano foi cancelado e não renova. Até lá, tudo funciona normalmente.' | t }}</span>
+              <button type="button" (click)="desfazerExclusao()">{{ 'Desfazer' | t }}</button>
             </div>
           }
 
           <dl class="info-grade">
-            <div><dt>Peso</dt><dd>{{ pesoTexto(petSelecionado) }}</dd></div>
-            <div><dt>Porte</dt><dd>{{ calcularPortePet(petSelecionado.especie || '', petSelecionado.peso) }}</dd></div>
-            <div><dt>Idade</dt><dd>{{ obterIdadeExtenso(petSelecionado.data_nascimento) }}</dd></div>
-            <div><dt>Sexo</dt><dd>{{ sexoTexto(petSelecionado) }}</dd></div>
+            <div><dt>{{ 'Peso' | t }}</dt><dd>{{ (pesoTexto(petSelecionado)) | t }}</dd></div>
+            <div><dt>{{ 'Porte' | t }}</dt><dd>{{ (calcularPortePet(petSelecionado.especie || '', petSelecionado.peso)) | t }}</dd></div>
+            <div><dt>{{ 'Idade' | t }}</dt><dd>{{ (obterIdadeExtenso(petSelecionado.data_nascimento)) | t }}</dd></div>
+            <div><dt>{{ 'Sexo' | t }}</dt><dd>{{ (sexoTexto(petSelecionado)) | t }}</dd></div>
           </dl>
 
           @if (planoContratado) {
             <a class="plano-card" routerLink="/user/meu-plano">
               <span class="plano-coroa" [attr.data-nivel]="nivelDoPlano(petSelecionado)"><svg class="ico-coroa" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
               <span class="plano-texto">
-                <strong>{{ planoContratado.nome }}</strong>
-                <small>{{ planoContratado.preco }}/mês{{ planoContratado.descricao ? ' · ' + planoContratado.descricao : '' }}</small>
+                <strong>{{ (planoContratado.nome) | t }}</strong>
+                <small>{{ (planoContratado.preco) | t }}{{ '/mês' | t }}{{ (planoContratado.descricao ? ' · ' + planoContratado.descricao : '') | t }}</small>
               </span>
-              <span class="plano-link">Ver cobertura <span class="ms">arrow_forward</span></span>
+              <span class="plano-link">{{ 'Ver cobertura' | t }} <span class="ms">arrow_forward</span></span>
             </a>
           } @else {
             <div class="plano-card vazio-plano">
               <span class="plano-coroa"><span class="ms">health_and_safety</span></span>
               <span class="plano-texto">
-                <strong>{{ petSelecionado.nome }} ainda não tem plano</strong>
-                <small>Cuide da saúde dele com um plano PetVitaliz.</small>
+                <strong>{{ (petSelecionado.nome) | t }} {{ 'ainda não tem plano' | t }}</strong>
+                <small>{{ 'Cuide da saúde dele com um plano PetVitaliz.' | t }}</small>
               </span>
-              <a class="btn btn-amarelo" routerLink="/user/planos-pet">Contratar plano</a>
+              <a class="btn btn-amarelo" routerLink="/user/planos-pet">{{ 'Contratar plano' | t }}</a>
             </div>
           }
 
           <div class="observacoes">
-            <h3>Observações</h3>
-            <p>{{ petSelecionado.observacoes || 'Nenhuma observação registrada.' }}</p>
+            <h3>{{ 'Observações' | t }}</h3>
+            <p>{{ (petSelecionado.observacoes || 'Nenhuma observação registrada.') | t }}</p>
           </div>
 
           <div class="detalhe-acoes">
             <a class="btn btn-azul" routerLink="/user/agendamento" [queryParams]="{ pet: petSelecionado.id_pet }">
-              <span class="ms">calendar_add_on</span> Agendar consulta
+              <span class="ms">calendar_add_on</span> {{ 'Agendar consulta' | t }}
             </a>
             @if (!saidaDoPet(petSelecionado)) {
             <button type="button" class="btn-excluir" (click)="excluirPet()">
-              <span class="ms">delete</span> Excluir pet
+              <span class="ms">delete</span> {{ 'Excluir pet' | t }}
             </button>
             }
           </div>
@@ -174,32 +184,32 @@
         <div class="final">
           @if (finalizacao === 'processando') {
             <span class="girando" aria-hidden="true"></span>
-            <h2 id="titulo-cadastro">{{ metodoFinal === 'cartao' ? 'Cadastrando ' + resumoFinal?.pet + ' e processando o pagamento…' : 'Cadastrando ' + resumoFinal?.pet + '…' }}</h2>
-            <p>{{ metodoFinal === 'cartao' ? 'Falando com a operadora do cartão.' : 'Em seguida geramos o ' + (metodoFinal === 'pix' ? 'Pix' : 'boleto') + '.' }}</p>
+            <h2 id="titulo-cadastro">{{ (metodoFinal === 'cartao' ? 'Cadastrando ' + resumoFinal?.pet + ' e processando o pagamento…' : 'Cadastrando ' + resumoFinal?.pet + '…') | t }}</h2>
+            <p>{{ (metodoFinal === 'cartao' ? 'Falando com a operadora do cartão.' : 'Em seguida geramos o ' + (metodoFinal === 'pix' ? 'Pix' : 'boleto') + '.') | t }}</p>
           } @else if (finalizacao === 'aguardando' && metodoFinal !== 'cartao') {
             <app-pagamento-pendente [metodo]="metodoFinal" [valor]="resumoFinal?.total || 0" (confirmado)="ativarPlanoDoNovoPet()"></app-pagamento-pendente>
           } @else if (finalizacao === 'sucesso') {
             <span class="ok-icone"><span class="ms">check</span></span>
-            <h2 id="titulo-cadastro">Tudo certo!</h2>
-            <p>{{ resumoFinal?.pet }} foi cadastrado e o {{ resumoFinal?.plano }} já está ativo.</p>
+            <h2 id="titulo-cadastro">{{ 'Tudo certo!' | t }}</h2>
+            <p>{{ (resumoFinal?.pet) | t }} {{ 'foi cadastrado e o' | t }} {{ (resumoFinal?.plano) | t }} {{ 'já está ativo.' | t }}</p>
             <dl class="final-resumo">
-              <div><dt>Plano</dt><dd>{{ resumoFinal?.plano }}</dd></div>
-              <div><dt>Cobrança</dt><dd>{{ resumoFinal?.ciclo }}</dd></div>
-              <div><dt>Pagamento</dt><dd>{{ resumoFinal?.metodo }}</dd></div>
-              <div><dt>Total</dt><dd>{{ moeda(resumoFinal?.total || 0) }}</dd></div>
+              <div><dt>{{ 'Plano' | t }}</dt><dd>{{ (resumoFinal?.plano) | t }}</dd></div>
+              <div><dt>{{ 'Cobrança' | t }}</dt><dd>{{ (resumoFinal?.ciclo) | t }}</dd></div>
+              <div><dt>{{ 'Pagamento' | t }}</dt><dd>{{ (resumoFinal?.metodo) | t }}</dd></div>
+              <div><dt>{{ 'Total' | t }}</dt><dd>{{ (moeda(resumoFinal?.total || 0)) | t }}</dd></div>
             </dl>
             <div class="final-botoes">
-              <a class="btn btn-azul" routerLink="/user/agendamento" [queryParams]="{ pet: resumoFinal?.idPet }">Agendar consulta</a>
-              <button type="button" class="btn btn-texto" (click)="concluirFinalizacao()">Ver meus pets</button>
+              <a class="btn btn-azul" routerLink="/user/agendamento" [queryParams]="{ pet: resumoFinal?.idPet }">{{ 'Agendar consulta' | t }}</a>
+              <button type="button" class="btn btn-texto" (click)="concluirFinalizacao()">{{ 'Ver meus pets' | t }}</button>
             </div>
           } @else {
             <span class="aviso-icone"><span class="ms">info</span></span>
-            <h2 id="titulo-cadastro">{{ resumoFinal?.pet || 'O pet' }} foi cadastrado</h2>
-            <p>Mas não conseguimos ativar o plano agora. Nenhuma cobrança foi feita. Tente contratar em Meu plano.</p>
-            @if (motivoErroPlano) { <p class="motivo"><span class="ms">error</span> {{ motivoErroPlano }}</p> }
+            <h2 id="titulo-cadastro">{{ (resumoFinal?.pet || 'O pet') | t }} {{ 'foi cadastrado' | t }}</h2>
+            <p>{{ 'Mas não conseguimos ativar o plano agora. Nenhuma cobrança foi feita. Tente contratar em Meu plano.' | t }}</p>
+            @if (motivoErroPlano) { <p class="motivo"><span class="ms">error</span> {{ (motivoErroPlano) | t }}</p> }
             <div class="final-botoes">
-              <a class="btn btn-azul" routerLink="/user/meu-plano">Ir para Meu plano</a>
-              <button type="button" class="btn btn-texto" (click)="concluirFinalizacao()">Fechar</button>
+              <a class="btn btn-azul" routerLink="/user/meu-plano">{{ 'Ir para Meu plano' | t }}</a>
+              <button type="button" class="btn btn-texto" (click)="concluirFinalizacao()">{{ 'Fechar' | t }}</button>
             </div>
           }
         </div>
@@ -207,15 +217,15 @@
       } @else {
 
         <div class="janela-topo">
-          <h2 id="titulo-cadastro">{{ etapa > 3 ? 'Contratar plano' : 'Cadastrar pet' }}</h2>
-          <button type="button" class="fechar" (click)="fecharCadastroPet()" aria-label="Fechar"><span class="ms">close</span></button>
+          <h2 id="titulo-cadastro">{{ (etapa > 3 ? 'Contratar plano' : 'Cadastrar pet') | t }}</h2>
+          <button type="button" class="fechar" (click)="fecharCadastroPet()" [attr.aria-label]="'Fechar' | t"><span class="ms">close</span></button>
         </div>
 
         <!-- Etapas -->
         <div class="etapas">
           <div class="etapas-texto">
-            <span>Etapa {{ etapa }} de {{ nomesEtapas.length }}</span>
-            <span>{{ nomesEtapas[etapa - 1] }}</span>
+            <span>{{ 'Etapa' | t }} {{ (etapa) | t }} de {{ (nomesEtapas.length) | t }}</span>
+            <span>{{ (nomesEtapas[etapa - 1]) | t }}</span>
           </div>
           <div class="etapas-barras" aria-hidden="true">
             @for (nome of nomesEtapas; track nome; let n = $index) {
@@ -224,45 +234,45 @@
           </div>
         </div>
 
-        @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ erro }}</p> }
+        @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ (erro) | t }}</p> }
 
         <!-- Etapa 1: identificação -->
         @if (etapa === 1) {
           <label class="foto-upload">
             <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" (change)="carregarFoto($event)" #fileInput />
             @if (fotoPreview) {
-              <img [src]="fotoPreview" alt="Foto do pet" />
+              <img [src]="fotoPreview" [attr.alt]="'Foto do pet' | t" />
             } @else {
               <span class="foto-vazia"><app-icone-pet [especie]="especie"></app-icone-pet></span>
             }
             <span class="camera"><span class="ms">photo_camera</span></span>
-            <small>{{ fotoPreview ? 'Trocar foto' : 'Adicionar foto (opcional)' }}</small>
-            <span class="foto-formatos">Formatos aceitos: JPG, PNG ou WEBP</span>
+            <small>{{ (fotoPreview ? 'Trocar foto' : 'Adicionar foto (opcional)') | t }}</small>
+            <span class="foto-formatos">{{ 'Formatos aceitos: JPG, PNG ou WEBP' | t }}</span>
           </label>
 
           <div class="campos">
-            <label class="inteiro">Nome
-              <input type="text" placeholder="Ex.: Lua" maxlength="30" appSoLetras [(ngModel)]="nomePet" />
+            <label class="inteiro">{{ 'Nome' | t }}
+              <input type="text" [placeholder]="'Ex.: Lua' | t" maxlength="30" appSoLetras [(ngModel)]="nomePet" />
             </label>
 
             <div class="campo inteiro">
-              <span class="rotulo">Espécie</span>
-              <div class="opcoes" role="radiogroup" aria-label="Espécie">
+              <span class="rotulo">{{ 'Espécie' | t }}</span>
+              <div class="opcoes" role="radiogroup" [attr.aria-label]="'Espécie' | t">
                 @for (e of especies; track e.valor) {
                   <button type="button" class="opcao" role="radio" [class.ativa]="especie === e.valor"
-                    [attr.aria-checked]="especie === e.valor" (click)="especie = e.valor">{{ e.texto }}</button>
+                    [attr.aria-checked]="especie === e.valor" (click)="especie = e.valor">{{ (e.texto) | t }}</button>
                 }
               </div>
             </div>
 
             @if (especie === 'outro') {
-              <label class="inteiro">Qual a espécie?
-                <input maxlength="40" type="text" placeholder="Ex.: Porquinho-da-índia" appSoLetras [(ngModel)]="outraEspecie" />
+              <label class="inteiro">{{ 'Qual a espécie?' | t }}
+                <input maxlength="40" type="text" [placeholder]="'Ex.: Porquinho-da-índia' | t" appSoLetras [(ngModel)]="outraEspecie" />
               </label>
             }
 
-            <label class="inteiro"><span>Raça <span class="opcional">(opcional)</span></span>
-              <input maxlength="40" type="text" placeholder="Ex.: Golden Retriever ou SRD" appSoLetras [(ngModel)]="raca" />
+            <label class="inteiro"><span>{{ 'Raça' | t }} <span class="opcional">{{ '(opcional)' | t }}</span></span>
+              <input maxlength="40" type="text" [placeholder]="'Ex.: Golden Retriever ou SRD' | t" appSoLetras [(ngModel)]="raca" />
             </label>
           </div>
         }
@@ -271,39 +281,39 @@
         @if (etapa === 2) {
           <div class="campos">
             <div class="campo inteiro">
-              <span class="rotulo">Sexo</span>
-              <div class="opcoes duas" role="radiogroup" aria-label="Sexo">
+              <span class="rotulo">{{ 'Sexo' | t }}</span>
+              <div class="opcoes duas" role="radiogroup" [attr.aria-label]="'Sexo' | t">
                 <button type="button" class="opcao" role="radio" [class.ativa]="sexo === 'Macho'" [attr.aria-checked]="sexo === 'Macho'" (click)="sexo = 'Macho'">
-                  <span class="ms">male</span> Macho
+                  <span class="ms">male</span> {{ 'Macho' | t }}
                 </button>
                 <button type="button" class="opcao" role="radio" [class.ativa]="sexo === 'Fêmea'" [attr.aria-checked]="sexo === 'Fêmea'" (click)="sexo = 'Fêmea'">
-                  <span class="ms">female</span> Fêmea
+                  <span class="ms">female</span> {{ 'Fêmea' | t }}
                 </button>
               </div>
             </div>
 
             <div class="campo inteiro">
-              <label for="idade-cadastro">Idade aproximada</label>
+              <label for="idade-cadastro">{{ 'Idade aproximada' | t }}</label>
               <span class="idade">
                 <input id="idade-cadastro" type="text" inputmode="numeric" maxlength="2"
                   [placeholder]="unidadeIdade === 'anos' ? 'Ex.: 4' : 'Ex.: 6'"
                   appSoNumeros [maxDigitos]="2" [(ngModel)]="idadeAprox" />
-                <span class="unidade" role="group" aria-label="Unidade da idade">
+                <span class="unidade" role="group" [attr.aria-label]="'Unidade da idade' | t">
                   <button type="button" [class.ativo]="unidadeIdade === 'anos'" [attr.aria-pressed]="unidadeIdade === 'anos'" (click)="unidadeIdade = 'anos'">anos</button>
                   <button type="button" [class.ativo]="unidadeIdade === 'meses'" [attr.aria-pressed]="unidadeIdade === 'meses'" (click)="unidadeIdade = 'meses'">meses</button>
                 </span>
               </span>
             </div>
 
-            <label class="inteiro">Peso
+            <label class="inteiro">{{ 'Peso' | t }}
               <span class="com-unidade">
-                <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="Ex.: 28.5" [(ngModel)]="peso" />
+                <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" [placeholder]="'Ex.: 28.5' | t" [(ngModel)]="peso" />
                 <span>kg</span>
               </span>
             </label>
 
             @if (peso && peso > 0) {
-              <p class="porte inteiro"><span class="ms">straighten</span> Porte estimado: <strong>{{ calcularPortePet(especie, peso) }}</strong></p>
+              <p class="porte inteiro"><span class="ms">straighten</span> {{ 'Porte estimado:' | t }} <strong>{{ (calcularPortePet(especie, peso)) | t }}</strong></p>
             }
           </div>
         }
@@ -319,41 +329,41 @@
               }
             </span>
             <div>
-              <strong>Conta pra gente sobre {{ ehMacho ? 'o' : 'a' }} {{ nomePet.trim() || 'seu pet' }}</strong>
-              <small>Tudo opcional, clique para marcar</small>
+              <strong>{{ 'Conta pra gente sobre' | t }} {{ (ehMacho ? 'o' : 'a') | t }} {{ (nomePet.trim() || 'seu pet') | t }}</strong>
+              <small>{{ 'Tudo opcional, clique para marcar' | t }}</small>
             </div>
           </div>
 
           <div class="campo">
-            <span class="rotulo">{{ ehMacho ? 'Jeitinho dele' : 'Jeitinho dela' }}</span>
+            <span class="rotulo">{{ (ehMacho ? 'Jeitinho dele' : 'Jeitinho dela') | t }}</span>
             <div class="chips">
               @for (t of tracos; track t.id) {
                 <button type="button" class="chip" [class.ativo]="jeitinho.includes(t.id)" [attr.aria-pressed]="jeitinho.includes(t.id)" (click)="alternar(jeitinho, t.id)">
-                  <span class="ms">{{ t.icone }}</span> {{ textoTraco(t) }}
+                  <span class="ms">{{ (t.icone) | t }}</span> {{ (textoTraco(t)) | t }}
                 </button>
               }
             </div>
           </div>
 
           <div class="campo">
-            <span class="rotulo">{{ ehMacho ? 'Ele adora' : 'Ela adora' }}</span>
+            <span class="rotulo">{{ (ehMacho ? 'Ele adora' : 'Ela adora') | t }}</span>
             <div class="chips">
               @for (g of gostos; track g.id) {
                 <button type="button" class="chip amarelo" [class.ativo]="adora.includes(g.id)" [attr.aria-pressed]="adora.includes(g.id)" (click)="alternar(adora, g.id)">
-                  <span class="ms">{{ g.icone }}</span> {{ g.texto }}
+                  <span class="ms">{{ (g.icone) | t }}</span> {{ (g.texto) | t }}
                 </button>
               }
             </div>
           </div>
 
           <div class="campos">
-            <label class="inteiro">Algo mais?
-              <textarea rows="3" [maxlength]="limiteBio" placeholder="Ex.: tem medo de trovão, não gosta de banho…" [(ngModel)]="bio"
+            <label class="inteiro">{{ 'Algo mais?' | t }}
+              <textarea rows="3" [maxlength]="limiteBio" [placeholder]="'Ex.: tem medo de trovão, não gosta de banho…' | t" [(ngModel)]="bio"
                 [class.invalido]="temPalavrao(bio)"></textarea>
               @if (temPalavrao(bio)) {
-                <span class="aviso-campo"><span class="ms">block</span> {{ msgPalavrao }}</span>
+                <span class="aviso-campo"><span class="ms">block</span> {{ (msgPalavrao) | t }}</span>
               }
-              <span class="contador">{{ bio.length }}/{{ limiteBio }}</span>
+              <span class="contador">{{ (bio.length) | t }}/{{ (limiteBio) | t }}</span>
             </label>
           </div>
 
@@ -361,8 +371,8 @@
             <input type="checkbox" [(ngModel)]="escolherPlano" />
             <span class="caixa" aria-hidden="true"><span class="ms">check</span></span>
             <span>
-              <strong>Escolher um plano agora</strong>
-              <small>Opcional. Dá para contratar depois.</small>
+              <strong>{{ 'Escolher um plano agora' | t }}</strong>
+              <small>{{ 'Opcional. Dá para contratar depois.' | t }}</small>
             </span>
           </label>
         }
@@ -376,19 +386,19 @@
 
         <div class="janela-acoes">
           @if (etapa === 1) {
-            <button type="button" class="btn btn-texto" (click)="fecharCadastroPet()">Cancelar</button>
+            <button type="button" class="btn btn-texto" (click)="fecharCadastroPet()">{{ 'Cancelar' | t }}</button>
           } @else {
-            <button type="button" class="btn btn-texto" (click)="voltarEtapa()"><span class="ms">arrow_back</span> Voltar</button>
+            <button type="button" class="btn btn-texto" (click)="voltarEtapa()"><span class="ms">arrow_back</span> {{ 'Voltar' | t }}</button>
           }
 
           @if (etapa < nomesEtapas.length) {
             <button type="button" class="btn btn-azul" (click)="avancarEtapa()">
-              {{ etapa === 3 ? 'Continuar para o plano' : etapa === 4 ? 'Continuar para pagamento' : 'Continuar' }}
+              {{ (etapa === 3 ? 'Continuar para o plano' : etapa === 4 ? 'Continuar para pagamento' : 'Continuar') | t }}
             </button>
           } @else {
             <button type="button" class="btn btn-azul" [disabled]="salvando" (click)="confirmarCadastro()">
               <app-icone-pet class="pata-botao" especie=""></app-icone-pet>
-              {{ salvando ? 'Salvando…' : (escolherPlano ? 'Pagar e concluir' : 'Concluir cadastro') }}
+              {{ (salvando ? 'Salvando…' : (escolherPlano ? 'Pagar e concluir' : 'Concluir cadastro')) | t }}
             </button>
           }
         </div>
@@ -405,10 +415,10 @@
 
         <div class="janela-topo">
           <div>
-            <h2 id="titulo-prontuario">Prontuário de {{ petSelecionado.nome }}</h2>
-            <p class="pront-sub">{{ especieTexto(petSelecionado) }} · {{ sexoTexto(petSelecionado) }} · {{ obterIdadeExtenso(petSelecionado.data_nascimento) }} · {{ pesoTexto(petSelecionado) }}</p>
+            <h2 id="titulo-prontuario">{{ 'Prontuário de' | t }} {{ (petSelecionado.nome) | t }}</h2>
+            <p class="pront-sub">{{ (especieTexto(petSelecionado)) | t }} · {{ (sexoTexto(petSelecionado)) | t }} · {{ (obterIdadeExtenso(petSelecionado.data_nascimento)) | t }} · {{ (pesoTexto(petSelecionado)) | t }}</p>
           </div>
-          <button type="button" class="fechar" (click)="fecharProntuarioCompleto()" aria-label="Fechar"><span class="ms">close</span></button>
+          <button type="button" class="fechar" (click)="fecharProntuarioCompleto()" [attr.aria-label]="'Fechar' | t"><span class="ms">close</span></button>
         </div>
 
         @if (prontuariosDoPet(petSelecionado).length) {
@@ -418,8 +428,8 @@
                 <span class="lt-ponto"></span>
                 <div class="lt-card">
                   <div class="lt-topo">
-                    <strong>{{ dataProntuario(pr) }}{{ pr.hora ? ' · ' + pr.hora : '' }}</strong>
-                    @if (pr.veterinario) { <span>{{ pr.veterinario }}</span> }
+                    <strong>{{ (dataProntuario(pr)) | t }}{{ (pr.hora ? ' · ' + pr.hora : '') | t }}</strong>
+                    @if (pr.responsavel.nome) { <span>{{ (pr.responsavel.nome) | t }}{{ (pr.responsavel.crmv ? ' · CRMV ' + pr.responsavel.crmv : '') | t }}</span> }
                   </div>
                   <app-prontuario-resumo [prontuario]="pr" [paraTutor]="true"></app-prontuario-resumo>
                 </div>
@@ -429,15 +439,15 @@
         } @else {
           <div class="pront-vazio-grande">
             <span class="ms">description</span>
-            <strong>Nenhum registro ainda</strong>
-            <p>Depois de cada consulta, as anotações do veterinário aparecem aqui.</p>
+            <strong>{{ 'Nenhum registro ainda' | t }}</strong>
+            <p>{{ 'Depois de cada consulta, as anotações do veterinário aparecem aqui.' | t }}</p>
           </div>
         }
 
         <div class="janela-acoes">
-          <button type="button" class="btn btn-contorno" (click)="fecharProntuarioCompleto()">Fechar</button>
+          <button type="button" class="btn btn-contorno" (click)="fecharProntuarioCompleto()">{{ 'Fechar' | t }}</button>
           <button type="button" class="btn btn-azul" [disabled]="!prontuariosDoPet(petSelecionado).length" (click)="baixarPdf(petSelecionado)">
-            <span class="ms">download</span> Baixar PDF
+            <span class="ms">download</span> {{ 'Baixar PDF' | t }}
           </button>
         </div>
       </div>
@@ -450,88 +460,88 @@
       <div class="janela" role="dialog" aria-modal="true" aria-labelledby="titulo-edicao" (click)="$event.stopPropagation()">
 
         <div class="janela-topo">
-          <h2 id="titulo-edicao">Editar {{ petForm.nome }}</h2>
-          <button type="button" class="fechar" (click)="cancelarEdicao()" aria-label="Fechar"><span class="ms">close</span></button>
+          <h2 id="titulo-edicao">{{ 'Editar' | t }} {{ (petForm.nome) | t }}</h2>
+          <button type="button" class="fechar" (click)="cancelarEdicao()" [attr.aria-label]="'Fechar' | t"><span class="ms">close</span></button>
         </div>
 
-        @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ erro }}</p> }
+        @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ (erro) | t }}</p> }
 
         <label class="foto-upload">
           <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" (change)="carregarFotoEdicao($event)" />
           @if (fotoPreviewEdicao) {
-            <img [src]="fotoPreviewEdicao" alt="Foto do pet" />
+            <img [src]="fotoPreviewEdicao" [attr.alt]="'Foto do pet' | t" />
           } @else {
             <span class="ms">add_a_photo</span>
           }
-          <small>Trocar foto</small>
-          <span class="foto-formatos">Formatos aceitos: JPG, PNG ou WEBP</span>
+          <small>{{ 'Trocar foto' | t }}</small>
+          <span class="foto-formatos">{{ 'Formatos aceitos: JPG, PNG ou WEBP' | t }}</span>
         </label>
 
         <div class="campos">
-          <label class="inteiro">Nome do pet
+          <label class="inteiro">{{ 'Nome do pet' | t }}
             <input appSoLetras type="text" maxlength="30" [(ngModel)]="petForm.nome" />
           </label>
 
-          <label>Espécie
+          <label>{{ 'Espécie' | t }}
             <span class="select"><select [(ngModel)]="petForm.especie">
-              <option value="cachorro">Cachorro</option>
-              <option value="gato">Gato</option>
-              <option value="ave">Ave</option>
-              <option value="coelho">Coelho</option>
-              <option value="outro">Outro</option>
+              <option value="cachorro">{{ 'Cachorro' | t }}</option>
+              <option value="gato">{{ 'Gato' | t }}</option>
+              <option value="ave">{{ 'Ave' | t }}</option>
+              <option value="coelho">{{ 'Coelho' | t }}</option>
+              <option value="outro">{{ 'Outro' | t }}</option>
             </select><span class="ms">expand_more</span></span>
           </label>
 
-          <label>Sexo
+          <label>{{ 'Sexo' | t }}
             <span class="select"><select [(ngModel)]="petForm.sexo">
-              <option value="M">Macho</option>
-              <option value="F">Fêmea</option>
+              <option value="M">{{ 'Macho' | t }}</option>
+              <option value="F">{{ 'Fêmea' | t }}</option>
             </select><span class="ms">expand_more</span></span>
           </label>
 
           @if (petForm.especie === 'outro') {
-            <label class="inteiro">Qual a espécie?
+            <label class="inteiro">{{ 'Qual a espécie?' | t }}
               <input maxlength="40" type="text" appSoLetras [(ngModel)]="petForm.outra_especie" />
             </label>
           }
 
           <div class="campo">
-            <label for="idade-edicao">Idade aproximada</label>
+            <label for="idade-edicao">{{ 'Idade aproximada' | t }}</label>
             <span class="idade">
               <input id="idade-edicao" type="text" inputmode="numeric" maxlength="2"
                 [placeholder]="petForm.unidadeIdade === 'meses' ? 'Ex.: 6' : 'Ex.: 4'"
                 appSoNumeros [maxDigitos]="2" [(ngModel)]="petForm.idadeAprox" />
-              <span class="unidade" role="group" aria-label="Unidade da idade">
+              <span class="unidade" role="group" [attr.aria-label]="'Unidade da idade' | t">
                 <button type="button" [class.ativo]="petForm.unidadeIdade !== 'meses'" [attr.aria-pressed]="petForm.unidadeIdade !== 'meses'" (click)="petForm.unidadeIdade = 'anos'">anos</button>
                 <button type="button" [class.ativo]="petForm.unidadeIdade === 'meses'" [attr.aria-pressed]="petForm.unidadeIdade === 'meses'" (click)="petForm.unidadeIdade = 'meses'">meses</button>
               </span>
             </span>
           </div>
 
-          <label>Peso
+          <label>{{ 'Peso' | t }}
             <span class="com-unidade">
-              <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="Ex.: 28.5" [(ngModel)]="petForm.peso" />
+              <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" [placeholder]="'Ex.: 28.5' | t" [(ngModel)]="petForm.peso" />
               <span>kg</span>
             </span>
           </label>
 
           @if (petForm.peso && petForm.peso > 0) {
-            <p class="porte inteiro"><span class="ms">straighten</span> Porte estimado: <strong>{{ calcularPortePet(petForm.especie || '', petForm.peso) }}</strong></p>
+            <p class="porte inteiro"><span class="ms">straighten</span> {{ 'Porte estimado:' | t }} <strong>{{ (calcularPortePet(petForm.especie || '', petForm.peso)) | t }}</strong></p>
           }
 
-          <label class="inteiro">Observações
-            <textarea maxlength="200" rows="3" placeholder="Ex.: tem medo de trovão, não gosta de banho…" [(ngModel)]="petForm.observacoes"
+          <label class="inteiro">{{ 'Observações' | t }}
+            <textarea maxlength="200" rows="3" [placeholder]="'Ex.: tem medo de trovão, não gosta de banho…' | t" [(ngModel)]="petForm.observacoes"
               [class.invalido]="temPalavrao(petForm.observacoes)"></textarea>
             @if (temPalavrao(petForm.observacoes)) {
-              <span class="aviso-campo"><span class="ms">block</span> {{ msgPalavrao }}</span>
+              <span class="aviso-campo"><span class="ms">block</span> {{ (msgPalavrao) | t }}</span>
             }
           </label>
         </div>
 
         <div class="janela-acoes">
-          <button type="button" class="btn btn-texto" (click)="cancelarEdicao()">Cancelar</button>
+          <button type="button" class="btn btn-texto" (click)="cancelarEdicao()">{{ 'Cancelar' | t }}</button>
           <button type="button" class="btn btn-azul" [disabled]="salvando" (click)="salvarEdicao()">
-            {{ salvando ? 'Salvando…' : 'Salvar alterações' }}
+            {{ (salvando ? 'Salvando…' : 'Salvar alterações') | t }}
           </button>
         </div>
 

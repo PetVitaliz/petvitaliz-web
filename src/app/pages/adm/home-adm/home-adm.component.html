@@ -7,19 +7,19 @@
         <svg class="ico" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
       </div>
       <div>
-        <h1>Painel administrativo</h1>
-        <p class="data-atual">{{ dataFormatada }}</p>
+        <h1>{{ 'Painel administrativo' | t }}</h1>
+        <p class="data-atual">{{ (dataFormatada) | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <a routerLink="/adm/financeiro" class="btn btn-ghost">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-        Financeiro
+        {{ 'Financeiro' | t }}
       </a>
       <button type="button" class="btn btn-primary" (click)="abrirListarAdmin()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        Novo administrador
+        {{ 'Novo administrador' | t }}
       </button>
     </div>
   </header>
@@ -31,10 +31,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Equipe ativa</span>
-        <small>{{ admsAtivosCount }} admins · {{ funcionariosAtivosCount }} func.</small>
+        <span>{{ 'Equipe ativa' | t }}</span>
+        <small>{{ (admsAtivosCount) | t }} {{ 'admins ·' | t }} {{ (funcionariosAtivosCount) | t }} {{ 'func.' | t }}</small>
       </div>
-      <strong>{{ totalEquipeAtiva }}</strong>
+      <strong>{{ (totalEquipeAtiva) | t }}</strong>
     </a>
 
     <a class="kpi" routerLink="/adm/equipe-funcionarios">
@@ -42,10 +42,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Veterinários</span>
+        <span>{{ 'Veterinários' | t }}</span>
         <small>ativos</small>
       </div>
-      <strong>{{ vetsAtivosCount }}</strong>
+      <strong>{{ (vetsAtivosCount) | t }}</strong>
     </a>
 
     <a class="kpi" routerLink="/adm/equipe-funcionarios">
@@ -53,10 +53,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Equipe de apoio</span>
-        <small>tosa, recepção, financeiro</small>
+        <span>{{ 'Equipe de apoio' | t }}</span>
+        <small>{{ 'tosa, recepção, financeiro' | t }}</small>
       </div>
-      <strong>{{ apoioAtivosCount }}</strong>
+      <strong>{{ (apoioAtivosCount) | t }}</strong>
     </a>
 
     <a class="kpi" routerLink="/adm/consultas">
@@ -64,10 +64,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Consultas hoje</span>
-        <small>{{ consultasEmEspera }} em espera · {{ consultasFinalizadas }} finalizadas</small>
+        <span>{{ 'Consultas hoje' | t }}</span>
+        <small>{{ (consultasEmEspera) | t }} {{ 'em espera ·' | t }} {{ (consultasFinalizadas) | t }} finalizadas</small>
       </div>
-      <strong>{{ carregandoConsultas ? '–' : consultasDeHoje.length }}</strong>
+      <strong>{{ (carregandoConsultas ? '–' : consultasDeHoje.length) | t }}</strong>
     </a>
   </section>
 
@@ -80,40 +80,40 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Agenda de consultas</h3>
-            <p>Próximos atendimentos a partir de hoje · {{ dataLabel }}</p>
+            <h3>{{ 'Agenda de consultas' | t }}</h3>
+            <p>{{ 'Próximos atendimentos a partir de hoje ·' | t }} {{ (dataLabel) | t }}</p>
           </div>
           <a routerLink="/adm/consultas" class="link-action">
-            Ver agenda
+            {{ 'Ver agenda' | t }}
             <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
 
         <div class="carregando" *ngIf="carregandoConsultas">
           <div class="loader"></div>
-          <span>Sincronizando agendamentos...</span>
+          <span>{{ 'Sincronizando agendamentos...' | t }}</span>
         </div>
 
         <ng-container *ngIf="!carregandoConsultas">
           <ul class="lista" *ngIf="proximasConsultas.length > 0">
             <li *ngFor="let c of consultasHomePaginadas">
-              <span class="hora">{{ c.horario }}<small class="hora-dia">{{ c.dia }}</small></span>
+              <span class="hora">{{ (c.horario) | t }}<small class="hora-dia">{{ (c.dia) | t }}</small></span>
               <div class="lista-info">
-                <strong>{{ c.pet }} <small>{{ c.raca }}</small></strong>
-                <span>{{ c.detalhe }}</span>
+                <strong>{{ (c.pet) | t }} <small>{{ (c.raca) | t }}</small></strong>
+                <span>{{ (c.detalhe) | t }}</span>
               </div>
               <span class="pill"
                 [class.pill-info]="c.cor === 'azul'"
                 [class.pill-warn]="c.cor === 'laranja'"
                 [class.pill-ok]="c.cor === 'verde'">
-                <i></i>{{ c.statusLabel }}
+                <i></i>{{ (c.statusLabel) | t }}
               </span>
             </li>
           </ul>
 
           <div class="vazio" *ngIf="proximasConsultas.length === 0">
             <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-            Nenhuma consulta agendada.
+            {{ 'Nenhuma consulta agendada.' | t }}
           </div>
         </ng-container>
       </article>
@@ -121,27 +121,27 @@
       <article class="panel panel-flush">
         <div class="panel-head">
           <div>
-            <h3>Administradores</h3>
-            <p>Controle de acesso do sistema</p>
+            <h3>{{ 'Administradores' | t }}</h3>
+            <p>{{ 'Controle de acesso do sistema' | t }}</p>
           </div>
           <button type="button" class="link-action" (click)="abrirListarAdmin()">
-            Ver todos
+            {{ 'Ver todos' | t }}
             <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
 
         <div class="carregando" *ngIf="carregandoAdms">
           <div class="loader"></div>
-          <span>Sincronizando administradores...</span>
+          <span>{{ 'Sincronizando administradores...' | t }}</span>
         </div>
 
         <div class="table-wrap" *ngIf="!carregandoAdms">
           <table class="tbl tbl-compacta">
             <thead>
               <tr>
-                <th>Usuário</th>
-                <th>Status</th>
-                <th>Último acesso</th>
+                <th>{{ 'Usuário' | t }}</th>
+                <th>{{ 'Status' | t }}</th>
+                <th>{{ 'Último acesso' | t }}</th>
                 <th class="col-acoes"></th>
               </tr>
             </thead>
@@ -151,28 +151,28 @@
                   <div class="pessoa">
                     <div class="avatar">
                       <img *ngIf="adm.foto" [src]="adm.foto" [alt]="adm.nome">
-                      <span *ngIf="!adm.foto">{{ adm.inicial }}</span>
+                      <span *ngIf="!adm.foto">{{ (adm.inicial) | t }}</span>
                     </div>
                     <div>
-                      <strong>{{ adm.nome }}</strong>
-                      <small>{{ adm.email }}</small>
+                      <strong>{{ (adm.nome) | t }}</strong>
+                      <small>{{ (adm.email) | t }}</small>
                     </div>
                   </div>
                 </td>
                 <td>
                   <span class="pill" [class.pill-ok]="adm.ativo === 'Ativo'" [class.pill-muted]="adm.ativo !== 'Ativo'">
-                    <i></i>{{ adm.ativo }}
+                    <i></i>{{ (adm.ativo) | t }}
                   </span>
                 </td>
-                <td class="cell-muted">{{ adm.ultimo }}</td>
+                <td class="cell-muted">{{ (adm.ultimo) | t }}</td>
                 <td class="col-acoes">
-                  <button type="button" class="icon-btn" title="Editar" (click)="abrirListarAdmin()">
+                  <button type="button" class="icon-btn" [attr.title]="'Editar' | t" (click)="abrirListarAdmin()">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
                   </button>
                 </td>
               </tr>
               <tr *ngIf="administradores.length === 0">
-                <td colspan="4" class="empty">Nenhum administrador encontrado.</td>
+                <td colspan="4" class="empty">{{ 'Nenhum administrador encontrado.' | t }}</td>
               </tr>
             </tbody>
           </table>
@@ -183,18 +183,18 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Movimento da semana</h3>
-            <p>{{ tituloSemana }} · {{ totalDaSemana }} {{ totalDaSemana === 1 ? 'consulta' : 'consultas' }}</p>
+            <h3>{{ 'Movimento da semana' | t }}</h3>
+            <p>{{ (tituloSemana) | t }} · {{ (totalDaSemana) | t }} {{ (totalDaSemana === 1 ? 'consulta' : 'consultas') | t }}</p>
           </div>
 
           <div class="semana-nav">
-            <button type="button" class="icon-btn" title="Semana anterior" (click)="mudarSemana(-1)">
+            <button type="button" class="icon-btn" [attr.title]="'Semana anterior' | t" (click)="mudarSemana(-1)">
               <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-            <button type="button" class="semana-label" [class.ativo]="semanaOffset === 0" (click)="voltarParaHoje()" title="Voltar para esta semana">
-              {{ rotuloSemana }}
+            <button type="button" class="semana-label" [class.ativo]="semanaOffset === 0" (click)="voltarParaHoje()" [attr.title]="'Voltar para esta semana' | t">
+              {{ (rotuloSemana) | t }}
             </button>
-            <button type="button" class="icon-btn" title="Próxima semana" (click)="mudarSemana(1)">
+            <button type="button" class="icon-btn" [attr.title]="'Próxima semana' | t" (click)="mudarSemana(1)">
               <svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
@@ -204,7 +204,7 @@
           <button type="button" class="dia" *ngFor="let d of diasDaSemana"
             [class.hoje]="d.hoje" [class.selecionado]="d.selecionado"
             (click)="selecionarDia(d.data)">
-            <span class="dia-total">{{ d.total || '' }}</span>
+            <span class="dia-total">{{ (d.total || '') | t }}</span>
             <span class="dia-trilho">
               <span class="dia-barra" [style.height.%]="altura(d.total)">
                 <span class="seg seg-finalizada" [style.flex-grow]="d.finalizadas"></span>
@@ -212,42 +212,42 @@
                 <span class="seg seg-agendada" [style.flex-grow]="d.agendadas"></span>
               </span>
             </span>
-            <span class="dia-rotulo">{{ d.rotulo }}</span>
-            <span class="dia-numero">{{ d.numero }}</span>
+            <span class="dia-rotulo">{{ (d.rotulo) | t }}</span>
+            <span class="dia-numero">{{ (d.numero) | t }}</span>
           </button>
         </div>
 
         <div class="legenda">
-          <span><i class="seg-agendada"></i>Agendada</span>
-          <span><i class="seg-espera"></i>Em espera</span>
-          <span><i class="seg-finalizada"></i>Finalizada</span>
+          <span><i class="seg-agendada"></i>{{ 'Agendada' | t }}</span>
+          <span><i class="seg-espera"></i>{{ 'Em espera' | t }}</span>
+          <span><i class="seg-finalizada"></i>{{ 'Finalizada' | t }}</span>
         </div>
 
         <div class="dia-detalhe">
           <div class="dia-detalhe-topo">
-            <strong>{{ diaSelecionadoLabel }}</strong>
-            <span class="tag">{{ consultasDoDiaSelecionado.length }} {{ consultasDoDiaSelecionado.length === 1 ? 'consulta' : 'consultas' }}</span>
+            <strong>{{ (diaSelecionadoLabel) | t }}</strong>
+            <span class="tag">{{ (consultasDoDiaSelecionado.length) | t }} {{ (consultasDoDiaSelecionado.length === 1 ? 'consulta' : 'consultas') | t }}</span>
           </div>
 
           <ul class="lista" *ngIf="consultasDoDiaSelecionado.length > 0">
             <li *ngFor="let c of consultasDoDiaSelecionado">
-              <span class="hora">{{ c.horario }}</span>
+              <span class="hora">{{ (c.horario) | t }}</span>
               <div class="lista-info">
-                <strong>{{ c.pet }} <small>{{ c.raca }}</small></strong>
-                <span>{{ c.detalhe }}</span>
+                <strong>{{ (c.pet) | t }} <small>{{ (c.raca) | t }}</small></strong>
+                <span>{{ (c.detalhe) | t }}</span>
               </div>
               <span class="pill"
                 [class.pill-info]="c.cor === 'azul'"
                 [class.pill-warn]="c.cor === 'laranja'"
                 [class.pill-ok]="c.cor === 'verde'">
-                <i></i>{{ c.statusLabel }}
+                <i></i>{{ (c.statusLabel) | t }}
               </span>
             </li>
           </ul>
 
           <div class="vazio" *ngIf="consultasDoDiaSelecionado.length === 0">
             <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
-            Nenhuma consulta neste dia.
+            {{ 'Nenhuma consulta neste dia.' | t }}
           </div>
         </div>
       </article>
@@ -260,18 +260,18 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Planos</h3>
-            <p>{{ planos.length }} {{ planos.length === 1 ? 'plano disponível' : 'planos disponíveis' }}</p>
+            <h3>{{ 'Planos' | t }}</h3>
+            <p>{{ (planos.length) | t }} {{ (planos.length === 1 ? 'plano disponível' : 'planos disponíveis') | t }}</p>
           </div>
           <a routerLink="/adm/planos" class="link-action">
-            Gerenciar
+            {{ 'Gerenciar' | t }}
             <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
 
         <div class="carregando" *ngIf="carregandoPlanos">
           <div class="loader"></div>
-          <span>Buscando planos...</span>
+          <span>{{ 'Buscando planos...' | t }}</span>
         </div>
 
         <ul class="planos" *ngIf="!carregandoPlanos && planos.length > 0">
@@ -280,42 +280,42 @@
               <svg class="ico" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.020 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
             </span>
             <div class="plano-info">
-              <strong>{{ plano.nome }}</strong>
-              <small>{{ plano.beneficios }} {{ plano.beneficios === 1 ? 'benefício' : 'benefícios' }}</small>
+              <strong>{{ (plano.nome) | t }}</strong>
+              <small>{{ (plano.beneficios) | t }} {{ (plano.beneficios === 1 ? 'benefício' : 'benefícios') | t }}</small>
             </div>
-            <span class="plano-preco">{{ formatarPreco(plano.preco) }}<small>/mês</small></span>
+            <span class="plano-preco">{{ (formatarPreco(plano.preco)) | t }}<small>{{ '/mês' | t }}</small></span>
           </li>
         </ul>
 
         <div class="vazio" *ngIf="!carregandoPlanos && planos.length === 0">
-          Nenhum plano cadastrado.
+          {{ 'Nenhum plano cadastrado.' | t }}
         </div>
       </article>
 
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Resumo do sistema</h3>
-            <p>Segurança e metas do mês</p>
+            <h3>{{ 'Resumo do sistema' | t }}</h3>
+            <p>{{ 'Segurança e metas do mês' | t }}</p>
           </div>
           <button type="button" class="link-action" (click)="abrirModalLogs($event)">
-            Ver logs
+            {{ 'Ver logs' | t }}
             <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
 
         <dl class="resumo">
-          <div><dt>Último login</dt><dd>Hoje, 14:32</dd></div>
-          <div><dt>Solicitações pendentes</dt><dd>3</dd></div>
+          <div><dt>{{ 'Último login' | t }}</dt><dd>{{ 'Hoje, 14:32' | t }}</dd></div>
+          <div><dt>{{ 'Solicitações pendentes' | t }}</dt><dd>3</dd></div>
         </dl>
 
         <div class="metas">
           <div class="meta">
-            <div class="meta-linha"><span>Metas de vendas</span><strong>82%</strong></div>
+            <div class="meta-linha"><span>{{ 'Metas de vendas' | t }}</span><strong>82%</strong></div>
             <span class="meter"><span class="meter-fill" style="width: 82%"></span></span>
           </div>
           <div class="meta">
-            <div class="meta-linha"><span>Capacidade clínica</span><strong>65%</strong></div>
+            <div class="meta-linha"><span>{{ 'Capacidade clínica' | t }}</span><strong>65%</strong></div>
             <span class="meter"><span class="meter-fill" style="width: 65%"></span></span>
           </div>
         </div>
@@ -332,10 +332,10 @@
   <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
     <div class="modal-head">
       <div>
-        <h2>Logs do sistema</h2>
-        <p>Últimos acessos e ações de administradores e funcionários.</p>
+        <h2>{{ 'Logs do sistema' | t }}</h2>
+        <p>{{ 'Últimos acessos e ações de administradores e funcionários.' | t }}</p>
       </div>
-      <button type="button" class="icon-btn" (click)="fecharModalLogs()" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="fecharModalLogs()" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
@@ -343,14 +343,14 @@
     <div class="modal-body">
       <ul class="logs-lista">
         <li *ngFor="let log of logs">
-          <div class="avatar">{{ log.tipo === 'Administrador' ? 'AD' : 'FN' }}</div>
+          <div class="avatar">{{ (log.tipo === 'Administrador' ? 'AD' : 'FN') | t }}</div>
           <div class="log-info">
-            <strong>{{ log.nome }} <span class="tag">{{ log.tipo }}</span></strong>
-            <span>{{ log.acao }}</span>
+            <strong>{{ (log.nome) | t }} <span class="tag">{{ (log.tipo) | t }}</span></strong>
+            <span>{{ (log.acao) | t }}</span>
           </div>
-          <small>{{ log.horario }}</small>
+          <small>{{ (log.horario) | t }}</small>
         </li>
       </ul>
     </div>
   </div>
-</div>
+</div>

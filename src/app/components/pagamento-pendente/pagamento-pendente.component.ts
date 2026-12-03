@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { moeda } from '../../core/utils/montar-plano';
 
@@ -6,6 +7,7 @@ import { moeda } from '../../core/utils/montar-plano';
 @Component({
   selector: 'app-pagamento-pendente',
   standalone: true,
+  imports: [TPipe],
   templateUrl: './pagamento-pendente.component.html',
   styleUrl: './pagamento-pendente.component.css'
 })

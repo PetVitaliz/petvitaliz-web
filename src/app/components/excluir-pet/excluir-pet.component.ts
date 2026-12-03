@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -6,31 +7,31 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-excluir-pet',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TPipe, CommonModule],
   template: `
     <div class="fundo" (click)="!processando && cancelar.emit()">
       <div class="janela" role="alertdialog" aria-modal="true" [attr.aria-label]="'Excluir ' + nomePet" (click)="$event.stopPropagation()">
         <span class="icone" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
         </span>
-        <h2>Excluir {{ nomePet }}?</h2>
+        <h2>{{ 'Excluir' | t }} {{ (nomePet) | t }}?</h2>
 
         @if (plano) {
-          <p>{{ nomePet }} tem o <strong>{{ plano }}</strong> ({{ ciclo }}). Ao excluir, <strong>o plano também será cancelado</strong>.</p>
+          <p>{{ (nomePet) | t }} {{ 'tem o' | t }} <strong>{{ (plano) | t }}</strong> ({{ (ciclo) | t }}{{ '). Ao excluir,' | t }} <strong>{{ 'o plano também será cancelado' | t }}</strong>.</p>
           <div class="periodo">
-            <div><span>Período já pago até</span><strong>{{ fim }}</strong></div>
-            <div><span>Dias restantes</span><strong>{{ dias }}</strong></div>
+            <div><span>{{ 'Período já pago até' | t }}</span><strong>{{ (fim) | t }}</strong></div>
+            <div><span>{{ 'Dias restantes' | t }}</span><strong>{{ (dias) | t }}</strong></div>
           </div>
-          <p class="nota">Até {{ fim }}, {{ nomePet }} continua aparecendo e pode usar consultas e serviços normalmente. Depois disso, o pet e o plano são excluídos e não há novas cobranças. Você pode desfazer até lá.</p>
+          <p class="nota">{{ 'Até' | t }} {{ (fim) | t }}, {{ (nomePet) | t }} {{ 'continua aparecendo e pode usar consultas e serviços normalmente. Depois disso, o pet e o plano são excluídos e não há novas cobranças. Você pode desfazer até lá.' | t }}</p>
         } @else {
-          <p>O cadastro e o histórico de {{ nomePet }} serão apagados. Essa ação não pode ser desfeita.</p>
+          <p>{{ 'O cadastro e o histórico de' | t }} {{ (nomePet) | t }} {{ 'serão apagados. Essa ação não pode ser desfeita.' | t }}</p>
         }
 
         <div class="acoes">
           <button type="button" class="btn perigo" [disabled]="processando" (click)="confirmar.emit()">
-            {{ processando ? 'Excluindo…' : plano ? 'Excluir pet e cancelar plano' : 'Excluir pet' }}
+            {{ (processando ? 'Excluindo…' : plano ? 'Excluir pet e cancelar plano' : 'Excluir pet') | t }}
           </button>
-          <button type="button" class="btn claro" [disabled]="processando" (click)="cancelar.emit()">Manter {{ nomePet }}</button>
+          <button type="button" class="btn claro" [disabled]="processando" (click)="cancelar.emit()">{{ 'Manter' | t }} {{ (nomePet) | t }}</button>
         </div>
       </div>
     </div>

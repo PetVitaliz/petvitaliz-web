@@ -2,7 +2,7 @@
 
   <a routerLink="/login" class="btn-voltar">
     <span class="ms">arrow_back</span>
-    Voltar para o login
+    {{ 'Voltar para o login' | t }}
   </a>
 
   <div class="login-shell">
@@ -13,82 +13,82 @@
       <span class="deco deco-2"></span>
 
       <div class="brand-top">
-        <a routerLink="/" class="brand-logo" aria-label="PetVitaliz, ir para a home"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
-        <h1>Quase lá! Crie sua nova senha</h1>
-        <p>Depois disso, é só entrar e continuar cuidando do seu pet.</p>
+        <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
+        <h1>{{ 'Quase lá! Crie sua nova senha' | t }}</h1>
+        <p>{{ 'Depois disso, é só entrar e continuar cuidando do seu pet.' | t }}</p>
       </div>
 
       <ol class="perfis passos">
         <li class="feito">
           <span class="perfil-icon"><span class="ms">check</span></span>
-          <div><strong>Seu e-mail</strong><small>Confirmado</small></div>
+          <div><strong>{{ 'Seu e-mail' | t }}</strong><small>{{ 'Confirmado' | t }}</small></div>
         </li>
         <li class="feito">
           <span class="perfil-icon"><span class="ms">check</span></span>
-          <div><strong>Código de verificação</strong><small>Validado</small></div>
+          <div><strong>{{ 'Código de verificação' | t }}</strong><small>{{ 'Validado' | t }}</small></div>
         </li>
         <li class="atual">
           <span class="perfil-icon"><span class="passo-num">3</span></span>
-          <div><strong>Nova senha</strong><small>E pronto, é só entrar</small></div>
+          <div><strong>{{ 'Nova senha' | t }}</strong><small>{{ 'E pronto, é só entrar' | t }}</small></div>
         </li>
       </ol>
 
       <p class="brand-footer">
         <span class="ms">verified_user</span>
-        Ambiente seguro e dados protegidos
+        {{ 'Ambiente seguro e dados protegidos' | t }}
       </p>
     </aside>
 
     <!-- Formulário -->
     <div class="form-panel">
-      <span class="etapa">Passo 3 de 3</span>
-      <h2>Nova senha</h2>
-      <p class="subtitle">Escolha uma senha que você não use em outros sites.</p>
+      <span class="etapa">{{ 'Passo 3 de 3' | t }}</span>
+      <h2>{{ 'Nova senha' | t }}</h2>
+      <p class="subtitle">{{ 'Escolha uma senha que você não use em outros sites.' | t }}</p>
 
       <form (ngSubmit)="redefinirSenha()">
         <div class="form-group">
-          <label for="senha">Nova senha</label>
+          <label for="senha">{{ 'Nova senha' | t }}</label>
           <div class="input-box">
             <span class="ms input-icon">lock</span>
-            <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" placeholder="Digite sua nova senha"
+            <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" [placeholder]="'Digite sua nova senha' | t"
               autocomplete="new-password" [(ngModel)]="senha" (ngModelChange)="erro = ''">
             <button type="button" class="eye-btn" (click)="senhaVisivel = !senhaVisivel" [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
-              <span class="ms">{{ senhaVisivel ? 'visibility_off' : 'visibility' }}</span>
+              <span class="ms">{{ (senhaVisivel ? 'visibility_off' : 'visibility') | t }}</span>
             </button>
           </div>
         </div>
 
         <ul class="regras" aria-live="polite">
-          <li [class.ok]="senha.length >= 6"><span class="ms">{{ senha.length >= 6 ? 'check_circle' : 'radio_button_unchecked' }}</span> Pelo menos 6 caracteres</li>
-          <li [class.ok]="temLetraENumero"><span class="ms">{{ temLetraENumero ? 'check_circle' : 'radio_button_unchecked' }}</span> Letras e números (recomendado)</li>
+          <li [class.ok]="senha.length >= 6"><span class="ms">{{ (senha.length >= 6 ? 'check_circle' : 'radio_button_unchecked') | t }}</span> {{ 'Pelo menos 6 caracteres' | t }}</li>
+          <li [class.ok]="temLetraENumero"><span class="ms">{{ (temLetraENumero ? 'check_circle' : 'radio_button_unchecked') | t }}</span> {{ 'Letras e números (recomendado)' | t }}</li>
         </ul>
 
         <div class="form-group">
-          <label for="confirmarSenha">Confirmar nova senha</label>
+          <label for="confirmarSenha">{{ 'Confirmar nova senha' | t }}</label>
           <div class="input-box">
             <span class="ms input-icon">lock</span>
-            <input maxlength="64" [type]="confirmarVisivel ? 'text' : 'password'" id="confirmarSenha" name="confirmarSenha" placeholder="Repita a nova senha"
+            <input maxlength="64" [type]="confirmarVisivel ? 'text' : 'password'" id="confirmarSenha" name="confirmarSenha" [placeholder]="'Repita a nova senha' | t"
               autocomplete="new-password" [(ngModel)]="confirmarSenha" (ngModelChange)="erro = ''">
             <button type="button" class="eye-btn" (click)="confirmarVisivel = !confirmarVisivel" [attr.aria-label]="confirmarVisivel ? 'Ocultar senha' : 'Mostrar senha'">
-              <span class="ms">{{ confirmarVisivel ? 'visibility_off' : 'visibility' }}</span>
+              <span class="ms">{{ (confirmarVisivel ? 'visibility_off' : 'visibility') | t }}</span>
             </button>
           </div>
         </div>
 
-        <p class="sucesso" *ngIf="sucesso"><span class="ms">check_circle</span> {{ sucesso }}</p>
-        <p class="erro" *ngIf="erro"><span class="ms">error</span> {{ erro }}</p>
+        <p class="sucesso" *ngIf="sucesso"><span class="ms">check_circle</span> {{ (sucesso) | t }}</p>
+        <p class="erro" *ngIf="erro"><span class="ms">error</span> {{ (erro) | t }}</p>
 
         <button type="submit" class="btn-login" [disabled]="carregando">
-          <ng-container *ngIf="!carregando">Salvar nova senha <span class="ms">arrow_forward</span></ng-container>
-          <ng-container *ngIf="carregando"><span class="spinner"></span> Salvando…</ng-container>
+          <ng-container *ngIf="!carregando">{{ 'Salvar nova senha' | t }} <span class="ms">arrow_forward</span></ng-container>
+          <ng-container *ngIf="carregando"><span class="spinner"></span> {{ 'Salvando…' | t }}</ng-container>
         </button>
       </form>
 
       <div class="divider"><span>ou</span></div>
 
       <p class="register">
-        Não recebeu o código ou ele expirou?
-        <a routerLink="/esqueci-senha">Pedir outro</a>
+        {{ 'Não recebeu o código ou ele expirou?' | t }}
+        <a routerLink="/esqueci-senha">{{ 'Pedir outro' | t }}</a>
       </p>
     </div>
 

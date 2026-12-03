@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -164,7 +165,7 @@ function normalizar(t: string): string {
 @Component({
   selector: 'app-assistente',
   standalone: true,
-  imports: [FormsModule, NgTemplateOutlet],
+  imports: [TPipe, FormsModule, NgTemplateOutlet],
   templateUrl: './assistente.component.html',
   styleUrl: './assistente.component.css'
 })

@@ -1,23 +1,23 @@
 <main class="consultas-pagina">
 
   <header class="topo">
-    <h1>Consultas</h1>
-    <p>Agende os serviços cobertos pelo plano do seu pet.</p>
+    <h1>{{ 'Consultas' | t }}</h1>
+    <p>{{ 'Agende os serviços cobertos pelo plano do seu pet.' | t }}</p>
   </header>
 
   <!-- ================= Agendar ================= -->
   <section class="card agendar">
 
     @if (carregandoDados) {
-      <p class="carregando">Carregando seus pets e planos…</p>
+      <p class="carregando">{{ 'Carregando seus pets e planos…' | t }}</p>
     } @else if (!pets.length) {
 
       <!-- Sem pets -->
       <div class="bloqueio">
         <span class="bloqueio-icone"><app-icone-pet especie=""></app-icone-pet></span>
-        <h2>Cadastre seu pet primeiro</h2>
-        <p>Para agendar uma consulta, o pet precisa estar cadastrado e ter um plano.</p>
-        <a class="btn btn-amarelo" routerLink="/user/listar/pet"><span class="ms">add</span> Cadastrar pet</a>
+        <h2>{{ 'Cadastre seu pet primeiro' | t }}</h2>
+        <p>{{ 'Para agendar uma consulta, o pet precisa estar cadastrado e ter um plano.' | t }}</p>
+        <a class="btn btn-amarelo" routerLink="/user/listar/pet"><span class="ms">add</span> {{ 'Cadastrar pet' | t }}</a>
       </div>
 
     } @else if (!petsComPlano.length) {
@@ -25,11 +25,11 @@
       <!-- Nenhum pet com plano -->
       <div class="bloqueio">
         <span class="bloqueio-icone"><span class="ms">health_and_safety</span></span>
-        <h2>O agendamento é exclusivo para pets com plano</h2>
-        <p>Contrate um plano para {{ pets.length === 1 ? pets[0].nome : 'um dos seus pets' }} e agende consultas, vacinas, banho e muito mais.</p>
+        <h2>{{ 'O agendamento é exclusivo para pets com plano' | t }}</h2>
+        <p>{{ 'Contrate um plano para' | t }} {{ (pets.length === 1 ? pets[0].nome : 'um dos seus pets') | t }} {{ 'e agende consultas, vacinas, banho e muito mais.' | t }}</p>
         <div class="bloqueio-botoes">
-          <a class="btn btn-amarelo" routerLink="/user/planos-pet">Ver planos</a>
-          <a class="btn btn-contorno" routerLink="/user/listar/pet">Meus pets</a>
+          <a class="btn btn-amarelo" routerLink="/user/planos-pet">{{ 'Ver planos' | t }}</a>
+          <a class="btn btn-contorno" routerLink="/user/listar/pet">{{ 'Meus pets' | t }}</a>
         </div>
       </div>
 
@@ -40,18 +40,18 @@
         @for (nome of nomesEtapas; track nome; let i = $index) {
           <div class="etapa" [class.feita]="etapaAtual > i + 1" [class.atual]="etapaAtual === i + 1">
             <span class="etapa-num">
-              @if (etapaAtual > i + 1) { <span class="ms">check</span> } @else { {{ i + 1 }} }
+              @if (etapaAtual > i + 1) { <span class="ms">check</span> } @else { {{ (i + 1) | t }} }
             </span>
-            <span class="etapa-nome">{{ nome }}</span>
+            <span class="etapa-nome">{{ (nome) | t }}</span>
           </div>
         }
       </div>
 
-      @if (mensagemErro) { <p class="alerta erro"><span class="ms">error</span> {{ mensagemErro }}</p> }
+      @if (mensagemErro) { <p class="alerta erro"><span class="ms">error</span> {{ (mensagemErro) | t }}</p> }
 
       <!-- Etapa 1: pet -->
       @if (etapaAtual === 1) {
-        <h2 class="titulo-etapa">Para qual pet é o atendimento?</h2>
+        <h2 class="titulo-etapa">{{ 'Para qual pet é o atendimento?' | t }}</h2>
         <div class="pets">
           @for (pet of pets; track pet.id_pet) {
             @if (planoDe(pet); as plano) {
@@ -61,8 +61,8 @@
                   @if (pet.foto_url) { <img [src]="pet.foto_url" [alt]="'Foto de ' + pet.nome" /> }
                   @else { <app-icone-pet [especie]="pet.especie"></app-icone-pet> }
                 </span>
-                <strong>{{ pet.nome }}</strong>
-                <span class="selo-plano" [style.--cor]="coresPlanos[plano]">{{ nomesPlanos[plano] }}</span>
+                <strong>{{ (pet.nome) | t }}</strong>
+                <span class="selo-plano" [style.--cor]="coresPlanos[plano]">{{ (nomesPlanos[plano]) | t }}</span>
                 <span class="marca"><span class="ms">check</span></span>
               </button>
             } @else {
@@ -71,9 +71,9 @@
                   @if (pet.foto_url) { <img [src]="pet.foto_url" [alt]="'Foto de ' + pet.nome" /> }
                   @else { <app-icone-pet [especie]="pet.especie"></app-icone-pet> }
                 </span>
-                <strong>{{ pet.nome }}</strong>
-                <span class="sem">Sem plano</span>
-                <a routerLink="/user/planos-pet">Contratar plano</a>
+                <strong>{{ (pet.nome) | t }}</strong>
+                <span class="sem">{{ 'Sem plano' | t }}</span>
+                <a routerLink="/user/planos-pet">{{ 'Contratar plano' | t }}</a>
               </div>
             }
           }
@@ -84,11 +84,11 @@
       @if (etapaAtual === 2 && petSelecionado && planoAtual) {
         <div class="resumo-plano" [style.--cor]="coresPlanos[planoAtual]">
           <span class="ponto"><svg class="ico-coroa" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
-          <span><strong>{{ nomesPlanos[planoAtual] }}</strong> de {{ petSelecionado.nome }}</span>
-          <a routerLink="/user/meu-plano">Ver cobertura</a>
+          <span><strong>{{ (nomesPlanos[planoAtual]) | t }}</strong> de {{ (petSelecionado.nome) | t }}</span>
+          <a routerLink="/user/meu-plano">{{ 'Ver cobertura' | t }}</a>
         </div>
 
-        <h2 class="titulo-etapa">Qual serviço?</h2>
+        <h2 class="titulo-etapa">{{ 'Qual serviço?' | t }}</h2>
         <div class="servicos">
           @for (s of servicos; track s.id) {
             <button type="button" class="servico" [attr.data-estado]="estado(s.id)"
@@ -96,51 +96,50 @@
               (click)="selecionarServico(s)">
               <img [src]="imagens[s.id]" alt="" aria-hidden="true" />
               <span class="servico-texto">
-                <strong>{{ s.nome }}</strong>
-                <small>{{ s.descricao }}</small>
+                <strong>{{ (s.nome) | t }}</strong>
+                <small>{{ (s.descricao) | t }}</small>
                 <span class="cota">
                   @if (estado(s.id) === 'fora') { <span class="ms">lock</span> }
                   @else if (estado(s.id) === 'esgotado') { <span class="ms">hourglass_empty</span> }
                   @else { <span class="ms">check_circle</span> }
-                  {{ textoCota(s.id) }}
+                  {{ (textoCota(s.id)) | t }}
                 </span>
               </span>
             </button>
           }
         </div>
-        <p class="nota"><span class="ms">info</span> As cotas renovam todo dia 1º. Consultas canceladas não contam.
-          Quer mais serviços? <a routerLink="/user/planos-pet">Conheça os outros planos</a>.</p>
+        <p class="nota"><span class="ms">info</span> {{ 'As cotas renovam todo dia 1º. Consultas canceladas não contam. Quer mais serviços?' | t }} <a routerLink="/user/planos-pet">{{ 'Conheça os outros planos' | t }}</a>.</p>
       }
 
       <!-- Etapa 3: data e horário -->
       @if (etapaAtual === 3) {
-        <h2 class="titulo-etapa">Quando?</h2>
+        <h2 class="titulo-etapa">{{ 'Quando?' | t }}</h2>
         <div class="data-linha">
-          <label>Data
+          <label>{{ 'Data' | t }}
             <input type="date" [(ngModel)]="dataSelecionada" [min]="obterDataMinima()" (change)="aoAlterarData()" [disabled]="carregando" />
           </label>
         </div>
 
         @if (dataSelecionada && !dataPassada()) {
-          <p class="rotulo">Horário</p>
+          <p class="rotulo">{{ 'Horário' | t }}</p>
           <div class="horarios">
             @for (h of horarios; track h) {
               <button type="button" [class.ativo]="horarioSelecionado === h"
-                [disabled]="horarioBloqueado(h) || carregando || carregandoHorarios" (click)="selecionarHorario(h)">{{ h }}</button>
+                [disabled]="horarioBloqueado(h) || carregando || carregandoHorarios" (click)="selecionarHorario(h)">{{ (h) | t }}</button>
             }
           </div>
           @if (carregandoHorarios) {
-            <p class="aviso">Verificando horários disponíveis…</p>
+            <p class="aviso">{{ 'Verificando horários disponíveis…' | t }}</p>
           } @else if (semProfissionais) {
-            <p class="aviso">Nenhum profissional disponível nesse dia. Tente outra data.</p>
+            <p class="aviso">{{ 'Nenhum profissional disponível nesse dia. Tente outra data.' | t }}</p>
           } @else {
-            <p class="aviso">Horários em cinza já estão ocupados ou já passaram.</p>
+            <p class="aviso">{{ 'Horários em cinza já estão ocupados ou já passaram.' | t }}</p>
           }
         }
 
-        <label class="obs">Observações ou sintomas <span class="opcional">(opcional)</span>
+        <label class="obs">{{ 'Observações ou sintomas' | t }} <span class="opcional">{{ '(opcional)' | t }}</span>
           <textarea maxlength="500" rows="3" [(ngModel)]="observacoes" [disabled]="carregando"
-            placeholder="Ex.: está tossindo há dois dias, tem a pele sensível…"></textarea>
+            [placeholder]="'Ex.: está tossindo há dois dias, tem a pele sensível…' | t"></textarea>
         </label>
       }
 
@@ -148,25 +147,25 @@
       @if (etapaAtual === 4) {
         <div class="confirmacao">
           <span class="ok-icone"><span class="ms">check</span></span>
-          <h2>Agendamento confirmado!</h2>
-          <p>{{ mensagemSucesso }}</p>
+          <h2>{{ 'Agendamento confirmado!' | t }}</h2>
+          <p>{{ (mensagemSucesso) | t }}</p>
           <dl class="resumo">
-            <div><dt>Pet</dt><dd>{{ petSelecionado?.nome }}</dd></div>
-            <div><dt>Serviço</dt><dd>{{ servicoSelecionado?.nome }}</dd></div>
-            <div><dt>Data</dt><dd>{{ formatarData(dataSelecionada) }}</dd></div>
-            <div><dt>Horário</dt><dd>{{ horarioSelecionado }}</dd></div>
+            <div><dt>{{ 'Pet' | t }}</dt><dd>{{ (petSelecionado?.nome) | t }}</dd></div>
+            <div><dt>{{ 'Serviço' | t }}</dt><dd>{{ (servicoSelecionado?.nome) | t }}</dd></div>
+            <div><dt>{{ 'Data' | t }}</dt><dd>{{ (formatarData(dataSelecionada)) | t }}</dd></div>
+            <div><dt>{{ 'Horário' | t }}</dt><dd>{{ (horarioSelecionado) | t }}</dd></div>
           </dl>
-          <button type="button" class="btn btn-azul" (click)="novoAgendamento()">Novo agendamento</button>
+          <button type="button" class="btn btn-azul" (click)="novoAgendamento()">{{ 'Novo agendamento' | t }}</button>
         </div>
       }
 
       @if (etapaAtual < 4) {
         <div class="acoes">
           @if (etapaAtual > 1) {
-            <button type="button" class="btn btn-texto" (click)="voltar()" [disabled]="carregando"><span class="ms">arrow_back</span> Voltar</button>
+            <button type="button" class="btn btn-texto" (click)="voltar()" [disabled]="carregando"><span class="ms">arrow_back</span> {{ 'Voltar' | t }}</button>
           }
           <button type="button" class="btn btn-azul" [disabled]="!podeContinuar() || carregando" (click)="continuar()">
-            {{ carregando ? 'Agendando…' : etapaAtual === 3 ? 'Confirmar agendamento' : 'Continuar' }}
+            {{ (carregando ? 'Agendando…' : etapaAtual === 3 ? 'Confirmar agendamento' : 'Continuar') | t }}
           </button>
         </div>
       }
@@ -176,48 +175,48 @@
   <!-- ================= Listas ================= -->
   <div class="listas">
     <section class="card">
-      <h2 class="titulo-lista">Próximas consultas</h2>
-      @if (mensagemSucesso && etapaAtual !== 4) { <p class="alerta ok"><span class="ms">check_circle</span> {{ mensagemSucesso }}</p> }
+      <h2 class="titulo-lista">{{ 'Próximas consultas' | t }}</h2>
+      @if (mensagemSucesso && etapaAtual !== 4) { <p class="alerta ok"><span class="ms">check_circle</span> {{ (mensagemSucesso) | t }}</p> }
       @if (proximas.length) {
         <ul class="lista">
           @for (c of proximas; track c.id_consulta) {
             <li class="item">
-              <span class="item-data"><strong>{{ c.data_consulta.slice(8, 10) }}</strong><small>{{ diaDaSemana(c.data_consulta) }}</small></span>
+              <span class="item-data"><strong>{{ (c.data_consulta.slice(8, 10)) | t }}</strong><small>{{ (diaDaSemana(c.data_consulta)) | t }}</small></span>
               <span class="item-info">
-                <strong>{{ nomeServico(c.servicoId) }} · {{ c.nome_pet }}</strong>
-                <small>{{ c.hora_inicio }}{{ c.nome_funcionario ? ' · ' + c.nome_funcionario : '' }}</small>
+                <strong>{{ (nomeServico(c.servicoId)) | t }} · {{ (c.nome_pet) | t }}</strong>
+                <small>{{ (c.hora_inicio) | t }}{{ (c.nome_funcionario ? ' · ' + c.nome_funcionario : '') | t }}</small>
               </span>
-              <span class="status" [attr.data-status]="c.status">{{ formatarStatus(c.status) }}</span>
+              <span class="status" [attr.data-status]="c.status">{{ (formatarStatus(c.status)) | t }}</span>
               @if (podeCancelar(c)) {
-                <button type="button" class="cancelar" (click)="cancelarAgendamento(c)">Cancelar</button>
+                <button type="button" class="cancelar" (click)="cancelarAgendamento(c)">{{ 'Cancelar' | t }}</button>
               }
             </li>
           }
         </ul>
       } @else {
-        <p class="vazio">Nenhuma consulta marcada.</p>
+        <p class="vazio">{{ 'Nenhuma consulta marcada.' | t }}</p>
       }
     </section>
 
     <section class="card">
-      <h2 class="titulo-lista">Histórico</h2>
+      <h2 class="titulo-lista">{{ 'Histórico' | t }}</h2>
       @if (historico.length) {
         <ul class="lista">
           @for (c of historico; track c.id_consulta) {
             <li class="item">
-              <span class="item-data"><strong>{{ c.data_consulta.slice(8, 10) }}</strong><small>{{ diaDaSemana(c.data_consulta) }}</small></span>
+              <span class="item-data"><strong>{{ (c.data_consulta.slice(8, 10)) | t }}</strong><small>{{ (diaDaSemana(c.data_consulta)) | t }}</small></span>
               <span class="item-info">
-                <strong>{{ nomeServico(c.servicoId) }} · {{ c.nome_pet }}</strong>
-                <small>{{ formatarData(c.data_consulta) }} · {{ c.hora_inicio }}</small>
+                <strong>{{ (nomeServico(c.servicoId)) | t }} · {{ (c.nome_pet) | t }}</strong>
+                <small>{{ (formatarData(c.data_consulta)) | t }} · {{ (c.hora_inicio) | t }}</small>
               </span>
-              <span class="status" [attr.data-status]="c.status">{{ formatarStatus(c.status) }}</span>
+              <span class="status" [attr.data-status]="c.status">{{ (formatarStatus(c.status)) | t }}</span>
               @if (prontuarioDa(c); as pr) {
                 <button type="button" class="ver-pront" [attr.aria-expanded]="prontuarioAberto === c.id_consulta" (click)="alternarProntuario(c)">
                   <span class="ms">description</span>
-                  {{ prontuarioAberto === c.id_consulta ? 'Ocultar prontuário' : 'Ver prontuário' }}
+                  {{ (prontuarioAberto === c.id_consulta ? 'Ocultar prontuário' : 'Ver prontuário') | t }}
                 </button>
                 <button type="button" class="ver-pront pdf" (click)="baixarPdf(c, pr)">
-                  <span class="ms">download</span> PDF
+                  <span class="ms">download</span> {{ 'PDF' | t }}
                 </button>
                 @if (prontuarioAberto === c.id_consulta) {
                   <div class="item-pront"><app-prontuario-resumo [prontuario]="pr" [paraTutor]="true"></app-prontuario-resumo></div>
@@ -227,7 +226,7 @@
           }
         </ul>
       } @else {
-        <p class="vazio">Nenhum atendimento encerrado ainda.</p>
+        <p class="vazio">{{ 'Nenhum atendimento encerrado ainda.' | t }}</p>
       }
     </section>
   </div>

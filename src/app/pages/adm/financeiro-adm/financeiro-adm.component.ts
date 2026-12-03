@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective, SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -6,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-financeiro-adm',
   standalone: true,
-  imports: [CommonModule, FormsModule, SoLetrasDirective, SoNumerosDirective],
+  imports: [TPipe, CommonModule, FormsModule, SoLetrasDirective, SoNumerosDirective],
   templateUrl: './financeiro-adm.component.html',
   styleUrl: './financeiro-adm.component.css'
 })
@@ -220,4 +221,4 @@ export class FinanceiroAdmComponent {
     link.download = 'relatorio-financeiro-petvitaliz.csv';
     link.click();
   }
-}
+}

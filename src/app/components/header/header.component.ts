@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { SairService } from '../../core/services/sair.service';
 import { Component, ElementRef, HostListener, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +30,7 @@ type SugestaoExibida = Sugestao & {
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [
+  imports: [TPipe, 
     FormsModule,
     RouterLink,
     RouterLinkActive

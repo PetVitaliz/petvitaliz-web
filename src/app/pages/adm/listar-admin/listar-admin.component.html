@@ -6,14 +6,14 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/></svg>
       </div>
       <div>
-        <h1>Administradores</h1>
-        <p>Acessos, permissões e membros da equipe administrativa.</p>
+        <h1>{{ 'Administradores' | t }}</h1>
+        <p>{{ 'Acessos, permissões e membros da equipe administrativa.' | t }}</p>
       </div>
     </div>
 
     <button type="button" class="btn btn-primary" (click)="novoAdministrador()">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      Novo administrador
+      {{ 'Novo administrador' | t }}
     </button>
   </header>
 
@@ -24,8 +24,8 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </span>
       <div>
-        <span>Administradores</span>
-        <strong>{{ administradores.length }}</strong>
+        <span>{{ 'Administradores' | t }}</span>
+        <strong>{{ (administradores.length) | t }}</strong>
       </div>
     </button>
 
@@ -34,8 +34,8 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
       </span>
       <div>
-        <span>Ativos</span>
-        <strong>{{ totalAtivos }}</strong>
+        <span>{{ 'Ativos' | t }}</span>
+        <strong>{{ (totalAtivos) | t }}</strong>
       </div>
     </button>
 
@@ -44,8 +44,8 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>
       </span>
       <div>
-        <span>Inativos</span>
-        <strong>{{ totalInativos }}</strong>
+        <span>{{ 'Inativos' | t }}</span>
+        <strong>{{ (totalInativos) | t }}</strong>
       </div>
     </button>
   </section>
@@ -54,16 +54,16 @@
   <section class="toolbar">
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input maxlength="60" type="text" placeholder="Buscar por nome, e-mail ou ID" [(ngModel)]="termoBusca" (ngModelChange)="paginaAtual = 1">
-      <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="termoBusca = ''; paginaAtual = 1" aria-label="Limpar busca">
+      <input maxlength="60" type="text" [placeholder]="'Buscar por nome, e-mail ou ID' | t" [(ngModel)]="termoBusca" (ngModelChange)="paginaAtual = 1">
+      <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="termoBusca = ''; paginaAtual = 1" [attr.aria-label]="'Limpar busca' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </label>
 
     <div class="chips">
-      <button type="button" class="chip" [class.ativo]="filtroStatus === 'Todos'" (click)="alterarFiltro('Todos')">Todos</button>
-      <button type="button" class="chip" [class.ativo]="filtroStatus === 'Ativo'" (click)="alterarFiltro('Ativo')">Ativos</button>
-      <button type="button" class="chip" [class.ativo]="filtroStatus === 'Inativo'" (click)="alterarFiltro('Inativo')">Inativos</button>
+      <button type="button" class="chip" [class.ativo]="filtroStatus === 'Todos'" (click)="alterarFiltro('Todos')">{{ 'Todos' | t }}</button>
+      <button type="button" class="chip" [class.ativo]="filtroStatus === 'Ativo'" (click)="alterarFiltro('Ativo')">{{ 'Ativos' | t }}</button>
+      <button type="button" class="chip" [class.ativo]="filtroStatus === 'Inativo'" (click)="alterarFiltro('Inativo')">{{ 'Inativos' | t }}</button>
     </div>
   </section>
 
@@ -73,12 +73,12 @@
       <table class="tbl">
         <thead>
           <tr>
-            <th>Administrador</th>
-            <th>E-mail</th>
-            <th>Cargo</th>
-            <th>Acesso</th>
-            <th>Status</th>
-            <th class="col-acoes">Ações</th>
+            <th>{{ 'Administrador' | t }}</th>
+            <th>{{ 'E-mail' | t }}</th>
+            <th>{{ 'Cargo' | t }}</th>
+            <th>{{ 'Acesso' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th class="col-acoes">{{ 'Ações' | t }}</th>
           </tr>
         </thead>
 
@@ -95,40 +95,40 @@
                 <div class="pessoa">
                   <div class="avatar">
                     <img *ngIf="admin.foto_url" [src]="admin.foto_url" [alt]="'Foto de ' + admin.nome">
-                    <span *ngIf="!admin.foto_url">{{ iniciais(admin.nome) }}</span>
+                    <span *ngIf="!admin.foto_url">{{ (iniciais(admin.nome)) | t }}</span>
                   </div>
                   <div>
-                    <strong>{{ admin.nome }}</strong>
-                    <small>ID #{{ admin.id }}</small>
+                    <strong>{{ (admin.nome) | t }}</strong>
+                    <small>{{ 'ID #' | t }}{{ (admin.id) | t }}</small>
                   </div>
                 </div>
               </td>
 
-              <td class="cell-muted">{{ admin.email }}</td>
+              <td class="cell-muted">{{ (admin.email) | t }}</td>
 
-              <td>{{ admin.cargo }}</td>
+              <td>{{ (admin.cargo) | t }}</td>
 
               <td>
                 <span class="pill"
                   [class.pill-info]="admin.acesso === 'TOTAL'"
                   [class.pill-warn]="admin.acesso === 'INTERMEDIÁRIO'"
                   [class.pill-muted]="admin.acesso === 'BÁSICO'">
-                  {{ admin.acesso }}
+                  {{ (admin.acesso) | t }}
                 </span>
               </td>
 
               <td>
                 <span class="pill" [class.pill-ok]="admin.status === 'Ativo'" [class.pill-muted]="admin.status === 'Inativo'">
-                  <i></i>{{ admin.status }}
+                  <i></i>{{ (admin.status) | t }}
                 </span>
               </td>
 
               <td class="col-acoes">
                 <div class="acoes">
-                  <button type="button" class="icon-btn" title="Editar" (click)="editarAdmin(admin.id)">
+                  <button type="button" class="icon-btn" [attr.title]="'Editar' | t" (click)="editarAdmin(admin.id)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                   </button>
-                  <button type="button" class="icon-btn icon-btn-danger" title="Excluir" (click)="excluirAdmin(admin.id)">
+                  <button type="button" class="icon-btn icon-btn-danger" [attr.title]="'Excluir' | t" (click)="excluirAdmin(admin.id)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
                   </button>
                 </div>
@@ -136,7 +136,7 @@
             </tr>
 
             <tr *ngIf="adminsPaginados.length === 0">
-              <td colspan="6" class="empty">Nenhum administrador encontrado.</td>
+              <td colspan="6" class="empty">{{ 'Nenhum administrador encontrado.' | t }}</td>
             </tr>
           </ng-container>
         </tbody>
@@ -144,12 +144,12 @@
     </div>
 
     <div class="table-footer">
-      <span>Mostrando {{ adminsFiltrados.length }} de {{ administradores.length }} administradores</span>
+      <span>{{ 'Mostrando' | t }} {{ (adminsFiltrados.length) | t }} de {{ (administradores.length) | t }} administradores</span>
 
       <div class="paginas" *ngIf="totalPaginas > 1">
-        <button type="button" class="pag-btn" (click)="paginaAnterior()" [disabled]="paginaAtual === 1" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="pag-btn ativo">{{ paginaAtual }}</button>
-        <button type="button" class="pag-btn" (click)="proximaPagina()" [disabled]="paginaAtual === totalPaginas" aria-label="Próxima"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="pag-btn" (click)="paginaAnterior()" [disabled]="paginaAtual === 1" [attr.aria-label]="'Anterior' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="pag-btn ativo">{{ (paginaAtual) | t }}</button>
+        <button type="button" class="pag-btn" (click)="proximaPagina()" [disabled]="paginaAtual === totalPaginas" [attr.aria-label]="'Próxima' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
   </div>
@@ -161,10 +161,10 @@
   <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
     <div class="modal-head">
       <div>
-        <h2>{{ tituloModal }}</h2>
-        <p>Apenas e-mails corporativos &#64;petvitaliz.com</p>
+        <h2>{{ (tituloModal) | t }}</h2>
+        <p>{{ 'Apenas e-mails corporativos &#64;petvitaliz.com' | t }}</p>
       </div>
-      <button type="button" class="icon-btn" (click)="cancelarEdicao()" [disabled]="salvando" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="cancelarEdicao()" [disabled]="salvando" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -173,59 +173,59 @@
       <label class="upload">
         <input type="file" accept="image/*" (change)="carregarFoto($event)" hidden>
         <span class="avatar avatar-lg">
-          <img *ngIf="fotoPreview" [src]="fotoPreview" alt="Pré-visualização">
+          <img *ngIf="fotoPreview" [src]="fotoPreview" [attr.alt]="'Pré-visualização' | t">
           <svg *ngIf="!fotoPreview" class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         </span>
         <span class="upload-texto">
-          <strong>{{ fotoPreview ? 'Trocar foto' : 'Adicionar foto' }}</strong>
-          <small>JPG, PNG ou WEBP</small>
+          <strong>{{ (fotoPreview ? 'Trocar foto' : 'Adicionar foto') | t }}</strong>
+          <small>{{ 'JPG, PNG ou WEBP' | t }}</small>
         </span>
       </label>
 
       <div class="form-grid">
         <div class="campo">
-          <label>Nome</label>
-          <input maxlength="50" type="text" [(ngModel)]="adminEditando.nome" placeholder="Ex: marcos_lima" [disabled]="salvando">
+          <label>{{ 'Nome' | t }}</label>
+          <input maxlength="50" type="text" [(ngModel)]="adminEditando.nome" [placeholder]="'Ex: marcos_lima' | t" [disabled]="salvando">
         </div>
 
         <div class="campo">
-          <label>E-mail corporativo</label>
+          <label>{{ 'E-mail corporativo' | t }}</label>
           <input maxlength="100" type="email" [(ngModel)]="adminEditando.email" placeholder="marcos@petvitaliz.com" [disabled]="salvando">
         </div>
 
         <div class="campo span-2" *ngIf="isNovoAdmin">
-          <label>Senha de acesso</label>
-          <input maxlength="64" type="password" [(ngModel)]="adminEditando.senha" placeholder="Mínimo de 6 caracteres" [disabled]="salvando">
+          <label>{{ 'Senha de acesso' | t }}</label>
+          <input maxlength="64" type="password" [(ngModel)]="adminEditando.senha" [placeholder]="'Mínimo de 6 caracteres' | t" [disabled]="salvando">
         </div>
 
         <div class="campo span-2">
-          <label>Cargo administrativo</label>
-          <input maxlength="50" type="text" [(ngModel)]="adminEditando.cargo" placeholder="Ex: TI / Gerência" [disabled]="salvando">
+          <label>{{ 'Cargo administrativo' | t }}</label>
+          <input maxlength="50" type="text" [(ngModel)]="adminEditando.cargo" [placeholder]="'Ex: TI / Gerência' | t" [disabled]="salvando">
         </div>
 
         <div class="campo">
-          <label>Nível de acesso</label>
+          <label>{{ 'Nível de acesso' | t }}</label>
           <select [(ngModel)]="adminEditando.acesso" [disabled]="salvando">
-            <option value="TOTAL">Total</option>
-            <option value="INTERMEDIÁRIO">Intermediário</option>
-            <option value="BÁSICO">Básico</option>
+            <option value="TOTAL">{{ 'Total' | t }}</option>
+            <option value="INTERMEDIÁRIO">{{ 'Intermediário' | t }}</option>
+            <option value="BÁSICO">{{ 'Básico' | t }}</option>
           </select>
         </div>
 
         <div class="campo">
-          <label>Status</label>
+          <label>{{ 'Status' | t }}</label>
           <select [(ngModel)]="adminEditando.status" [disabled]="salvando">
-            <option value="Ativo">Ativo</option>
-            <option value="Inativo">Inativo</option>
+            <option value="Ativo">{{ 'Ativo' | t }}</option>
+            <option value="Inativo">{{ 'Inativo' | t }}</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="cancelarEdicao()" [disabled]="salvando">Cancelar</button>
+      <button type="button" class="btn btn-ghost" (click)="cancelarEdicao()" [disabled]="salvando">{{ 'Cancelar' | t }}</button>
       <button type="button" class="btn btn-primary" (click)="salvarEdicao()" [disabled]="salvando">
-        {{ salvando ? 'Salvando...' : 'Salvar' }}
+        {{ (salvando ? 'Salvando...' : 'Salvar') | t }}
       </button>
     </div>
   </div>
@@ -238,14 +238,14 @@
       <div class="modal-icon">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
       </div>
-      <h2>Remover {{ adminParaExcluir.nome }}?</h2>
-      <p>O administrador perderá o acesso ao painel.</p>
+      <h2>{{ 'Remover' | t }} {{ (adminParaExcluir.nome) | t }}?</h2>
+      <p>{{ 'O administrador perderá o acesso ao painel.' | t }}</p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="cancelarExclusao()">Cancelar</button>
-      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Remover</button>
+      <button type="button" class="btn btn-ghost" (click)="cancelarExclusao()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">{{ 'Remover' | t }}</button>
     </div>
   </div>
 </div>
 
-<div class="toast" *ngIf="toast" [class.toast-erro]="toast.tipo === 'erro'" role="status">{{ toast.texto }}</div>
+<div class="toast" *ngIf="toast" [class.toast-erro]="toast.tipo === 'erro'" role="status">{{ (toast.texto) | t }}</div>

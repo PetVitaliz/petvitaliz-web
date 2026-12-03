@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,9 +7,11 @@ import { environment } from '../../../environments/environment';
 import { cancelarVencidas } from '../../../core/utils/consultas-vencidas';
 import { MSG_PALAVRAO, temPalavrao } from '../../../core/utils/palavroes';
 import { PREFIXO_SERVICO, ServiceId, getService, servicoDaConsulta } from '../../../core/plan-coverage';
-import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
+import { MODALIDADES, Prontuario, ProntuarioService, ResultadoValidacao } from '../../../core/services/prontuario.service';
 import { SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
+import { PacienteDocumento, ProntuarioDocumentoComponent } from '../../../components/prontuario-documento/prontuario-documento.component';
+import { baixarProntuarioPdf } from '../../../core/utils/prontuario-pdf';
 import { IconePetComponent } from '../../../components/icone-pet/icone-pet.component';
 
 export interface ConsultaFuncionario {
@@ -43,7 +46,7 @@ type Periodo = 'hoje' | 'proximas' | 'todas';
 @Component({
   selector: 'app-consultas-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule, SoNumerosDirective, ProntuarioResumoComponent, IconePetComponent],
+  imports: [TPipe, CommonModule, FormsModule, SoNumerosDirective, ProntuarioResumoComponent, ProntuarioDocumentoComponent, IconePetComponent],
   templateUrl: './consultas-funcionario.component.html',
   styleUrl: './consultas-funcionario.component.css'
 })
@@ -65,7 +68,7 @@ export class ConsultasFuncionarioComponent implements OnInit {
   ];
 
   paginaAtual = 1;
-  itensPorPagina = 8;
+  itensPorPagina = 6;
 
   consultas: ConsultaFuncionario[] = [];
 
@@ -75,7 +78,24 @@ export class ConsultasFuncionarioComponent implements OnInit {
 
   // Prontuário
   modalProntuarioAberto = false;
-  abaProntuario: 'ficha' | 'historico' | 'consulta' = 'ficha';
+  abaProntuario: 'ficha' | 'historico' | 'S' | 'O' | 'A' | 'P' = 'ficha';
+  readonly modalidades = MODALIDADES;
+  readonly abasSoap: { id: 'S' | 'O' | 'A' | 'P'; rotulo: string }[] = [
+    { id: 'S', rotulo: 'Subjetivo' }, { id: 'O', rotulo: 'Objetivo' }, { id: 'A', rotulo: 'Avaliação' }, { id: 'P', rotulo: 'Plano' }
+  ];
+  validacao: ResultadoValidacao | null = null;
+  salvoAs = '';
+  finalizando = false;
+  private timerAutosave: any = null;
+  novoExame = '';
+  // Adendo (só em registro finalizado)
+  adendoConsultaId: number | null = null;
+  adendoTexto = '';
+  adendoMotivo = '';
+  adendoErro = '';
+  // Busca no histórico do pet
+  buscaHistorico = '';
+  anoHistorico = 'Todos';
   prontuarioForm: Prontuario | null = null;
   consultaDoProntuario: ConsultaFuncionario | null = null;
   avisoProntuario = '';
@@ -111,6 +131,18 @@ export class ConsultasFuncionarioComponent implements OnInit {
 
   ngOnInit(): void {
     this.carregarConsultasDoBanco();
+    this.carregarProfissional();
+  }
+
+  /** Nome e CRMV do funcionário logado: vão na assinatura do prontuário. */
+  private carregarProfissional(): void {
+    this.http.get<any>(`${environment.apiUrl}/funcionario/perfil-dados`, { withCredentials: true }).subscribe({
+      next: (d) => this.prontuarios.definirProfissional({
+        nome: `${d?.nome || ''} ${d?.sobrenome || ''}`.trim(),
+        crmv: d?.crmv || ''
+      }),
+      error: () => { /* sem perfil: o prontuário pede o CRMV na hora de finalizar */ }
+    });
   }
 
   carregarConsultasDoBanco(): void {
@@ -330,52 +362,211 @@ export class ConsultasFuncionarioComponent implements OnInit {
     return c ? this.prontuarios.obter(c.id) : null;
   }
 
+  /** Registro finalizado e assinado? (exigido para concluir a consulta) */
   temProntuario(c: ConsultaFuncionario | null): boolean {
-    return this.prontuarios.temConteudo(this.prontuarioDe(c));
+    return this.prontuarios.finalizado(this.prontuarioDe(c));
   }
 
-  /** Prontuário só pode ser escrito depois de iniciar a consulta. */
+  /** Só dá para escrever com a consulta iniciada e o registro ainda em rascunho. */
   podeEditarProntuario(c: ConsultaFuncionario | null): boolean {
-    return !!c && (c.status === 'EM ATENDIMENTO' || c.status === 'ATRASADO');
+    return !!c && (c.status === 'EM ATENDIMENTO' || c.status === 'ATRASADO') && !this.temProntuario(c);
   }
 
   abrirProntuario(c: ConsultaFuncionario, aviso = ''): void {
     this.consultaDoProntuario = c;
-    this.prontuarioForm = { ...(this.prontuarioDe(c) || this.prontuarios.novo({
-      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora
-    })) };
+    const existente = this.prontuarioDe(c);
+    this.prontuarioForm = JSON.parse(JSON.stringify(existente || this.prontuarios.novo({
+      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora,
+      modalidade: this.modalidadeDoServico(c)
+    })));
     this.avisoProntuario = aviso;
     this.erroProntuario = '';
-    // Consulta em andamento abre direto na aba da consulta; as outras abrem na ficha do pet
-    this.abaProntuario = this.podeEditarProntuario(c) ? 'consulta' : 'ficha';
+    this.salvoAs = '';
+    this.fecharAdendo();
+    this.buscaHistorico = '';
+    this.anoHistorico = 'Todos';
+    // Rascunho criado antes de ter CRMV: usa o do perfil (ou o de teste)
+    if (this.prontuarioForm && this.prontuarioForm.status === 'rascunho' && !this.prontuarioForm.responsavel?.crmv) {
+      this.prontuarioForm.responsavel = this.prontuarios.profissionalAtual();
+    }
+    this.validacao = this.prontuarioForm ? this.prontuarios.validar(this.prontuarioForm) : null;
+    // Consulta em andamento abre direto no S; as outras abrem na ficha do pet
+    this.ultimoPasso = 'S';
+    this.abaProntuario = this.podeEditarProntuario(c) ? 'S' : 'ficha';
     this.modalProntuarioAberto = true;
   }
 
   fecharProntuario(): void {
+    // Rascunho nunca se perde: salva ao fechar
+    if (this.prontuarioForm && this.podeEditarProntuario(this.consultaDoProntuario)) {
+      this.salvarRascunhoAgora();
+    }
+    clearTimeout(this.timerAutosave);
     this.modalProntuarioAberto = false;
     this.prontuarioForm = null;
     this.consultaDoProntuario = null;
     this.avisoProntuario = '';
     this.erroProntuario = '';
+    this.validacao = null;
   }
 
-  salvarProntuario(concluir = false): void {
+  irParaAba(aba: 'S' | 'O' | 'A' | 'P' | 'geral'): void {
+    if (aba !== 'geral') this.abaProntuario = aba;
+  }
+
+  private ultimoPasso: 'S' | 'O' | 'A' | 'P' = 'S';
+
+  /** Volta para a etapa onde o veterinário parou. */
+  irParaConsulta(): void {
+    this.abaProntuario = this.ultimoPasso;
+  }
+
+  indicePasso(): number {
+    return this.abasSoap.findIndex(a => a.id === this.abaProntuario);
+  }
+
+  /** Avança (+1) ou volta (-1) uma etapa do S/O/A/P. */
+  passo(dir: number): void {
+    const i = this.indicePasso() + dir;
+    if (i >= 0 && i < this.abasSoap.length) {
+      this.abaProntuario = this.abasSoap[i].id;
+      this.ultimoPasso = this.abasSoap[i].id;
+      this.salvarRascunhoAgora();
+      document.querySelector('.corpo-prontuario')?.scrollTo({ top: 0 });
+    }
+  }
+
+  ehAbaSoap(): boolean {
+    return ['S', 'O', 'A', 'P'].includes(this.abaProntuario);
+  }
+
+  /** Chamado a cada digitação no formulário: salva o rascunho 1,5 s depois da última tecla. */
+  agendarAutosave(): void {
+    if (!this.prontuarioForm) return;
+    this.validacao = this.prontuarios.validar(this.prontuarioForm);
+    // Resolveu o que faltava: some o aviso antigo
+    if (this.validacao.ok) this.erroProntuario = '';
+    clearTimeout(this.timerAutosave);
+    this.timerAutosave = setTimeout(() => this.salvarRascunhoAgora(), 1500);
+  }
+
+  private salvarRascunhoAgora(): void {
+    if (!this.prontuarioForm || !this.podeEditarProntuario(this.consultaDoProntuario)) return;
+    clearTimeout(this.timerAutosave);
+    this.prontuarios.salvarRascunho(this.prontuarioForm);
+    const d = new Date();
+    this.salvoAs = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  itensFaltando(): number {
+    return this.validacao ? this.validacao.itens.filter(i => !i.ok).length : 0;
+  }
+
+  /** Valida, assina e conclui a consulta. Depois disso o texto não muda mais. */
+  async finalizarEAssinar(): Promise<void> {
     const c = this.consultaDoProntuario;
-    if (!this.prontuarioForm || !c) {
+    if (!this.prontuarioForm || !c || this.finalizando) return;
+    this.validacao = this.prontuarios.validar(this.prontuarioForm);
+    if (!this.validacao.ok) {
+      const primeiro = this.validacao.itens.find(i => !i.ok);
+      if (primeiro && primeiro.aba !== 'geral') this.abaProntuario = primeiro.aba;
+      const faltando = this.validacao.itens.filter(i => !i.ok).map(i => i.rotulo);
+      this.erroProntuario = this.validacao.erro
+        || `Para finalizar, falta preencher: ${faltando.join('; ')}.`;
       return;
     }
-    if (!this.prontuarios.temConteudo(this.prontuarioForm)) {
-      this.abaProntuario = 'consulta';
-      this.erroProntuario = 'Escreva pelo menos o que foi feito na consulta.';
+    if (this.validacao.avisos.some(a => a.includes('fora da faixa'))
+      && !window.confirm(`Confira antes de assinar:\n\n${this.validacao.avisos.join('\n')}\n\nFinalizar mesmo assim?`)) {
       return;
     }
-    this.prontuarios.salvar(this.prontuarioForm);
+    this.finalizando = true;
+    clearTimeout(this.timerAutosave);
+    const r = await this.prontuarios.finalizar(this.prontuarioForm);
+    this.finalizando = false;
+    if (!r.ok) {
+      this.erroProntuario = r.validacao.erro || 'Não foi possível finalizar. Tente de novo.';
+      return;
+    }
+    this.prontuarioForm = r.registro;
     this.erroProntuario = '';
-    if (concluir) {
-      this.alterarStatus(c, 'FINALIZADO');
-    } else {
-      this.fecharProntuario();
+    this.alterarStatus(c, 'FINALIZADO');
+  }
+
+  // Listas do formulário (P e O)
+  adicionarExame(): void {
+    const nome = this.novoExame.trim();
+    if (!this.prontuarioForm || !nome) return;
+    this.prontuarioForm.objetivo.examesSolicitados.push(nome);
+    this.novoExame = '';
+    this.agendarAutosave();
+  }
+
+  removerExame(i: number): void {
+    this.prontuarioForm?.objetivo.examesSolicitados.splice(i, 1);
+    this.agendarAutosave();
+  }
+
+  adicionarProcedimento(): void {
+    this.prontuarioForm?.plano.procedimentos.push({
+      descricao: '', realizadoEm: new Date().toISOString(), profissional: this.prontuarios.profissionalAtual()
+    });
+    this.agendarAutosave();
+  }
+
+  adicionarPrescricao(): void {
+    this.prontuarioForm?.plano.prescricoes.push({ medicamento: '', dose: '', via: '', frequencia: '', duracao: '' });
+    this.agendarAutosave();
+  }
+
+  adicionarVacina(): void {
+    this.prontuarioForm?.plano.imunizacoes.push({
+      vacina: '', fabricante: '', lote: '', aplicadaEm: new Date().toISOString(), proximaDose: '',
+      profissional: this.prontuarios.profissionalAtual()
+    });
+    this.agendarAutosave();
+  }
+
+  removerItem(lista: unknown[], i: number): void {
+    lista.splice(i, 1);
+    this.agendarAutosave();
+  }
+
+  horaDe(iso: string): string {
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+
+  private modalidadeDoServico(c: ConsultaFuncionario): 'clinica' | 'domicilio' | 'teleorientacao' | 'emergencia' {
+    const id = String(c.servicoId || '').toLowerCase();
+    if (id.includes('tele')) return 'teleorientacao';
+    if (id.includes('emerg')) return 'emergencia';
+    return 'clinica';
+  }
+
+  // ---------- Adendo ----------
+
+  abrirAdendo(idConsulta: number): void {
+    this.adendoConsultaId = idConsulta;
+    this.adendoTexto = '';
+    this.adendoMotivo = '';
+    this.adendoErro = '';
+  }
+
+  fecharAdendo(): void {
+    this.adendoConsultaId = null;
+    this.adendoErro = '';
+  }
+
+  salvarAdendo(): void {
+    const id = this.adendoConsultaId;
+    if (id == null) return;
+    const r = this.prontuarios.adicionarAdendo(id, this.adendoTexto, this.adendoMotivo);
+    if (!r.ok) {
+      this.adendoErro = r.erro;
+      return;
     }
+    if (this.consultaDoProntuario?.id === id) this.prontuarioForm = r.registro;
+    this.fecharAdendo();
   }
 
   // ---------- Iniciar / antecipar ----------
@@ -399,14 +590,10 @@ export class ConsultasFuncionarioComponent implements OnInit {
     const agora = new Date();
     const hora = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
     const base = this.prontuarioDe(c) || this.prontuarios.novo({
-      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora
+      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora,
+      modalidade: this.modalidadeDoServico(c)
     });
-    const atualizado = this.prontuarios.salvar({
-      ...base,
-      antecipadaDe: base.antecipadaDe || `${c.data} ${c.hora}`,
-      data: this.hojeStr,
-      hora
-    });
+    const atualizado = this.prontuarios.marcarAntecipacao(base, this.hojeStr, hora);
     this.prontuarios.registrarOcorrencia(atualizado, {
       tipo: 'antecipada',
       motivo: this.motivoAntecipacao,
@@ -419,7 +606,8 @@ export class ConsultasFuncionarioComponent implements OnInit {
   /** Grava uma ação com motivo no prontuário da consulta. */
   private registrarNoProntuario(c: ConsultaFuncionario, tipo: 'reagendada' | 'cancelada', motivo: string, detalhe: string): void {
     const base = this.prontuarioDe(c) || this.prontuarios.novo({
-      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora
+      idConsulta: c.id, idPet: c.idPet, pet: c.pet, tutor: c.tutor, data: c.data, hora: c.hora,
+      modalidade: this.modalidadeDoServico(c)
     });
     this.prontuarios.registrarOcorrencia(base, { tipo, motivo, detalhe });
   }
@@ -453,6 +641,33 @@ export class ConsultasFuncionarioComponent implements OnInit {
   horaReal(c: ConsultaFuncionario): string {
     const p = this.prontuarioDe(c);
     return p?.antecipadaDe ? p.hora : c.hora;
+  }
+
+  /** Dia e hora em que a consulta estava marcada antes de ser antecipada. */
+  marcadaOriginal(c: ConsultaFuncionario): string {
+    const original = this.prontuarioDe(c)?.antecipadaDe || '';
+    const [data, hora] = original.split(' ');
+    return data ? `${this.formatarData(data)}${hora ? ' às ' + hora : ''}` : `${this.formatarData(c.data)} às ${c.hora}`;
+  }
+
+  /** Dados do paciente para o documento do prontuário. */
+  pacienteDoc(c: ConsultaFuncionario): PacienteDocumento {
+    return {
+      nome: c.pet,
+      especie: this.capitalizar(c.especie),
+      raca: c.raca,
+      sexo: c.sexo,
+      idade: this.idadePelaData(c.nascimento) || (c.idade !== 'Não informada' ? c.idade : ''),
+      tutor: c.tutor,
+      tutorContato: [c.tutorTelefone, c.tutorEmail].filter(Boolean).join(' · ')
+    };
+  }
+
+  baixarPdfHistorico(c: ConsultaFuncionario): void {
+    const p = this.prontuarioDe(c);
+    if (!p) return;
+    const d = this.pacienteDoc(c);
+    baixarProntuarioPdf({ nome: d.nome, especie: d.especie, raca: d.raca, sexo: d.sexo, idade: d.idade, peso: c.peso, tutor: d.tutor }, [p]);
   }
 
   foiAntecipada(c: ConsultaFuncionario): boolean {
@@ -672,10 +887,10 @@ export class ConsultasFuncionarioComponent implements OnInit {
     this.consultaParaAntecipar = null;
   }
 
-  /** Concluir exige o prontuário preenchido. */
+  /** Concluir exige o prontuário finalizado e assinado. */
   concluir(c: ConsultaFuncionario): void {
     if (!this.temProntuario(c)) {
-      this.abrirProntuario(c, 'Preencha o prontuário antes de concluir a consulta.');
+      this.abrirProntuario(c, 'Preencha e assine o prontuário para concluir a consulta.');
       return;
     }
     this.alterarStatus(c, 'FINALIZADO');
@@ -734,14 +949,14 @@ export class ConsultasFuncionarioComponent implements OnInit {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  /** Todas as consultas do mesmo pet (menos a aberta), da mais recente para a mais antiga */
+  /** Todas as consultas do mesmo pet (inclusive a aberta), da mais recente para a mais antiga */
   historicoDoPet(c: ConsultaFuncionario | null): ConsultaFuncionario[] {
     if (!c) return [];
     const mesmoPet = (o: ConsultaFuncionario) =>
       (c.idPet != null && o.idPet === c.idPet) ||
       (c.idPet == null && o.pet === c.pet && o.tutor === c.tutor);
     return this.consultas
-      .filter(o => o.id !== c.id && mesmoPet(o))
+      .filter(o => o.id === c.id || mesmoPet(o))
       .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora));
   }
 
@@ -762,12 +977,19 @@ export class ConsultasFuncionarioComponent implements OnInit {
       { rotulo: 'Nascimento', valor: c.nascimento ? this.formatarData(c.nascimento) : '' },
       { rotulo: 'Peso', valor: c.peso },
       { rotulo: 'Último peso', valor: this.ultimoPeso(c) },
-      { rotulo: 'Consultas', valor: String(this.historicoDoPet(c).length + 1) }
+      { rotulo: 'Consultas', valor: String(this.historicoDoPet(c).length) }
     ].filter(d => !!d.valor);
   }
 
   diaDoMes(data: string): string {
     return data ? data.split('-')[2] : '';
+  }
+
+  /** "DEZ" para o calendarinho do histórico. */
+  mesCurto(data: string): string {
+    const meses = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+    const mes = Number((data || '').split('-')[1]);
+    return mes ? meses[mes - 1] : '';
   }
 
   mesAbreviado(data: string): string {
@@ -782,11 +1004,62 @@ export class ConsultasFuncionarioComponent implements OnInit {
 
   /** Peso anotado na consulta mais recente que tem peso */
   ultimoPeso(c: ConsultaFuncionario): string {
-    const todas = [c, ...this.historicoDoPet(c)]
+    const todas = this.historicoDoPet(c)
       .map(o => this.prontuarioDe(o))
-      .filter((p): p is Prontuario => !!p && !!p.peso)
+      .filter((p): p is Prontuario => !!p && !!p.objetivo.sinais.pesoKg)
       .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora));
-    return todas.length ? `${todas[0].peso} kg (${this.formatarData(todas[0].data)})` : '';
+    return todas.length ? `${todas[0].objetivo.sinais.pesoKg} kg (${this.formatarData(todas[0].data)})` : '';
+  }
+
+  // ---------- Busca no histórico ----------
+
+  private readonly mesesExtenso = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  /** Anos que aparecem no histórico do pet (mais recente primeiro). */
+  anosHistorico(c: ConsultaFuncionario | null): string[] {
+    const anos = new Set(this.historicoDoPet(c).map(h => this.dataReal(h).slice(0, 4)).filter(Boolean));
+    return ['Todos', ...Array.from(anos).sort((a, b) => b.localeCompare(a))];
+  }
+
+  /**
+   * Histórico filtrado pela busca: aceita dia (14/08/2026 ou 14/08), mês (maio, 05/2026),
+   * ano e palavras do prontuário (vacina, otite...). Várias palavras = todas precisam bater.
+   */
+  historicoFiltrado(c: ConsultaFuncionario | null): ConsultaFuncionario[] {
+    const termos = this.prontuarios.normalizar(this.buscaHistorico).split(/\s+/).filter(Boolean);
+    return this.historicoDoPet(c).filter(h => {
+      const data = this.dataReal(h);
+      if (this.anoHistorico !== 'Todos' && !data.startsWith(this.anoHistorico)) return false;
+      if (!termos.length) return true;
+      const [ano, mes, dia] = data.split('-');
+      const texto = this.prontuarios.normalizar([
+        `${dia}/${mes}/${ano}`, `${dia}/${mes}`, `${mes}/${ano}`, this.mesesExtenso[Number(mes) - 1] || '', ano,
+        h.motivo, this.statusRotulo(h.status)
+      ].join(' ')) + ' ' + this.prontuarios.textoBusca(this.prontuarioDe(h));
+      return termos.every(t => texto.includes(t));
+    });
+  }
+
+  historicoAberto: number | null = null;
+
+  alternarHistorico(id: number): void {
+    this.historicoAberto = this.historicoAberto === id ? null : id;
+    this.fecharAdendo();
+  }
+
+  /** Título curto da linha do histórico: diagnóstico, senão procedimento, senão queixa. */
+  tituloHistorico(h: ConsultaFuncionario): string {
+    const p = this.prontuarioDe(h);
+    return p && this.prontuarios.temRegistro(p) ? this.prontuarios.titulo(p) : 'Sem anotações';
+  }
+
+  veterinarioDe(h: ConsultaFuncionario): string {
+    return this.prontuarioDe(h)?.responsavel?.nome || '';
+  }
+
+  limparBuscaHistorico(): void {
+    this.buscaHistorico = '';
+    this.anoHistorico = 'Todos';
   }
 
   idadePelaData(iso: string): string {

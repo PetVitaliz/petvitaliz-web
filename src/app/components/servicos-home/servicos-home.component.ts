@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 
 export type ServicoPetVitaliz = {
@@ -12,6 +13,7 @@ export type ServicoPetVitaliz = {
 @Component({
   selector: 'app-servicos-home',
   standalone: true,
+  imports: [TPipe],
   templateUrl: './servicos-home.component.html',
   styleUrl: './servicos-home.component.css'
 })

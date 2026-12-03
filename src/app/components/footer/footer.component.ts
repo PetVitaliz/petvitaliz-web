@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
@@ -8,7 +9,7 @@ import { ContatoRapidoService } from '../../core/services/contato-rapido.service
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, FormsModule, SoLetrasDirective],
+  imports: [TPipe, RouterLink, FormsModule, SoLetrasDirective],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css'
 })

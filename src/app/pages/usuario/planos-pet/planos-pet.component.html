@@ -3,30 +3,30 @@
   <div class="page-inner">
 
     <div class="page-header">
-      <h1>Escolha seu plano Pet</h1>
+      <h1>{{ 'Escolha seu plano Pet' | t }}</h1>
       <p>
-        Inscreva hoje mesmo o seu pet para que ele receba cuidados personalizados.
+        {{ 'Inscreva hoje mesmo o seu pet para que ele receba cuidados personalizados.' | t }}
       </p>
     </div>
 
     <div class="escolha-pet" *ngIf="pets.length > 0">
-      <strong>Para qual pet é o plano?</strong>
+      <strong>{{ 'Para qual pet é o plano?' | t }}</strong>
       <div class="escolha-pet-lista">
         <button type="button" *ngFor="let pet of pets"
           [class.ativo]="petEscolhidoId === pet.id_pet"
           (click)="escolherPet(pet.id_pet)">
-          {{ pet.nome }}
-          <small>{{ planosPorPet[pet.id_pet] || 'Sem plano' }}</small>
+          {{ (pet.nome) | t }}
+          <small>{{ (planosPorPet[pet.id_pet] || 'Sem plano') | t }}</small>
         </button>
       </div>
     </div>
 
     <div *ngIf="carregandoPlanos" style="text-align: center; font-weight: bold; color: #1f3b82; padding: 40px; width: 100%;">
-      Buscando planos de saúde ativos na PetVitaliz...
+      {{ 'Buscando planos de saúde ativos na PetVitaliz...' | t }}
     </div>
 
     <p class="aviso-plano" *ngIf="usuarioJaPossuiPlano" style="background: #fff9db; color: #f59f00; padding: 14px; border-radius: 8px; font-weight: 600; text-align: center; border: 1px solid #ffe066; margin-bottom: 20px;">
-      ⚠️ {{ mensagemAvisoPlano }}
+      ⚠️ {{ (mensagemAvisoPlano) | t }}
     </p>
 
     <div class="planos-grid" *ngIf="!carregandoPlanos">
@@ -39,20 +39,20 @@
       >
 
         <div class="plano-top">
-          <span>{{ plano.tag }}</span>
-          <small *ngIf="plano.recomendado">RECOMENDADO</small>
+          <span>{{ (plano.tag) | t }}</span>
+          <small *ngIf="plano.recomendado">{{ 'RECOMENDADO' | t }}</small>
         </div>
 
-        <h2>{{ plano.nome }}</h2>
+        <h2>{{ (plano.nome) | t }}</h2>
 
         <div class="price">
-          {{ plano.preco }}
-          <span>/mês</span>
+          {{ (plano.preco) | t }}
+          <span>{{ '/mês' | t }}</span>
         </div>
 
         <ul>
           <li *ngFor="let beneficio of plano.beneficios">
-            {{ beneficio }}
+            {{ (beneficio) | t }}
           </li>
         </ul>
 
@@ -62,13 +62,13 @@
           [title]="usuarioJaPossuiPlano ? mensagemAvisoPlano : 'Inscreva seu pet'"
           (click)="abrirDetalhes(plano)"
         >
-          {{ usuarioJaPossuiPlano ? 'Indisponível para este pet' : 'Inscreva-se agora' }}
+          {{ (usuarioJaPossuiPlano ? 'Indisponível para este pet' : 'Inscreva-se agora') | t }}
         </button>
 
       </article>
 
       <div *ngIf="planos.length === 0" style="grid-column: 1 / -1; text-align: center; color: #6b7280; padding: 30px;">
-        Nenhum plano disponível para contratação no momento.
+        {{ 'Nenhum plano disponível para contratação no momento.' | t }}
       </div>
 
     </div>
@@ -78,32 +78,30 @@
       <div class="pet-image">
         <img
           src="assets/img/plano-pet.jpg"
-          alt="Pet feliz"
+          [attr.alt]="'Pet feliz' | t"
           onError="this.src='assets/img/cachorro-feliz.png'"
         >
       </div>
 
       <div class="editorial">
-        <span>POR QUE A PETVITALIZ?</span>
+        <span>{{ 'POR QUE A PETVITALIZ?' | t }}</span>
         <h2>
-          Curadoria Especializada para a Saúde do seu Melhor Amigo
+          {{ 'Curadoria Especializada para a Saúde do seu Melhor Amigo' | t }}
         </h2>
 
         <p>
-          Não somos apenas um plano de saúde convencional.
-          Somos o suporte contínuo para o bem-estar do seu pet.
-          Combinamos autoridade e estrutura clínica avançada com um atendimento profundamente pessoal.
+          {{ 'Não somos apenas um plano de saúde convencional. Somos o suporte contínuo para o bem-estar do seu pet. Combinamos autoridade e estrutura clínica avançada com um atendimento profundamente pessoal.' | t }}
         </p>
 
         <div class="mini-cards">
           <div>
-            <strong>Certificado</strong>
-            <small>Rede credenciada premium</small>
+            <strong>{{ 'Certificado' | t }}</strong>
+            <small>{{ 'Rede credenciada premium' | t }}</small>
           </div>
 
           <div>
-            <strong>Sempre Online</strong>
-            <small>Chat veterinário 24/7</small>
+            <strong>{{ 'Sempre Online' | t }}</strong>
+            <small>{{ 'Chat veterinário 24/7' | t }}</small>
           </div>
         </div>
       </div>
@@ -129,25 +127,25 @@
       </button>
 
       <span class="modal-tag">
-        {{ planoSelecionado.tag }}
+        {{ (planoSelecionado.tag) | t }}
       </span>
 
-      <h2>{{ planoSelecionado.nome }}</h2>
-      <p class="modal-description" *ngIf="petEscolhido">Para {{ petEscolhido.nome }}</p>
+      <h2>{{ (planoSelecionado.nome) | t }}</h2>
+      <p class="modal-description" *ngIf="petEscolhido">{{ 'Para' | t }} {{ (petEscolhido.nome) | t }}</p>
 
       <p class="modal-description">
-        {{ planoSelecionado.descricao }}
+        {{ (planoSelecionado.descricao) | t }}
       </p>
 
       <div class="modal-price">
-        {{ planoSelecionado.preco }}
-        <span>/mês</span>
+        {{ (planoSelecionado.preco) | t }}
+        <span>{{ '/mês' | t }}</span>
       </div>
 
       <div class="modal-benefits">
         <div *ngFor="let detalhe of planoSelecionado.detalhes">
           <span>✓</span>
-          <p>{{ detalhe }}</p>
+          <p>{{ (detalhe) | t }}</p>
         </div>
       </div>
 
@@ -156,11 +154,11 @@
         class="modal-action"
         (click)="concluirPlano()"
       >
-        Prosseguir para o Contrato →
+        {{ 'Prosseguir para o Contrato →' | t }}
       </button>
 
     </div>
 
   </div>
 
-</section>
+</section>

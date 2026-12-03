@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthRedirectService } from '../../../core/services/auth-redirect.service';
@@ -5,7 +6,7 @@ import { AuthRedirectService } from '../../../core/services/auth-redirect.servic
 @Component({
   selector: 'app-sobre-nos',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './sobre-nos.component.html',
   styleUrl: './sobre-nos.component.css'
 })
@@ -104,4 +105,4 @@ export class SobreNosComponent {
   irParaPet(): void {
     this.authRedirect.redirecionar('/user/listar/pet');
   }
-}
+}

@@ -2,7 +2,7 @@
 
   <a routerLink="/login" class="btn-voltar">
     <span class="ms">arrow_back</span>
-    Voltar para o login
+    {{ 'Voltar para o login' | t }}
   </a>
 
   <div class="login-shell">
@@ -13,29 +13,29 @@
       <span class="deco deco-2"></span>
 
       <div class="brand-top">
-        <a routerLink="/" class="brand-logo" aria-label="PetVitaliz, ir para a home"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
-        <h1>Recupere seu acesso em poucos passos</h1>
-        <p>Enviamos um código para o seu e-mail e você cria uma nova senha.</p>
+        <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
+        <h1>{{ 'Recupere seu acesso em poucos passos' | t }}</h1>
+        <p>{{ 'Enviamos um código para o seu e-mail e você cria uma nova senha.' | t }}</p>
       </div>
 
       <ol class="perfis passos">
         <li [class.atual]="!enviouCodigo" [class.feito]="enviouCodigo">
           <span class="perfil-icon"><span class="ms" *ngIf="enviouCodigo">check</span><span class="passo-num" *ngIf="!enviouCodigo">1</span></span>
-          <div><strong>Seu e-mail</strong><small>O mesmo do cadastro</small></div>
+          <div><strong>{{ 'Seu e-mail' | t }}</strong><small>{{ 'O mesmo do cadastro' | t }}</small></div>
         </li>
         <li [class.atual]="enviouCodigo">
           <span class="perfil-icon"><span class="passo-num">2</span></span>
-          <div><strong>Código de verificação</strong><small>6 dígitos enviados por e-mail</small></div>
+          <div><strong>{{ 'Código de verificação' | t }}</strong><small>{{ '6 dígitos enviados por e-mail' | t }}</small></div>
         </li>
         <li>
           <span class="perfil-icon"><span class="passo-num">3</span></span>
-          <div><strong>Nova senha</strong><small>E pronto, é só entrar</small></div>
+          <div><strong>{{ 'Nova senha' | t }}</strong><small>{{ 'E pronto, é só entrar' | t }}</small></div>
         </li>
       </ol>
 
       <p class="brand-footer">
         <span class="ms">verified_user</span>
-        Ambiente seguro e dados protegidos
+        {{ 'Ambiente seguro e dados protegidos' | t }}
       </p>
     </aside>
 
@@ -43,53 +43,53 @@
     <div class="form-panel">
 
       <ng-container *ngIf="!enviouCodigo">
-        <span class="etapa">Passo 1 de 3</span>
-        <h2>Esqueceu sua senha?</h2>
-        <p class="subtitle">Informe o e-mail cadastrado e enviaremos um código para criar uma nova senha.</p>
+        <span class="etapa">{{ 'Passo 1 de 3' | t }}</span>
+        <h2>{{ 'Esqueceu sua senha?' | t }}</h2>
+        <p class="subtitle">{{ 'Informe o e-mail cadastrado e enviaremos um código para criar uma nova senha.' | t }}</p>
 
         <form (ngSubmit)="enviarLink()">
           <div class="form-group">
-            <label for="email">E-mail</label>
+            <label for="email">{{ 'E-mail' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">mail</span>
               <input maxlength="100" type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" [(ngModel)]="email" (ngModelChange)="erro = ''">
             </div>
           </div>
 
-          <p class="erro" *ngIf="erro"><span class="ms">error</span> {{ erro }}</p>
+          <p class="erro" *ngIf="erro"><span class="ms">error</span> {{ (erro) | t }}</p>
 
           <button type="submit" class="btn-login" [disabled]="carregando">
-            <ng-container *ngIf="!carregando">Enviar código <span class="ms">arrow_forward</span></ng-container>
-            <ng-container *ngIf="carregando"><span class="spinner"></span> Enviando…</ng-container>
+            <ng-container *ngIf="!carregando">{{ 'Enviar código' | t }} <span class="ms">arrow_forward</span></ng-container>
+            <ng-container *ngIf="carregando"><span class="spinner"></span> {{ 'Enviando…' | t }}</ng-container>
           </button>
         </form>
       </ng-container>
 
       <ng-container *ngIf="enviouCodigo">
-        <span class="etapa">Passo 2 de 3</span>
-        <h2>Digite o código</h2>
-        <p class="subtitle">Enviamos um código de 6 dígitos para <strong>{{ email }}</strong>. Confira também a caixa de spam.</p>
+        <span class="etapa">{{ 'Passo 2 de 3' | t }}</span>
+        <h2>{{ 'Digite o código' | t }}</h2>
+        <p class="subtitle">{{ 'Enviamos um código de 6 dígitos para' | t }} <strong>{{ (email) | t }}</strong>{{ '. Confira também a caixa de spam.' | t }}</p>
 
         <form (ngSubmit)="verificarCodigo()">
           <div class="form-group">
-            <label for="codigoOtp">Código de verificação</label>
+            <label for="codigoOtp">{{ 'Código de verificação' | t }}</label>
             <input class="codigo-input" type="text" id="codigoOtp" name="codigoOtp" inputmode="numeric" autocomplete="one-time-code"
               placeholder="••••••" maxlength="6" [ngModel]="codigoOtp" (ngModelChange)="codigoOtp = somenteDigitos($event); erro = ''">
           </div>
 
           <div class="acoes-codigo">
-            <button type="button" class="link-btn" (click)="trocarEmail()">Trocar e-mail</button>
+            <button type="button" class="link-btn" (click)="trocarEmail()">{{ 'Trocar e-mail' | t }}</button>
             <button type="button" class="link-btn" [disabled]="carregando || espera > 0" (click)="reenviar()">
-              {{ espera > 0 ? 'Reenviar em ' + espera + 's' : 'Reenviar código' }}
+              {{ (espera > 0 ? 'Reenviar em ' + espera + 's' : 'Reenviar código') | t }}
             </button>
           </div>
 
-          <p class="sucesso" *ngIf="sucesso"><span class="ms">check_circle</span> {{ sucesso }}</p>
-          <p class="erro" *ngIf="erro"><span class="ms">error</span> {{ erro }}</p>
+          <p class="sucesso" *ngIf="sucesso"><span class="ms">check_circle</span> {{ (sucesso) | t }}</p>
+          <p class="erro" *ngIf="erro"><span class="ms">error</span> {{ (erro) | t }}</p>
 
           <button type="submit" class="btn-login" [disabled]="carregando || codigoOtp.length < 6">
-            <ng-container *ngIf="!carregando">Confirmar código <span class="ms">arrow_forward</span></ng-container>
-            <ng-container *ngIf="carregando"><span class="spinner"></span> Validando…</ng-container>
+            <ng-container *ngIf="!carregando">{{ 'Confirmar código' | t }} <span class="ms">arrow_forward</span></ng-container>
+            <ng-container *ngIf="carregando"><span class="spinner"></span> {{ 'Validando…' | t }}</ng-container>
           </button>
         </form>
       </ng-container>
@@ -97,8 +97,8 @@
       <div class="divider"><span>ou</span></div>
 
       <p class="register">
-        Lembrou a senha?
-        <a routerLink="/login">Entrar na conta</a>
+        {{ 'Lembrou a senha?' | t }}
+        <a routerLink="/login">{{ 'Entrar na conta' | t }}</a>
       </p>
     </div>
 

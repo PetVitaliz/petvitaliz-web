@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { ConsultasService, ConsultaFuncionario } from '../../../core/services/co
 @Component({
   selector: 'app-pets-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [TPipe, CommonModule, FormsModule],
   templateUrl: './pets-funcionario.component.html',
   styleUrl: './pets-funcionario.component.css'
 })
@@ -22,7 +23,7 @@ export class PetsFuncionarioComponent implements OnInit {
   petSelecionado: any = null;
 
   paginaAtual = 1;
-  itensPorPagina = 8;
+  itensPorPagina = 6;
 
   agendamento = {
     data: '',
@@ -168,4 +169,4 @@ export class PetsFuncionarioComponent implements OnInit {
     const dia = String(hoje.getDate()).padStart(2, '0');
     return `${ano}-${mes}-${dia}`;
   }
-}
+}

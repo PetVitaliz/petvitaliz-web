@@ -1,10 +1,10 @@
 <div class="pendente">
   @if (fase === 'aguardando') {
     @if (metodo === 'pix') {
-      <h3>Pague com Pix</h3>
-      <p class="sub">Abra o app do seu banco, escolha Pix e leia o QR Code.</p>
+      <h3>{{ 'Pague com Pix' | t }}</h3>
+      <p class="sub">{{ 'Abra o app do seu banco, escolha Pix e leia o QR Code.' | t }}</p>
 
-      <div class="qr" role="img" aria-label="QR Code Pix de demonstração">
+      <div class="qr" role="img" [attr.aria-label]="'QR Code Pix de demonstração' | t">
         <svg [attr.viewBox]="'-2 -2 ' + (tamanho + 4) + ' ' + (tamanho + 4)" shape-rendering="crispEdges">
           <rect x="-2" y="-2" [attr.width]="tamanho + 4" [attr.height]="tamanho + 4" fill="#ffffff"/>
           @for (m of modulos; track $index) {
@@ -14,31 +14,31 @@
         <span class="qr-logo"><img src="assets/icons/favicon-192.png" alt="" /></span>
       </div>
 
-      <p class="valor">{{ moeda(valor) }}</p>
-      <p class="prazo"><span class="ms">schedule</span> Expira em {{ prazo }}</p>
+      <p class="valor">{{ (moeda(valor)) | t }}</p>
+      <p class="prazo"><span class="ms">schedule</span> {{ 'Expira em' | t }} {{ (prazo) | t }}</p>
 
-      <span class="rotulo">Pix copia e cola</span>
+      <span class="rotulo">{{ 'Pix copia e cola' | t }}</span>
       <div class="codigo">
-        <code>{{ codigo }}</code>
-        <button type="button" (click)="copiar()"><span class="ms">{{ copiado ? 'check' : 'content_copy' }}</span> {{ copiado ? 'Copiado' : 'Copiar' }}</button>
+        <code>{{ (codigo) | t }}</code>
+        <button type="button" (click)="copiar()"><span class="ms">{{ (copiado ? 'check' : 'content_copy') | t }}</span> {{ (copiado ? 'Copiado' : 'Copiar') | t }}</button>
       </div>
     } @else {
-      <h3>Boleto gerado</h3>
-      <p class="sub">Pague no app do banco, internet banking ou lotérica.</p>
+      <h3>{{ 'Boleto gerado' | t }}</h3>
+      <p class="sub">{{ 'Pague no app do banco, internet banking ou lotérica.' | t }}</p>
       <div class="boleto-icone"><span class="ms">barcode</span></div>
-      <p class="valor">{{ moeda(valor) }}</p>
-      <span class="rotulo">Linha digitável</span>
+      <p class="valor">{{ (moeda(valor)) | t }}</p>
+      <span class="rotulo">{{ 'Linha digitável' | t }}</span>
       <div class="codigo">
-        <code>{{ codigo }}</code>
-        <button type="button" (click)="copiar()"><span class="ms">{{ copiado ? 'check' : 'content_copy' }}</span> {{ copiado ? 'Copiado' : 'Copiar' }}</button>
+        <code>{{ (codigo) | t }}</code>
+        <button type="button" (click)="copiar()"><span class="ms">{{ (copiado ? 'check' : 'content_copy') | t }}</span> {{ (copiado ? 'Copiado' : 'Copiar') | t }}</button>
       </div>
     }
 
-    <p class="status"><span class="ponto"></span> Aguardando pagamento…</p>
-    <p class="demo">Modo de demonstração: este código não pode ser pago de verdade. O pagamento será confirmado em instantes.</p>
+    <p class="status"><span class="ponto"></span> {{ 'Aguardando pagamento…' | t }}</p>
+    <p class="demo">{{ 'Modo de demonstração: este código não pode ser pago de verdade. O pagamento será confirmado em instantes.' | t }}</p>
   } @else {
     <span class="girando" aria-hidden="true"></span>
-    <h3>Processando pagamento</h3>
-    <p class="sub">Recebemos seu {{ metodo === 'pix' ? 'Pix' : 'boleto' }}. Estamos confirmando com o banco…</p>
+    <h3>{{ 'Processando pagamento' | t }}</h3>
+    <p class="sub">{{ 'Recebemos seu' | t }} {{ (metodo === 'pix' ? 'Pix' : 'boleto') | t }}{{ '. Estamos confirmando com o banco…' | t }}</p>
   }
 </div>
