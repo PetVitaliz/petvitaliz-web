@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
+  imports: [TPipe, 
     CommonModule,
     FormsModule,
     RouterLink

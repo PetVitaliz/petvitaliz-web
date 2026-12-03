@@ -1,63 +1,59 @@
 <main class="sobre-page">
 
   <section class="sobre-hero">
-    <img class="sobre-paw" [src]="imgPataSobre" alt="Pata decorativa" />
+    <img class="sobre-paw" [src]="imgPataSobre" [attr.alt]="'Pata decorativa' | t" />
 
     <div class="sobre-content">
       <h1>
-        Cuidando de pets, criando<br />
-        vidas felizes e saudáveis
+        {{ 'Cuidando de pets, criando' | t }}<br />
+        {{ 'vidas felizes e saudáveis' | t }}
       </h1>
 
       <p>
-        Dedicados a fornecer cuidados especializados para pets com amor,<br />
-        confiança e atenção personalizada para cada companheiro peludo
+        {{ 'Dedicados a fornecer cuidados especializados para pets com amor,' | t }}<br />
+        {{ 'confiança e atenção personalizada para cada companheiro peludo' | t }}
       </p>
 
       <div class="sobre-buttons">
-        <a (click)="irParaAgendamento()">Agendar Consulta</a>
-        <a (click)="irParaPet()">Começar Agora</a>
+        <a (click)="irParaAgendamento()">{{ 'Agendar Consulta' | t }}</a>
+        <a (click)="irParaPet()">{{ 'Começar Agora' | t }}</a>
       </div>
     </div>
 
-    <img class="sobre-pets" [src]="imgPetsSobre" alt="Pets juntos" />
+    <img class="sobre-pets" [src]="imgPetsSobre" [attr.alt]="'Pets juntos' | t" />
   </section>
 
   <section class="sobre-history-section" id="sobre-info">
     <div class="sobre-history-card">
-      <h2>Fundada em 2025</h2>
+      <h2>{{ 'Fundada em 2025' | t }}</h2>
 
       <p>
-        O PetVitaliz surgiu no coração de 2025 com uma missão clara: elevar o padrão do atendimento
-        veterinário. Percebemos que o mercado precisava de um lugar que unisse a precisão clínica dos
-        melhores laboratórios com o acolhimento de uma casa de família.
+        {{ 'O PetVitaliz surgiu no coração de 2025 com uma missão clara: elevar o padrão do atendimento veterinário. Percebemos que o mercado precisava de um lugar que unisse a precisão clínica dos melhores laboratórios com o acolhimento de uma casa de família.' | t }}
       </p>
 
       <p>
-        Nossa trajetória é curta, mas intensa. Investimos nas tecnologias mais recentes para garantir
-        diagnósticos rápidos e precisos, sem nunca esquecer que, por trás de cada exame, existe uma
-        vida que amamos.
+        {{ 'Nossa trajetória é curta, mas intensa. Investimos nas tecnologias mais recentes para garantir diagnósticos rápidos e precisos, sem nunca esquecer que, por trás de cada exame, existe uma vida que amamos.' | t }}
       </p>
     </div>
 
     <div class="sobre-values">
       <div class="sobre-value-card sobre-value-card-blue">
-        <img class="sobre-value-icon" [src]="imgIconPrecisao" alt="Ícone precisão" />
+        <img class="sobre-value-icon" [src]="imgIconPrecisao" [attr.alt]="'Ícone precisão' | t" />
 
-        <h3>Precisão</h3>
+        <h3>{{ 'Precisão' | t }}</h3>
 
         <p>
-          Protocolos clínicos rigorosos e tecnologia de ponta para sua segurança.
+          {{ 'Protocolos clínicos rigorosos e tecnologia de ponta para sua segurança.' | t }}
         </p>
       </div>
 
       <div class="sobre-value-card">
-        <img class="sobre-value-icon" [src]="imgIconBemEstar" alt="Ícone bem-estar" />
+        <img class="sobre-value-icon" [src]="imgIconBemEstar" [attr.alt]="'Ícone bem-estar' | t" />
 
-        <h3>Bem-estar</h3>
+        <h3>{{ 'Bem-estar' | t }}</h3>
 
         <p>
-          Foco total no conforto emocional e físico dos animais.
+          {{ 'Foco total no conforto emocional e físico dos animais.' | t }}
         </p>
       </div>
     </div>
@@ -65,14 +61,14 @@
 
   <section class="sobre-team-section">
   <h2>
-    Conheça nossa equipe: especialistas compassivos<br />
-    a serviço dos pets
+    {{ 'Conheça nossa equipe: especialistas compassivos' | t }}<br />
+    {{ 'a serviço dos pets' | t }}
   </h2>
 
   <div class="sobre-team-categories">
     @for (categoria of categoriasEquipe; track categoria) {
       <button type="button">
-        {{ categoria }}
+        {{ (categoria) | t }}
       </button>
     }
   </div>
@@ -88,8 +84,8 @@
 
         <div class="sobre-team-info">
           <div>
-            <h3>{{ pessoa.nome }}</h3>
-            <p>⌘ {{ pessoa.experiencia }}</p>
+            <h3>{{ (pessoa.nome) | t }}</h3>
+            <p>⌘ {{ (pessoa.experiencia) | t }}</p>
           </div>
 
           <button type="button">↗</button>
@@ -102,7 +98,7 @@
 <section class="sobre-values-section-final">
 
   <h2>
-    Cuidado compassivo para cada pata, todos os dia
+    {{ 'Cuidado compassivo para cada pata, todos os dia' | t }}
   </h2>
 
   <div class="sobre-values-grid-final">
@@ -117,10 +113,10 @@
           [alt]="valor.titulo"
         />
 
-        <h3>{{ valor.titulo }}</h3>
+        <h3>{{ (valor.titulo) | t }}</h3>
 
         <p>
-          {{ valor.descricao }}
+          {{ (valor.descricao) | t }}
         </p>
 
       </div>
@@ -131,4 +127,4 @@
 
 </section>
 
-</main>
+</main>

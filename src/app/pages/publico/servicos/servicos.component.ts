@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthRedirectService } from '../../../core/services/auth-redirect.service';
@@ -11,7 +12,7 @@ type ServicoCarrossel = {
 @Component({
   selector: 'app-servicos',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './servicos.component.html',
   styleUrl: './servicos.component.css'
 })
@@ -87,4 +88,4 @@ export class ServicosComponent {
   imgTosaMini1 = 'assets/img/nail-clipping.png';
   imgTosaMini2 = 'assets/img/young-mother.png';
   imgTosaMini3 = 'assets/img/unrecognizable.png';
-}
+}

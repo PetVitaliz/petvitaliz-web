@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -6,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-consultas-agendadas',
   standalone: true,
-  imports: [CommonModule, FormsModule, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './consultas-agendadas.component.html',
   styleUrl: './consultas-agendadas.component.css'
 })
@@ -17,7 +18,7 @@ export class ConsultasAgendadasComponent {
   filtroStatus = 'Todos';
 
   paginaAtual = 1;
-  itensPorPagina = 4;
+  itensPorPagina = 6;
 
   modalAberto = false;
   consultaSelecionada: any = null;
@@ -185,4 +186,4 @@ export class ConsultasAgendadasComponent {
       this.paginaAtual++;
     }
   }
-}
+}

@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -108,7 +109,7 @@ interface Assinante {
 @Component({
   selector: 'app-planos-adm',
   standalone: true,
-  imports: [CommonModule, FormsModule, SoNumerosDirective],
+  imports: [TPipe, CommonModule, FormsModule, SoNumerosDirective],
   templateUrl: './planos-adm.component.html',
   styleUrl: './planos-adm.component.css'
 })
@@ -524,4 +525,4 @@ export class PlanosAdmComponent implements OnInit {
   excluir(plano: Plano): void {
     this.planoParaExcluir = plano;
   }
-}
+}

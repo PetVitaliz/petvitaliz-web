@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PlanoMontado, economiaAnual, moeda } from '../../core/utils/montar-plano';
@@ -6,7 +7,7 @@ import { PlanoMontado, economiaAnual, moeda } from '../../core/utils/montar-plan
 @Component({
   selector: 'app-planos-carrossel',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TPipe, CommonModule],
   templateUrl: './planos-carrossel.component.html',
   styleUrl: './planos-carrossel.component.css'
 })

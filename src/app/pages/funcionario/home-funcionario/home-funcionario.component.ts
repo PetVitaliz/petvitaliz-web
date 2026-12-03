@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,7 +24,7 @@ export interface ConsultaHome {
 @Component({
   selector: 'app-home-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [TPipe, CommonModule, FormsModule, RouterModule],
   templateUrl: './home-funcionario.component.html',
   styleUrl: './home-funcionario.component.css'
 })
@@ -261,4 +262,4 @@ export class HomeFuncionarioComponent implements OnInit {
     return agora > dataFimReal && agora.toDateString() === dataFimReal.toDateString();
   }
   
-}
+}

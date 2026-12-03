@@ -1,36 +1,36 @@
 <main class="plano-pagina">
 
   <header class="topo">
-    <h1>Meu plano</h1>
-    <p>Acompanhe a cobertura dos seus pets, o uso do mês e a sua assinatura.</p>
+    <h1>{{ 'Meu plano' | t }}</h1>
+    <p>{{ 'Acompanhe a cobertura dos seus pets, o uso do mês e a sua assinatura.' | t }}</p>
   </header>
 
-  @if (sucesso) { <p class="alerta ok"><span class="ms">check_circle</span> {{ sucesso }}</p> }
-  @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ erro }}</p> }
+  @if (sucesso) { <p class="alerta ok"><span class="ms">check_circle</span> {{ (sucesso) | t }}</p> }
+  @if (erro) { <p class="alerta erro"><span class="ms">error</span> {{ (erro) | t }}</p> }
 
   @for (x of semPet; track x.id_pet) {
     <div class="orfao">
       <span class="ms">info</span>
-      <span>O <strong>{{ x.plano.nome }}</strong> ainda está ligado a um pet que foi excluído.</span>
-      <button type="button" [disabled]="removendo !== null" (click)="removerPlanoSemPet(x)">{{ removendo === x.id_pet ? 'Removendo…' : 'Remover plano' }}</button>
+      <span>{{ 'O' | t }} <strong>{{ (x.plano.nome) | t }}</strong> {{ 'ainda está ligado a um pet que foi excluído.' | t }}</span>
+      <button type="button" [disabled]="removendo !== null" (click)="removerPlanoSemPet(x)">{{ (removendo === x.id_pet ? 'Removendo…' : 'Remover plano') | t }}</button>
     </div>
   }
 
   @if (carregando) {
-    <p class="carregando">Carregando seus planos…</p>
+    <p class="carregando">{{ 'Carregando seus planos…' | t }}</p>
   } @else if (!pets.length) {
 
     <section class="vazio">
       <span class="vazio-icone"><app-icone-pet especie=""></app-icone-pet></span>
-      <h2>Você ainda não tem pets cadastrados</h2>
-      <p>Cadastre seu pet para contratar um plano e agendar consultas.</p>
-      <a class="btn btn-amarelo" routerLink="/user/listar/pet"><span class="ms">add</span> Cadastrar meu pet</a>
+      <h2>{{ 'Você ainda não tem pets cadastrados' | t }}</h2>
+      <p>{{ 'Cadastre seu pet para contratar um plano e agendar consultas.' | t }}</p>
+      <a class="btn btn-amarelo" routerLink="/user/listar/pet"><span class="ms">add</span> {{ 'Cadastrar meu pet' | t }}</a>
     </section>
 
   } @else {
 
     <!-- Seus pets -->
-    <p class="rotulo">Seus pets</p>
+    <p class="rotulo">{{ 'Seus pets' | t }}</p>
     <div class="pets">
       @for (p of pets; track p.id_pet) {
         <button type="button" class="pet" [class.ativo]="p.id_pet === petId" (click)="petId = p.id_pet; sucesso = ''">
@@ -38,8 +38,8 @@
             @if (p.foto_url) { <img [src]="p.foto_url" [alt]="'Foto de ' + p.nome" /> } @else { <app-icone-pet [especie]="p.especie"></app-icone-pet> }
           </span>
           <span class="pet-texto">
-            <strong>{{ p.nome }}</strong>
-            <small [style.color]="p.plano?.cor">{{ p.plano ? p.plano.nomeCurto : 'Sem plano' }}</small>
+            <strong>{{ (p.nome) | t }}</strong>
+            <small [style.color]="p.plano?.cor">{{ (p.plano ? p.plano.nomeCurto : 'Sem plano') | t }}</small>
           </span>
         </button>
       }
@@ -52,38 +52,38 @@
           <section class="cartao-plano" [style.--cor]="pet.plano.cor">
             <div class="cp-topo">
               <span class="coroa"><svg viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
-              <span class="cp-nome"><small>Plano de {{ pet.nome }}</small><strong>{{ pet.plano.nome }}</strong></span>
-              @if (cancelado) { <span class="selo-ativo selo-cancelado">Cancelado</span> } @else { <span class="selo-ativo">Ativo</span> }
+              <span class="cp-nome"><small>{{ 'Plano de' | t }} {{ (pet.nome) | t }}</small><strong>{{ (pet.plano.nome) | t }}</strong></span>
+              @if (cancelado) { <span class="selo-ativo selo-cancelado">{{ 'Cancelado' | t }}</span> } @else { <span class="selo-ativo">{{ 'Ativo' | t }}</span> }
             </div>
-            <p class="cp-preco"><strong>{{ moeda(precoMes) }}</strong>/mês</p>
-            @if (textoCobranca) { <p class="cp-linha">{{ textoCobranca }}</p> }
+            <p class="cp-preco"><strong>{{ (moeda(precoMes)) | t }}</strong>{{ '/mês' | t }}</p>
+            @if (textoCobranca) { <p class="cp-linha">{{ (textoCobranca) | t }}</p> }
             <div class="cp-periodo">
               <div class="cp-periodo-topo">
-                <span>{{ cancelado ? 'Ativo até ' + renovaEm : 'Período atual até ' + renovaEm }}</span>
-                <strong>{{ textoFaltam }}</strong>
+                <span>{{ (cancelado ? 'Ativo até ' + renovaEm : 'Período atual até ' + renovaEm) | t }}</span>
+                <strong>{{ (textoFaltam) | t }}</strong>
               </div>
               <span class="cp-barra"><i [style.width.%]="progresso"></i></span>
             </div>
             <dl class="cp-dados">
-              <div><dt>{{ cancelado ? 'Termina em' : 'Renova em' }}</dt><dd>{{ renovaEm || '—' }}</dd></div>
-              <div><dt>Pagamento</dt><dd>{{ assinatura ? (assinatura.metodo === 'pix' ? 'Pix' : assinatura.metodo === 'boleto' ? 'Boleto' : 'Cartão' + (assinatura.cartaoFinal ? ' •••• ' + assinatura.cartaoFinal : '')) : '—' }}</dd></div>
+              <div><dt>{{ (cancelado ? 'Termina em' : 'Renova em') | t }}</dt><dd>{{ (renovaEm || '—') | t }}</dd></div>
+              <div><dt>{{ 'Pagamento' | t }}</dt><dd>{{ (assinatura ? (assinatura.metodo === 'pix' ? 'Pix' : assinatura.metodo === 'boleto' ? 'Boleto' : 'Cartão' + (assinatura.cartaoFinal ? ' •••• ' + assinatura.cartaoFinal : '')) : '—') | t }}</dd></div>
             </dl>
             @if (cancelado) {
               <div class="cp-cancelado">
                 <p>
                   @if (petSeraExcluido) {
-                    {{ pet.nome }} será excluído em {{ renovaEm }}, junto com o plano. Até lá, pode usar tudo normalmente.
+                    {{ (pet.nome) | t }} {{ 'será excluído em' | t }} {{ (renovaEm) | t }}{{ ', junto com o plano. Até lá, pode usar tudo normalmente.' | t }}
                   } @else {
-                    O plano não será renovado. {{ pet.nome }} pode usar tudo normalmente até {{ renovaEm }}.
+                    {{ 'O plano não será renovado.' | t }} {{ (pet.nome) | t }} {{ 'pode usar tudo normalmente até' | t }} {{ (renovaEm) | t }}.
                   }
                 </p>
-                <button type="button" class="btn btn-amarelo" (click)="manterPlano()">{{ petSeraExcluido ? 'Desfazer exclusão' : 'Manter plano' }}</button>
+                <button type="button" class="btn btn-amarelo" (click)="manterPlano()">{{ (petSeraExcluido ? 'Desfazer exclusão' : 'Manter plano') | t }}</button>
               </div>
-            } @else if (trocaAgendada) { <p class="cp-aviso"><span class="ms">event_repeat</span> Muda para o {{ trocaAgendada }} em {{ renovaEm }}</p> }
+            } @else if (trocaAgendada) { <p class="cp-aviso"><span class="ms">event_repeat</span> {{ 'Muda para o' | t }} {{ (trocaAgendada) | t }} em {{ (renovaEm) | t }}</p> }
             @if (!cancelado) {
             <div class="cp-acoes">
-              <button type="button" class="btn btn-amarelo" (click)="janela = 'mudar'">Mudar de plano</button>
-              <button type="button" class="btn btn-claro" (click)="janela = 'gerenciar'">Gerenciar assinatura</button>
+              <button type="button" class="btn btn-amarelo" (click)="janela = 'mudar'">{{ 'Mudar de plano' | t }}</button>
+              <button type="button" class="btn btn-claro" (click)="janela = 'gerenciar'">{{ 'Gerenciar assinatura' | t }}</button>
             </div>
             }
           </section>
@@ -91,10 +91,10 @@
           <!-- O que está incluso -->
           @if (pet.plano.beneficios.length) {
             <section class="card">
-              <h2>O que está incluso</h2>
+              <h2>{{ 'O que está incluso' | t }}</h2>
               <ul class="inclusos">
                 @for (b of pet.plano.beneficios; track b.texto) {
-                  <li><span class="ms">check_circle</span><span class="b-texto">{{ b.texto }}</span><span class="b-qtd">{{ b.quantidade }}</span></li>
+                  <li><span class="ms">check_circle</span><span class="b-texto">{{ (b.texto) | t }}</span><span class="b-qtd">{{ (b.quantidade) | t }}</span></li>
                 }
               </ul>
             </section>
@@ -103,30 +103,30 @@
 
         <!-- Uso do mês -->
         <section class="card uso">
-          <h2>Uso do mês</h2>
-          <p class="nota">As cotas renovam todo dia 1º. Consultas canceladas não contam.</p>
+          <h2>{{ 'Uso do mês' | t }}</h2>
+          <p class="nota">{{ 'As cotas renovam todo dia 1º. Consultas canceladas não contam.' | t }}</p>
           <ul>
             @for (u of uso; track u.id) {
               <li>
                 <div class="uso-linha">
-                  <span>{{ u.nome }}</span>
+                  <span>{{ (u.nome) | t }}</span>
                   @if (u.cota === 'ilimitado') {
-                    <strong class="ilimitado">Ilimitado</strong>
+                    <strong class="ilimitado">{{ 'Ilimitado' | t }}</strong>
                   } @else {
-                    <strong [class.esgotado]="u.usados >= u.cota">{{ u.usados }} de {{ u.cota }}</strong>
+                    <strong [class.esgotado]="u.usados >= u.cota">{{ (u.usados) | t }} de {{ (u.cota) | t }}</strong>
                   }
                 </div>
                 @if (u.cota !== 'ilimitado') {
                   <span class="barra"><i [style.width.%]="porcentagem(u)" [class.cheia]="u.usados >= u.cota"></i></span>
-                  @if (u.usados >= u.cota) { <small class="esgotado">Cota esgotada este mês</small> }
+                  @if (u.usados >= u.cota) { <small class="esgotado">{{ 'Cota esgotada este mês' | t }}</small> }
                 }
               </li>
             }
           </ul>
           @if (consultaEsgotada) {
-            <button type="button" class="btn btn-azul cheio" disabled>Cota de consultas esgotada</button>
+            <button type="button" class="btn btn-azul cheio" disabled>{{ 'Cota de consultas esgotada' | t }}</button>
           } @else {
-            <a class="btn btn-azul cheio" routerLink="/user/agendamento" [queryParams]="{ pet: pet.id_pet }"><span class="ms">calendar_add_on</span> Agendar consulta</a>
+            <a class="btn btn-azul cheio" routerLink="/user/agendamento" [queryParams]="{ pet: pet.id_pet }"><span class="ms">calendar_add_on</span> {{ 'Agendar consulta' | t }}</a>
           }
         </section>
       </div>
@@ -134,8 +134,8 @@
       <section class="sem-plano">
         <span class="coroa grande-sem"><svg viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
         <div>
-          <h2>{{ pet.nome }} ainda não tem plano</h2>
-          <p>Escolha um plano abaixo para liberar consultas, vacinas, banho e tosa e mais.</p>
+          <h2>{{ (pet.nome) | t }} {{ 'ainda não tem plano' | t }}</h2>
+          <p>{{ 'Escolha um plano abaixo para liberar consultas, vacinas, banho e tosa e mais.' | t }}</p>
         </div>
       </section>
     }
@@ -143,7 +143,7 @@
     <!-- Planos (mesmo carrossel da home) -->
     @if (disponiveis.length && pet && !pet.plano) {
       <section class="escolher">
-        <h2>Planos para {{ pet.nome }}</h2>
+        <h2>{{ 'Planos para' | t }} {{ (pet.nome) | t }}</h2>
         <app-planos-carrossel [planos]="disponiveis" [(ciclo)]="ciclo" textoBotao="Contratar" (escolher)="escolherPlano($event)"></app-planos-carrossel>
       </section>
     }

@@ -6,19 +6,19 @@
         <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
       </div>
       <div>
-        <h1>Visão financeira</h1>
-        <p>Fluxo de caixa e saúde econômica da clínica.</p>
+        <h1>{{ 'Visão financeira' | t }}</h1>
+        <p>{{ 'Fluxo de caixa e saúde econômica da clínica.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" (click)="exportarRelatorio()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        Exportar CSV
+        {{ 'Exportar CSV' | t }}
       </button>
       <button type="button" class="btn btn-primary" (click)="abrirModal()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        Nova transação
+        {{ 'Nova transação' | t }}
       </button>
     </div>
   </header>
@@ -30,9 +30,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
       </span>
       <div>
-        <span>Receita total</span>
-        <strong>{{ formatarMoeda(receitaTotal) }}</strong>
-        <small class="trend-up">+12,5% no mês</small>
+        <span>{{ 'Receita total' | t }}</span>
+        <strong>{{ (formatarMoeda(receitaTotal)) | t }}</strong>
+        <small class="trend-up">{{ '+12,5% no mês' | t }}</small>
       </div>
     </button>
 
@@ -41,9 +41,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
       </span>
       <div>
-        <span>Despesas</span>
-        <strong class="negativo">{{ formatarMoeda(despesasTotal) }}</strong>
-        <small class="trend-down">+21% no mês</small>
+        <span>{{ 'Despesas' | t }}</span>
+        <strong class="negativo">{{ (formatarMoeda(despesasTotal)) | t }}</strong>
+        <small class="trend-down">{{ '+21% no mês' | t }}</small>
       </div>
     </button>
 
@@ -52,10 +52,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
       </span>
       <div class="saldo">
-        <span>Saldo</span>
-        <strong>{{ formatarMoeda(saldoTotal) }}</strong>
+        <span>{{ 'Saldo' | t }}</span>
+        <strong>{{ (formatarMoeda(saldoTotal)) | t }}</strong>
         <span class="meter"><span class="meter-fill" [style.width.%]="margemSaldo"></span></span>
-        <small>{{ margemSaldo }}% da receita</small>
+        <small>{{ (margemSaldo) | t }}{{ '% da receita' | t }}</small>
       </div>
     </button>
 
@@ -64,9 +64,9 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       </span>
       <div>
-        <span>Pendentes</span>
-        <strong>{{ formatarMoeda(pendentesTotal) }}</strong>
-        <small>{{ quantidadePendentes }} {{ quantidadePendentes === 1 ? 'item' : 'itens' }}</small>
+        <span>{{ 'Pendentes' | t }}</span>
+        <strong>{{ (formatarMoeda(pendentesTotal)) | t }}</strong>
+        <small>{{ (quantidadePendentes) | t }} {{ (quantidadePendentes === 1 ? 'item' : 'itens') | t }}</small>
       </div>
     </button>
   </section>
@@ -77,13 +77,13 @@
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3>Fluxo de caixa</h3>
-          <p>{{ periodoFluxo === 'Mensal' ? 'Movimentação mensal consolidada' : 'Movimentação anual consolidada' }}</p>
+          <h3>{{ 'Fluxo de caixa' | t }}</h3>
+          <p>{{ (periodoFluxo === 'Mensal' ? 'Movimentação mensal consolidada' : 'Movimentação anual consolidada') | t }}</p>
         </div>
 
-        <div class="segmented" role="group" aria-label="Período">
-          <button type="button" [class.ativo]="periodoFluxo === 'Mensal'" (click)="alterarPeriodoFluxo('Mensal')">Mensal</button>
-          <button type="button" [class.ativo]="periodoFluxo === 'Anual'" (click)="alterarPeriodoFluxo('Anual')">Anual</button>
+        <div class="segmented" role="group" [attr.aria-label]="'Período' | t">
+          <button type="button" [class.ativo]="periodoFluxo === 'Mensal'" (click)="alterarPeriodoFluxo('Mensal')">{{ 'Mensal' | t }}</button>
+          <button type="button" [class.ativo]="periodoFluxo === 'Anual'" (click)="alterarPeriodoFluxo('Anual')">{{ 'Anual' | t }}</button>
         </div>
       </div>
 
@@ -95,42 +95,42 @@
         <div class="chart-col" *ngFor="let f of fluxoAtual">
           <div class="chart-bars">
             <div class="bar bar-receita" [style.height.%]="alturaBarra(f.receita)">
-              <span class="tooltip">Receita<br><strong>{{ formatarCompacto(f.receita) }}</strong></span>
+              <span class="tooltip">{{ 'Receita' | t }}<br><strong>{{ (formatarCompacto(f.receita)) | t }}</strong></span>
             </div>
             <div class="bar bar-despesa" [style.height.%]="alturaBarra(f.despesa)">
-              <span class="tooltip">Despesa<br><strong>{{ formatarCompacto(f.despesa) }}</strong></span>
+              <span class="tooltip">{{ 'Despesa' | t }}<br><strong>{{ (formatarCompacto(f.despesa)) | t }}</strong></span>
             </div>
           </div>
-          <span class="chart-label">{{ f.rotulo }}</span>
+          <span class="chart-label">{{ (f.rotulo) | t }}</span>
         </div>
       </div>
 
       <div class="legenda">
-        <span><i class="dot dot-receita"></i>Receitas</span>
-        <span><i class="dot dot-despesa"></i>Despesas</span>
+        <span><i class="dot dot-receita"></i>{{ 'Receitas' | t }}</span>
+        <span><i class="dot dot-despesa"></i>{{ 'Despesas' | t }}</span>
       </div>
     </article>
 
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3>Gastos por categoria</h3>
-          <p>Distribuição das despesas</p>
+          <h3>{{ 'Gastos por categoria' | t }}</h3>
+          <p>{{ 'Distribuição das despesas' | t }}</p>
         </div>
       </div>
 
       <div class="categorias">
         <div class="categoria" *ngFor="let c of categoriasGasto">
           <div class="categoria-linha">
-            <span>{{ c.nome }}</span>
-            <strong>{{ c.percentual }}%</strong>
+            <span>{{ (c.nome) | t }}</span>
+            <strong>{{ (c.percentual) | t }}%</strong>
           </div>
           <span class="meter"><span class="meter-fill" [style.width.%]="c.percentual"></span></span>
         </div>
       </div>
 
       <div class="alert alert-info dica">
-        A economia em medicamentos este mês foi de 8% em relação ao período anterior.
+        {{ 'A economia em medicamentos este mês foi de 8% em relação ao período anterior.' | t }}
       </div>
     </article>
 
@@ -142,13 +142,13 @@
     <article class="panel panel-flush">
       <div class="panel-head">
         <div>
-          <h3>Transações recentes</h3>
-          <p>{{ transacoesFiltradas.length }} {{ transacoesFiltradas.length === 1 ? 'registro' : 'registros' }}</p>
+          <h3>{{ 'Transações recentes' | t }}</h3>
+          <p>{{ (transacoesFiltradas.length) | t }} {{ (transacoesFiltradas.length === 1 ? 'registro' : 'registros') | t }}</p>
         </div>
 
         <label class="search search-sm">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input maxlength="60" type="text" placeholder="Buscar transação" [(ngModel)]="busca">
+          <input maxlength="60" type="text" [placeholder]="'Buscar transação' | t" [(ngModel)]="busca">
         </label>
       </div>
 
@@ -156,40 +156,40 @@
         <table class="tbl">
           <thead>
             <tr>
-              <th>Data</th>
-              <th>Descrição</th>
-              <th>Categoria</th>
-              <th class="col-valor">Valor</th>
-              <th>Status</th>
-              <th class="col-acoes">Ações</th>
+              <th>{{ 'Data' | t }}</th>
+              <th>{{ 'Descrição' | t }}</th>
+              <th>{{ 'Categoria' | t }}</th>
+              <th class="col-valor">{{ 'Valor' | t }}</th>
+              <th>{{ 'Status' | t }}</th>
+              <th class="col-acoes">{{ 'Ações' | t }}</th>
             </tr>
           </thead>
 
           <tbody>
             <tr *ngFor="let t of transacoesFiltradas">
-              <td class="cell-muted nowrap">{{ t.data }}</td>
+              <td class="cell-muted nowrap">{{ (t.data) | t }}</td>
               <td>
                 <div class="descricao">
-                  <strong>{{ t.descricao }}</strong>
-                  <small>{{ t.cliente }}</small>
+                  <strong>{{ (t.descricao) | t }}</strong>
+                  <small>{{ (t.cliente) | t }}</small>
                 </div>
               </td>
-              <td><span class="tag">{{ t.categoria }}</span></td>
-              <td class="col-valor valor" [class.negativo]="t.valor < 0">{{ formatarMoeda(t.valor) }}</td>
+              <td><span class="tag">{{ (t.categoria) | t }}</span></td>
+              <td class="col-valor valor" [class.negativo]="t.valor < 0">{{ (formatarMoeda(t.valor)) | t }}</td>
               <td>
                 <span class="pill" [class.pill-ok]="t.status === 'Pago'" [class.pill-warn]="t.status === 'Pendente'">
-                  <i></i>{{ t.status }}
+                  <i></i>{{ (t.status) | t }}
                 </span>
               </td>
               <td class="col-acoes">
                 <div class="acoes">
-                  <button type="button" class="icon-btn" *ngIf="t.status !== 'Pago'" title="Marcar como pago" (click)="marcarComoPago(t)">
+                  <button type="button" class="icon-btn" *ngIf="t.status !== 'Pago'" [attr.title]="'Marcar como pago' | t" (click)="marcarComoPago(t)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
                   </button>
-                  <button type="button" class="icon-btn" *ngIf="t.status === 'Pago'" title="Marcar como pendente" (click)="marcarComoPendente(t)">
+                  <button type="button" class="icon-btn" *ngIf="t.status === 'Pago'" [attr.title]="'Marcar como pendente' | t" (click)="marcarComoPendente(t)">
                     <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                   </button>
-                  <button type="button" class="icon-btn icon-btn-danger" title="Excluir" (click)="excluirTransacao(t)">
+                  <button type="button" class="icon-btn icon-btn-danger" [attr.title]="'Excluir' | t" (click)="excluirTransacao(t)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
                   </button>
                 </div>
@@ -197,7 +197,7 @@
             </tr>
 
             <tr *ngIf="transacoesFiltradas.length === 0">
-              <td colspan="6" class="empty">Nenhuma transação encontrada.</td>
+              <td colspan="6" class="empty">{{ 'Nenhuma transação encontrada.' | t }}</td>
             </tr>
           </tbody>
         </table>
@@ -207,18 +207,18 @@
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3>Performance mensal</h3>
-          <p>Metas da clínica</p>
+          <h3>{{ 'Performance mensal' | t }}</h3>
+          <p>{{ 'Metas da clínica' | t }}</p>
         </div>
       </div>
 
       <div class="categorias">
         <div class="categoria">
-          <div class="categoria-linha"><span>Metas de vendas (planos)</span><strong>82%</strong></div>
+          <div class="categoria-linha"><span>{{ 'Metas de vendas (planos)' | t }}</span><strong>82%</strong></div>
           <span class="meter"><span class="meter-fill" style="width: 82%"></span></span>
         </div>
         <div class="categoria">
-          <div class="categoria-linha"><span>Capacidade clínica</span><strong>65%</strong></div>
+          <div class="categoria-linha"><span>{{ 'Capacidade clínica' | t }}</span><strong>65%</strong></div>
           <span class="meter"><span class="meter-fill" style="width: 65%"></span></span>
         </div>
       </div>
@@ -233,68 +233,68 @@
   <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
     <div class="modal-head">
       <div>
-        <h2>Nova transação</h2>
-        <p>Registre uma receita ou despesa.</p>
+        <h2>{{ 'Nova transação' | t }}</h2>
+        <p>{{ 'Registre uma receita ou despesa.' | t }}</p>
       </div>
-      <button type="button" class="icon-btn" (click)="fecharModal()" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="fecharModal()" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="modal-body">
-      <div class="alert alert-erro erro-form" *ngIf="erroForm">{{ erroForm }}</div>
+      <div class="alert alert-erro erro-form" *ngIf="erroForm">{{ (erroForm) | t }}</div>
 
       <div class="tipo-toggle segmented">
-        <button type="button" [class.ativo]="novaTransacao.tipo === 'Receita'" (click)="novaTransacao.tipo = 'Receita'">Receita</button>
-        <button type="button" [class.ativo]="novaTransacao.tipo === 'Despesa'" (click)="novaTransacao.tipo = 'Despesa'">Despesa</button>
+        <button type="button" [class.ativo]="novaTransacao.tipo === 'Receita'" (click)="novaTransacao.tipo = 'Receita'">{{ 'Receita' | t }}</button>
+        <button type="button" [class.ativo]="novaTransacao.tipo === 'Despesa'" (click)="novaTransacao.tipo = 'Despesa'">{{ 'Despesa' | t }}</button>
       </div>
 
       <div class="form-grid">
         <div class="campo span-2">
-          <label>Descrição</label>
-          <input maxlength="100" type="text" [(ngModel)]="novaTransacao.descricao" placeholder="Ex: Consulta clínica - Luna">
+          <label>{{ 'Descrição' | t }}</label>
+          <input maxlength="100" type="text" [(ngModel)]="novaTransacao.descricao" [placeholder]="'Ex: Consulta clínica - Luna' | t">
         </div>
 
         <div class="campo">
-          <label>Data</label>
+          <label>{{ 'Data' | t }}</label>
           <input type="date" [(ngModel)]="novaTransacao.data">
         </div>
 
         <div class="campo">
-          <label>Valor (R$)</label>
+          <label>{{ 'Valor (R$)' | t }}</label>
           <input appSoNumeros [maxDigitos]="7" type="number" min="0" [(ngModel)]="novaTransacao.valor">
         </div>
 
         <div class="campo span-2">
-          <label>Cliente / fornecedor</label>
+          <label>{{ 'Cliente / fornecedor' | t }}</label>
           <input maxlength="50" type="text" appSoLetras [(ngModel)]="novaTransacao.cliente">
         </div>
 
         <div class="campo">
-          <label>Categoria</label>
+          <label>{{ 'Categoria' | t }}</label>
           <select [(ngModel)]="novaTransacao.categoria">
-            <option>Serviço</option>
-            <option>Procedimento</option>
-            <option>Estoque</option>
-            <option>Infra</option>
-            <option>Salários</option>
-            <option>Marketing</option>
+            <option value="Serviço">{{ 'Serviço' | t }}</option>
+            <option value="Procedimento">{{ 'Procedimento' | t }}</option>
+            <option value="Estoque">{{ 'Estoque' | t }}</option>
+            <option value="Infra">{{ 'Infra' | t }}</option>
+            <option value="Salários">{{ 'Salários' | t }}</option>
+            <option value="Marketing">{{ 'Marketing' | t }}</option>
           </select>
         </div>
 
         <div class="campo">
-          <label>Status</label>
+          <label>{{ 'Status' | t }}</label>
           <select [(ngModel)]="novaTransacao.status">
-            <option>Pago</option>
-            <option>Pendente</option>
+            <option value="Pago">{{ 'Pago' | t }}</option>
+            <option value="Pendente">{{ 'Pendente' | t }}</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="fecharModal()">Cancelar</button>
-      <button type="button" class="btn btn-primary" (click)="salvarTransacao()">Salvar transação</button>
+      <button type="button" class="btn btn-ghost" (click)="fecharModal()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-primary" (click)="salvarTransacao()">{{ 'Salvar transação' | t }}</button>
     </div>
   </div>
 </div>
@@ -306,12 +306,12 @@
       <div class="modal-icon">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
       </div>
-      <h2>Excluir transação?</h2>
-      <p>"{{ transacaoParaExcluir.descricao }}" será removida da lista.</p>
+      <h2>{{ 'Excluir transação?' | t }}</h2>
+      <p>"{{ (transacaoParaExcluir.descricao) | t }}{{ '" será removida da lista.' | t }}</p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="cancelarExclusao()">Cancelar</button>
-      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Excluir</button>
+      <button type="button" class="btn btn-ghost" (click)="cancelarExclusao()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">{{ 'Excluir' | t }}</button>
     </div>
   </div>
-</div>
+</div>

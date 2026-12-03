@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
@@ -14,7 +15,7 @@ interface ItemMenu {
 @Component({
   selector: 'app-header-funcionario',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [TPipe, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './header-funcionario.component.html',
   styleUrl: './header-funcionario.component.css'
 })
@@ -111,4 +112,4 @@ export class HeaderFuncionarioComponent implements OnInit {
   atualizarFotoHeader(): void {
     this.carregarFotoPerfil();
   }
-}
+}

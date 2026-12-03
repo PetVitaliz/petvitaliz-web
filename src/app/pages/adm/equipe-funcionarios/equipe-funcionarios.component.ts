@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -20,7 +21,7 @@ interface Funcionario {
 @Component({
   selector: 'app-equipe-funcionarios',
   standalone: true,
-  imports: [CommonModule, FormsModule, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './equipe-funcionarios.component.html',
   styleUrl: './equipe-funcionarios.component.css'
 })
@@ -30,7 +31,7 @@ export class EquipeFuncionariosComponent implements OnInit {
   filtroStatus = 'Status: Todos';
 
   paginaAtual = 1;
-  itensPorPagina = 4;
+  itensPorPagina = 6;
 
   modalAberto = false;
   modoEdicao = false;
@@ -329,4 +330,4 @@ export class EquipeFuncionariosComponent implements OnInit {
   private criarFuncionarioVazio(): Funcionario {
     return { id: '', nome: '', sobrenome: '', cargo: 'veterinario', email: '', status: 'Ativo', avatar: null, senha: '' };
   }
-}
+}

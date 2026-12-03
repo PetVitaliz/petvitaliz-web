@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -31,7 +32,7 @@ interface ConsultaAdm {
 @Component({
   selector: 'app-clientes-adm',
   standalone: true,
-  imports: [CommonModule, FormsModule, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, SoLetrasDirective],
   templateUrl: './clientes-adm.component.html',
   styleUrl: './clientes-adm.component.css'
 })
@@ -395,4 +396,4 @@ export class ClientesAdmComponent implements OnInit {
     this.modalAgendarAberto = false;
     this.clienteSelecionado = null;
   }
-}
+}

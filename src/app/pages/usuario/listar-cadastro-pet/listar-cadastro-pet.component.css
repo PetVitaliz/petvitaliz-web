@@ -603,3 +603,11 @@ textarea.invalido { border-color: #D64545 !important; background: #FFF6F6 !impor
 
 /* Coroa do plano (mesmo desenho dos cards de planos da home) */
 .ico-coroa { width: 20px; height: 20px; fill: #ffffff; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Avisos do prontuário no topo do pet */
+.aviso-pront { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 12px 16px; border: 1px solid #FECA3E; border-radius: 14px; background: #FFF5D6; color: #5c4300; text-decoration: none; cursor: pointer; }
+.aviso-pront[data-tom='azul'] { border-color: #C9D6EE; background: #E8EEFA; color: #183B72; }
+.aviso-pront[data-tom='verde'] { border-color: #bfe6d3; background: #E7F6EF; color: #16614a; }
+.aviso-pront > span:nth-child(2) { display: flex; flex: 1; flex-direction: column; }
+.aviso-pront small { opacity: .85; font-size: 13px; }
+.aviso-acao { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.7); font-size: 13px; font-weight: 700; }

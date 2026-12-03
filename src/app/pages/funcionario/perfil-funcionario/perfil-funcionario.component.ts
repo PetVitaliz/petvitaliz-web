@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { DataMaskDirective } from './data-mask.directive';
 @Component({
   selector: 'app-perfil-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective],
   templateUrl: './perfil-funcionario.component.html',
   styleUrl: './perfil-funcionario.component.css'
 })
@@ -211,4 +212,4 @@ export class PerfilFuncionarioComponent implements OnInit {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
-}
+}

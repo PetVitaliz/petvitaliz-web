@@ -6,22 +6,22 @@
         <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       </div>
       <div>
-        <h1>Gestão de consultas</h1>
-        <p>Controle dos agendamentos e do histórico clínico.</p>
+        <h1>{{ 'Gestão de consultas' | t }}</h1>
+        <p>{{ 'Controle dos agendamentos e do histórico clínico.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" (click)="carregarConsultasDoBanco()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-        Atualizar
+        {{ 'Atualizar' | t }}
       </button>
     </div>
   </header>
 
   <div class="alert alert-erro" *ngIf="erroMensagem" role="alert">
-    {{ erroMensagem }}
-    <button type="button" class="link-action" (click)="carregarConsultasDoBanco()">Tentar novamente</button>
+    {{ (erroMensagem) | t }}
+    <button type="button" class="link-action" (click)="carregarConsultasDoBanco()">{{ 'Tentar novamente' | t }}</button>
   </div>
 
   <!-- INDICADORES -->
@@ -32,9 +32,9 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
       </span>
       <div>
-        <span>Consultas hoje</span>
-        <strong>{{ consultasHoje | number:'2.0' }}</strong>
-        <small>clique para filtrar</small>
+        <span>{{ 'Consultas hoje' | t }}</span>
+        <strong>{{ (consultasHoje | number:'2.0') | t }}</strong>
+        <small>{{ 'clique para filtrar' | t }}</small>
       </div>
     </button>
 
@@ -44,9 +44,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg>
       </span>
       <div>
-        <span>Pendentes / triagem</span>
-        <strong>{{ totalPendentes | number:'2.0' }}</strong>
-        <small>aguardando atendimento</small>
+        <span>{{ 'Pendentes / triagem' | t }}</span>
+        <strong>{{ (totalPendentes | number:'2.0') | t }}</strong>
+        <small>{{ 'aguardando atendimento' | t }}</small>
       </div>
     </button>
 
@@ -56,9 +56,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </span>
       <div>
-        <span>Em andamento</span>
-        <strong>{{ totalEmAndamento | number:'2.0' }}</strong>
-        <small>em consultório agora</small>
+        <span>{{ 'Em andamento' | t }}</span>
+        <strong>{{ (totalEmAndamento | number:'2.0') | t }}</strong>
+        <small>{{ 'em consultório agora' | t }}</small>
       </div>
     </button>
 
@@ -67,9 +67,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
       </span>
       <div>
-        <span>Tempo excedido</span>
-        <strong>{{ totalAtrasadas | number:'2.0' }}</strong>
-        <small>não finalizadas a tempo</small>
+        <span>{{ 'Tempo excedido' | t }}</span>
+        <strong>{{ (totalAtrasadas | number:'2.0') | t }}</strong>
+        <small>{{ 'não finalizadas a tempo' | t }}</small>
       </div>
     </div>
   </section>
@@ -79,14 +79,14 @@
     <button type="button" role="tab" class="aba" [class.ativa]="aba === 'agendadas'"
       [attr.aria-selected]="aba === 'agendadas'" (click)="definirAba('agendadas')">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Agendadas
-      <span class="chip-count">{{ consultasAgendadas.length }}</span>
+      {{ 'Agendadas' | t }}
+      <span class="chip-count">{{ (consultasAgendadas.length) | t }}</span>
     </button>
     <button type="button" role="tab" class="aba" [class.ativa]="aba === 'todas'"
       [attr.aria-selected]="aba === 'todas'" (click)="definirAba('todas')">
       <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-      Todas as consultas
-      <span class="chip-count">{{ consultas.length }}</span>
+      {{ 'Todas as consultas' | t }}
+      <span class="chip-count">{{ (consultas.length) | t }}</span>
     </button>
   </nav>
 
@@ -98,31 +98,31 @@
       <section class="toolbar">
         <label class="search">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input maxlength="60" type="text" placeholder="Buscar pet, tutor ou procedimento" [(ngModel)]="termoBusca" (input)="aplicarFiltros()">
-          <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="limparBusca()" aria-label="Limpar busca">
+          <input maxlength="60" type="text" [placeholder]="'Buscar pet, tutor ou procedimento' | t" [(ngModel)]="termoBusca" (input)="aplicarFiltros()">
+          <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="limparBusca()" [attr.aria-label]="'Limpar busca' | t">
             <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </label>
 
-        <select class="sort" [(ngModel)]="vetSelecionado" (change)="aplicarFiltros()" aria-label="Veterinário">
-          <option value="Todos">Todos os veterinários</option>
-          <option *ngFor="let vet of listaVeterinarios" [value]="vet">{{ vet }}</option>
+        <select class="sort" [(ngModel)]="vetSelecionado" (change)="aplicarFiltros()" [attr.aria-label]="'Veterinário' | t">
+          <option value="Todos">{{ 'Todos os veterinários' | t }}</option>
+          <option *ngFor="let vet of listaVeterinarios" [value]="vet">{{ (vet) | t }}</option>
         </select>
 
-        <select class="sort" [(ngModel)]="periodoSelecionado" (change)="aplicarFiltros()" aria-label="Período">
-          <option value="Todos">Qualquer período</option>
-          <option value="Hoje">Hoje</option>
-          <option value="Semana">Próximos 7 dias</option>
-          <option value="Mês">Mês do calendário</option>
-          <option value="Dia selecionado">Dia selecionado</option>
+        <select class="sort" [(ngModel)]="periodoSelecionado" (change)="aplicarFiltros()" [attr.aria-label]="'Período' | t">
+          <option value="Todos">{{ 'Qualquer período' | t }}</option>
+          <option value="Hoje">{{ 'Hoje' | t }}</option>
+          <option value="Semana">{{ 'Próximos 7 dias' | t }}</option>
+          <option value="Mês">{{ 'Mês do calendário' | t }}</option>
+          <option value="Dia selecionado">{{ 'Dia selecionado' | t }}</option>
         </select>
       </section>
 
       <div class="chips chips-linha">
         <button type="button" class="chip" *ngFor="let f of filtrosDaAba"
           [class.ativo]="statusSelecionado === f.valor" (click)="definirStatus(f.valor)">
-          {{ f.rotulo }}
-          <span class="chip-count">{{ contagemStatus(f.valor) }}</span>
+          {{ (f.rotulo) | t }}
+          <span class="chip-count">{{ (contagemStatus(f.valor)) | t }}</span>
         </button>
       </div>
 
@@ -132,12 +132,12 @@
           <table class="tbl">
             <thead>
               <tr>
-                <th>Horário</th>
-                <th>Paciente</th>
-                <th>Veterinário</th>
-                <th>Procedimento</th>
-                <th>Status</th>
-                <th class="col-acoes">Ações</th>
+                <th>{{ 'Horário' | t }}</th>
+                <th>{{ 'Paciente' | t }}</th>
+                <th>{{ 'Veterinário' | t }}</th>
+                <th>{{ 'Procedimento' | t }}</th>
+                <th>{{ 'Status' | t }}</th>
+                <th class="col-acoes">{{ 'Ações' | t }}</th>
               </tr>
             </thead>
 
@@ -145,10 +145,10 @@
               <tr *ngFor="let c of consultasPaginadas">
                 <td>
                   <div class="horario">
-                    <strong>{{ c.hora }}</strong>
+                    <strong>{{ (c.hora) | t }}</strong>
                     <small>
-                      <span class="tag tag-hoje" *ngIf="ehHoje(c.dataObj)">Hoje</span>
-                      <ng-container *ngIf="!ehHoje(c.dataObj)">{{ formatarData(c.dataObj) }}</ng-container>
+                      <span class="tag tag-hoje" *ngIf="ehHoje(c.dataObj)">{{ 'Hoje' | t }}</span>
+                      <ng-container *ngIf="!ehHoje(c.dataObj)">{{ (formatarData(c.dataObj)) | t }}</ng-container>
                     </small>
                   </div>
                 </td>
@@ -157,17 +157,17 @@
                   <div class="pessoa">
                     <div class="avatar"><img *ngIf="c.foto" class="foto-pet" [src]="c.foto" alt="" loading="lazy"><ng-container *ngIf="!c.foto">{{ c.pet.charAt(0) }}</ng-container></div>
                     <div>
-                      <strong>{{ c.pet }}</strong>
-                      <small>Tutor: {{ c.tutor }}</small>
+                      <strong>{{ (c.pet) | t }}</strong>
+                      <small>{{ 'Tutor:' | t }} {{ (c.tutor) | t }}</small>
                     </div>
                   </div>
                 </td>
 
-                <td class="cell-muted">{{ c.vet }}</td>
+                <td class="cell-muted">{{ (c.vet) | t }}</td>
 
                 <td>
-                  <span class="procedimento">{{ c.motivo }}</span>
-                  <small class="aviso-tempo" *ngIf="c.passouDoTempo">Tempo excedido</small>
+                  <span class="procedimento">{{ (c.motivo) | t }}</span>
+                  <small class="aviso-tempo" *ngIf="c.passouDoTempo">{{ 'Tempo excedido' | t }}</small>
                 </td>
 
                 <td>
@@ -176,19 +176,19 @@
                     [class.pill-info]="c.tipo === 'blue'"
                     [class.pill-warn]="c.tipo === 'gray'"
                     [class.pill-danger]="c.tipo === 'red'">
-                    <i></i>{{ c.passouDoTempo ? 'Atrasada' : normalizarStatus(c.status) }}
+                    <i></i>{{ (c.passouDoTempo ? 'Atrasada' : normalizarStatus(c.status)) | t }}
                   </span>
                 </td>
 
                 <td class="col-acoes">
                   <div class="acoes">
-                    <button type="button" class="icon-btn" title="Confirmar" (click)="confirmar(c)">
+                    <button type="button" class="icon-btn" [attr.title]="'Confirmar' | t" (click)="confirmar(c)">
                       <svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
                     </button>
-                    <button type="button" class="icon-btn" title="Finalizar" (click)="finalizar(c)">
+                    <button type="button" class="icon-btn" [attr.title]="'Finalizar' | t" (click)="finalizar(c)">
                       <svg class="ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
                     </button>
-                    <button type="button" class="icon-btn icon-btn-danger" title="Cancelar" (click)="cancelar(c)">
+                    <button type="button" class="icon-btn icon-btn-danger" [attr.title]="'Cancelar' | t" (click)="cancelar(c)">
                       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
                     </button>
                   </div>
@@ -197,9 +197,9 @@
 
               <tr *ngIf="consultasFiltradas.length === 0">
                 <td colspan="6" class="empty">
-                  {{ aba === 'agendadas' && !termoBusca && statusSelecionado === 'Todos' && periodoSelecionado === 'Todos'
+                  {{ (aba === 'agendadas' && !termoBusca && statusSelecionado === 'Todos' && periodoSelecionado === 'Todos'
                     ? 'Nenhuma consulta agendada daqui para frente.'
-                    : 'Nenhuma consulta encontrada com esses filtros.' }}
+                    : 'Nenhuma consulta encontrada com esses filtros.') | t }}
                 </td>
               </tr>
             </tbody>
@@ -207,12 +207,12 @@
         </div>
 
         <div class="table-footer">
-          <span>Mostrando {{ consultasPaginadas.length }} de {{ consultasFiltradas.length }} agendamentos</span>
+          <span>{{ 'Mostrando' | t }} {{ (consultasPaginadas.length) | t }} de {{ (consultasFiltradas.length) | t }} agendamentos</span>
 
           <div class="paginas" *ngIf="totalPaginas > 1">
-            <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ p }}</button>
-            <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" aria-label="Próxima"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" [attr.aria-label]="'Anterior' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ (p) | t }}</button>
+            <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" [attr.aria-label]="'Próxima' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
         </div>
       </div>
@@ -224,19 +224,19 @@
 
       <article class="panel">
         <div class="cal-topo">
-          <h3>{{ meses[mesAtual] | titlecase }} {{ anoAtual }}</h3>
+          <h3>{{ (meses[mesAtual] | titlecase) | t }} {{ (anoAtual) | t }}</h3>
           <div class="cal-nav">
-            <button type="button" class="icon-btn" (click)="mesAnterior()" aria-label="Mês anterior">
+            <button type="button" class="icon-btn" (click)="mesAnterior()" [attr.aria-label]="'Mês anterior' | t">
               <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-            <button type="button" class="icon-btn" (click)="proximoMes()" aria-label="Próximo mês">
+            <button type="button" class="icon-btn" (click)="proximoMes()" [attr.aria-label]="'Próximo mês' | t">
               <svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
         </div>
 
         <div class="dias semana">
-          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+          <span>{{ 'D' | t }}</span><span>{{ 'S' | t }}</span><span>{{ 'T' | t }}</span><span>{{ 'Q' | t }}</span><span>{{ 'Q' | t }}</span><span>{{ 'S' | t }}</span><span>{{ 'S' | t }}</span>
         </div>
 
         <div class="dias">
@@ -245,21 +245,21 @@
             [class.selecionado]="dia.numero === diaSelecionado && !dia.outroMes && periodoSelecionado === 'Dia selecionado'"
             [class.hoje]="dia.numero === hoje.getDate() && mesAtual === hoje.getMonth() && anoAtual === hoje.getFullYear() && !dia.outroMes"
             (click)="selecionarDia(dia)">
-            {{ dia.numero }}
+            {{ (dia.numero) | t }}
           </button>
         </div>
 
         <button type="button" class="btn btn-ghost btn-sm btn-block" *ngIf="periodoSelecionado !== 'Todos'"
           (click)="periodoSelecionado = 'Todos'; aplicarFiltros()">
-          Limpar filtro de data
+          {{ 'Limpar filtro de data' | t }}
         </button>
       </article>
 
       <article class="panel lembrete">
         <div class="panel-head">
           <div>
-            <h3>Lembretes clínicos</h3>
-            <p>Confirmar retornos pós-cirúrgicos agendados para amanhã.</p>
+            <h3>{{ 'Lembretes clínicos' | t }}</h3>
+            <p>{{ 'Confirmar retornos pós-cirúrgicos agendados para amanhã.' | t }}</p>
           </div>
         </div>
       </article>
@@ -268,4 +268,4 @@
 
   </div>
 
-</div>
+</div>

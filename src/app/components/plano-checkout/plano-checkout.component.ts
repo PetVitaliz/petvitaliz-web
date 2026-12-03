@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../core/directives/filtro-campo.directive';
 import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -18,7 +19,7 @@ const SEM_JUROS = 4;
 @Component({
   selector: 'app-plano-checkout',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, SoLetrasDirective],
   templateUrl: './plano-checkout.component.html',
   styleUrl: './plano-checkout.component.css'
 })

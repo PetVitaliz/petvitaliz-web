@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,7 +38,7 @@ const ORDEM = ['consulta', 'vacinacao', 'exames', 'banho_tosa', 'emergencia', 'l
 @Component({
   selector: 'app-servicos-plano',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, IconePetComponent],
+  imports: [TPipe, CommonModule, FormsModule, RouterModule, IconePetComponent],
   templateUrl: './servicos-plano.component.html',
   styleUrl: './servicos-plano.component.css'
 })

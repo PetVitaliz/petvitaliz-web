@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthRedirectService } from '../../../core/services/auth-redirect.service';
@@ -5,7 +6,7 @@ import { AuthRedirectService } from '../../../core/services/auth-redirect.servic
 @Component({
   selector: 'app-adocao',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './adocao.component.html',
   styleUrl: './adocao.component.css'
 })
@@ -94,4 +95,4 @@ export class AdocaoComponent {
   irParaHome(): void {
     this.authRedirect.redirecionar('/user/home');
   }
-}
+}

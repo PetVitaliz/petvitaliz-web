@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
@@ -33,7 +34,7 @@ interface UsoServico {
 @Component({
   selector: 'app-meu-plano',
   standalone: true,
-  imports: [CommonModule, RouterModule, PlanosCarrosselComponent, IconePetComponent, GerenciarPlanoComponent],
+  imports: [TPipe, CommonModule, RouterModule, PlanosCarrosselComponent, IconePetComponent, GerenciarPlanoComponent],
   templateUrl: './meu-plano.component.html',
   styleUrl: './meu-plano.component.css'
 })

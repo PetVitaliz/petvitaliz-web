@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
@@ -7,7 +8,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-home-adm',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [TPipe, CommonModule, RouterModule],
   templateUrl: './home-adm.component.html',
   styleUrl: './home-adm.component.css'
 })
@@ -331,4 +332,4 @@ export class HomeAdmComponent implements OnInit {
   fecharModalLogs(): void {
     this.modalLogsAberto = false;
   }
-}
+}

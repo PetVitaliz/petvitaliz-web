@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-contrato-plano',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [TPipe, CommonModule, FormsModule],
   templateUrl: './contrato-plano.component.html',
   styleUrl: './contrato-plano.component.css'
 })
@@ -77,4 +78,4 @@ export class ContratoPlanoComponent implements OnInit {
       }
     });
   }
-}
+}

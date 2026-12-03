@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -5,7 +6,7 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-plano-sucesso',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [TPipe, CommonModule, RouterModule],
   templateUrl: './plano-sucesso.component.html',
   styleUrl: './plano-sucesso.component.css'
 })
@@ -28,4 +29,4 @@ export class PlanoSucessoComponent implements OnInit {
     const dataAtual = new Date();
     this.dataInicio = `${meses[dataAtual.getMonth()]} ${dataAtual.getFullYear()}`;
   }
-}
+}

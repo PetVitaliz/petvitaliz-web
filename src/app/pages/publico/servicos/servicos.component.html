@@ -2,41 +2,41 @@
   <section class="servicos-hero">
     <div class="servicos-hero-text">
       <h1>
-        Cuidados<br />
-        abrangentes para<br />
-        pets adaptados a<br />
-        cada necessidade
+        {{ 'Cuidados' | t }}<br />
+        {{ 'abrangentes para' | t }}<br />
+        {{ 'pets adaptados a' | t }}<br />
+        {{ 'cada necessidade' | t }}
       </h1>
 
       <p>
-        Descubra serviços especializados projetados para nutrir,<br />
-        curar e garantir a felicidade de seus amados pet
+        {{ 'Descubra serviços especializados projetados para nutrir,' | t }}<br />
+        {{ 'curar e garantir a felicidade de seus amados pet' | t }}
       </p>
 
       <button type="button" class="servicos-hero-button" (click)="irParaAgendamento()">
-        Agendar Consulta
+        {{ 'Agendar Consulta' | t }}
       </button>
     </div>
 
     <div class="servicos-hero-image-area">
-      <img class="servicos-hero-pets" [src]="imgPetsServicos" alt="Cachorro e gato" />
-      <img class="servicos-hero-paw" [src]="imgPataServicos" alt="Pata decorativa" />
+      <img class="servicos-hero-pets" [src]="imgPetsServicos" [attr.alt]="'Cachorro e gato' | t" />
+      <img class="servicos-hero-paw" [src]="imgPataServicos" [attr.alt]="'Pata decorativa' | t" />
     </div>
   </section>
 
   <section class="servicos-info-section">
     <div class="servicos-info-left">
       <h2>
-        A felicidade do seu pet,<br />
-        nossa maior prioridade<br />
-        sempre!
+        {{ 'A felicidade do seu pet,' | t }}<br />
+        {{ 'nossa maior prioridade' | t }}<br />
+        {{ 'sempre!' | t }}
       </h2>
 
       <div class="servicos-info-cards">
         @for (item of servicosInfo; track item.titulo) {
           <div class="servicos-info-card">
-            <h3>{{ item.titulo }}</h3>
-            <p>{{ item.descricao }}</p>
+            <h3>{{ (item.titulo) | t }}</h3>
+            <p>{{ (item.descricao) | t }}</p>
           </div>
         }
       </div>
@@ -44,12 +44,12 @@
 
     <div class="servicos-info-right">
       <p>
-        Descubra cuidados personalizados e serviços especializados<br />
-        projetados para manter seus amigos peludos saudáveis, felizes e<br />
-        cheios de alegria
+        {{ 'Descubra cuidados personalizados e serviços especializados' | t }}<br />
+        {{ 'projetados para manter seus amigos peludos saudáveis, felizes e' | t }}<br />
+        {{ 'cheios de alegria' | t }}
       </p>
 
-      <img class="servicos-info-image" [src]="imgServicosInfo" alt="Gato feliz" />
+      <img class="servicos-info-image" [src]="imgServicosInfo" [attr.alt]="'Gato feliz' | t" />
     </div>
   </section>
 
@@ -66,7 +66,7 @@
       />
 
       <div class="servicos-carousel-main-title">
-        {{ servicosCarrossel[servicoCarrosselSelecionado].titulo }}
+        {{ (servicosCarrossel[servicoCarrosselSelecionado].titulo) | t }}
       </div>
 
       <button class="servicos-carousel-arrow" type="button">
@@ -75,7 +75,7 @@
     </div>
 
     <div class="servicos-carousel-list">
-      <h2>Nossos serviços</h2>
+      <h2>{{ 'Nossos serviços' | t }}</h2>
 
       @for (servico of servicosCarrossel; track servico.titulo; let i = $index) {
         <button
@@ -91,11 +91,11 @@
           />
 
           <div class="servicos-carousel-info">
-            <h3>{{ servico.titulo }}</h3>
+            <h3>{{ (servico.titulo) | t }}</h3>
 
             <div class="servicos-carousel-tags">
               @for (tag of servico.tags; track tag) {
-                <span>{{ tag }}</span>
+                <span>{{ (tag) | t }}</span>
               }
             </div>
           </div>
@@ -114,46 +114,46 @@
     </div> -->
 
     <h2>
-      Mime seu pet com nossos<br />
-      Serviços de tosa especializados
+      {{ 'Mime seu pet com nossos' | t }}<br />
+      {{ 'Serviços de tosa especializados' | t }}
     </h2>
 
     <div class="servicos-tosa-tags">
-      <span>Banho e Secagem</span>
-      <span>Corte de unhas</span>
-      <span>Limpeza de ouvido</span>
-      <span>Cortes de cabelo elegantes</span>
-      <span>Escovas</span>
+      <span>{{ 'Banho e Secagem' | t }}</span>
+      <span>{{ 'Corte de unhas' | t }}</span>
+      <span>{{ 'Limpeza de ouvido' | t }}</span>
+      <span>{{ 'Cortes de cabelo elegantes' | t }}</span>
+      <span>{{ 'Escovas' | t }}</span>
     </div>
 
     <p>
-      Na Vet Care, nossos serviços profissionais de<br />
-      higiene são projetados para manter seus<br />
-      amigos peludos com a melhor aparência e se<br />
-      sentindo o melhor possível.
+      {{ 'Na Vet Care, nossos serviços profissionais de' | t }}<br />
+      {{ 'higiene são projetados para manter seus' | t }}<br />
+      {{ 'amigos peludos com a melhor aparência e se' | t }}<br />
+      {{ 'sentindo o melhor possível.' | t }}
     </p>
 
     <div class="servicos-tosa-actions">
       <button type="button" class="servicos-hero-button" (click)="irParaAgendamento()">
-        Agendar Consulta
+        {{ 'Agendar Consulta' | t }}
       </button>
 
       <select>
-        <option>Porte Grande (18-36 kg): R$70</option>
-        <option>Porte Médio (10-17 kg): R$55</option>
-        <option>Porte Pequeno (até 9 kg): R$40</option>
+        <option value="Porte Grande (18-36 kg): R$70">{{ 'Porte Grande (18-36 kg): R$70' | t }}</option>
+        <option value="Porte Médio (10-17 kg): R$55">{{ 'Porte Médio (10-17 kg): R$55' | t }}</option>
+        <option value="Porte Pequeno (até 9 kg): R$40">{{ 'Porte Pequeno (até 9 kg): R$40' | t }}</option>
       </select>
     </div>
   </div>
 
   <div class="servicos-tosa-gallery">
-    <img class="servicos-tosa-main-img" [src]="imgTosaPrincipal" alt="Pet tosado" />
+    <img class="servicos-tosa-main-img" [src]="imgTosaPrincipal" [attr.alt]="'Pet tosado' | t" />
 
     <div class="servicos-tosa-thumbs">
-      <img [src]="imgTosaMini1" alt="Tosa 1" />
-      <img [src]="imgTosaMini2" alt="Tosa 2" />
-      <img [src]="imgTosaMini3" alt="Tosa 3" />
+      <img [src]="imgTosaMini1" [attr.alt]="'Tosa 1' | t" />
+      <img [src]="imgTosaMini2" [attr.alt]="'Tosa 2' | t" />
+      <img [src]="imgTosaMini3" [attr.alt]="'Tosa 3' | t" />
     </div>
   </div>
 </section>
-</main>
+</main>

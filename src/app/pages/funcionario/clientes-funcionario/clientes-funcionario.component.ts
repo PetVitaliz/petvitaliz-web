@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +27,7 @@ type Aba = 'tutores' | 'pets';
 @Component({
   selector: 'app-clientes-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProntuarioResumoComponent],
+  imports: [TPipe, CommonModule, FormsModule, ProntuarioResumoComponent],
   templateUrl: './clientes-funcionario.component.html',
   styleUrl: './clientes-funcionario.component.css'
 })
@@ -48,7 +49,7 @@ export class ClientesFuncionarioComponent implements OnInit {
   statusFiltro = 'Todos';
 
   paginaAtual = 1;
-  itensPorPagina = 8;
+  itensPorPagina = 6;
 
   carregando = true;
   carregandoHistorico = false;
@@ -505,7 +506,7 @@ export class ClientesFuncionarioComponent implements OnInit {
   /** Todos os prontuários do pet, do mais recente para o mais antigo */
   prontuariosDoPet(pet: any): Prontuario[] {
     if (!pet) return [];
-    return this.prontuarios.listarDoPet(pet.nome, pet.id_pet ?? pet.id ?? null)
+    return this.prontuarios.listarDoPet(pet.id_pet ?? pet.id ?? null)
       .filter(p => this.prontuarios.temRegistro(p));
   }
 

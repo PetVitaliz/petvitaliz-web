@@ -7,8 +7,8 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
       </div>
       <div>
-        <h1>Ajuda e suporte</h1>
-        <p>Respostas rápidas para o dia a dia e um canal para relatar problemas.</p>
+        <h1>{{ 'Ajuda e suporte' | t }}</h1>
+        <p>{{ 'Respostas rápidas para o dia a dia e um canal para relatar problemas.' | t }}</p>
       </div>
     </div>
   </header>
@@ -20,8 +20,8 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
       </span>
       <div>
-        <strong>Relatar um problema</strong>
-        <small>Algo travou ou deu erro</small>
+        <strong>{{ 'Relatar um problema' | t }}</strong>
+        <small>{{ 'Algo travou ou deu erro' | t }}</small>
       </div>
     </button>
 
@@ -30,8 +30,8 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
       </span>
       <div>
-        <strong>Dúvidas de atendimento</strong>
-        <small>Iniciar, concluir, status</small>
+        <strong>{{ 'Dúvidas de atendimento' | t }}</strong>
+        <small>{{ 'Iniciar, concluir, status' | t }}</small>
       </div>
     </button>
 
@@ -40,8 +40,8 @@
         <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </span>
       <div>
-        <strong>Conta e acesso</strong>
-        <small>Senha, perfil, login</small>
+        <strong>{{ 'Conta e acesso' | t }}</strong>
+        <small>{{ 'Senha, perfil, login' | t }}</small>
       </div>
     </button>
   </section>
@@ -52,15 +52,15 @@
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3>Perguntas frequentes</h3>
-          <p>{{ perguntasFiltradas.length }} {{ perguntasFiltradas.length === 1 ? 'resposta' : 'respostas' }}</p>
+          <h3>{{ 'Perguntas frequentes' | t }}</h3>
+          <p>{{ (perguntasFiltradas.length) | t }} {{ (perguntasFiltradas.length === 1 ? 'resposta' : 'respostas') | t }}</p>
         </div>
       </div>
 
       <label class="search busca-faq">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input maxlength="60" type="text" placeholder="Buscar dúvida (ex.: iniciar, ponto, senha)" [(ngModel)]="termoBusca">
-        <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="termoBusca = ''" aria-label="Limpar busca">
+        <input maxlength="60" type="text" [placeholder]="'Buscar dúvida (ex.: iniciar, ponto, senha)' | t" [(ngModel)]="termoBusca">
+        <button *ngIf="termoBusca" type="button" class="clear-btn" (click)="termoBusca = ''" [attr.aria-label]="'Limpar busca' | t">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </label>
@@ -68,7 +68,7 @@
       <div class="chips chips-faq">
         <button type="button" class="chip" *ngFor="let cat of categorias"
           [class.ativo]="categoriaSelecionada === cat" (click)="definirCategoria(cat)">
-          {{ cat }} <span class="chip-count">{{ contarCategoria(cat) }}</span>
+          {{ (cat) | t }} <span class="chip-count">{{ (contarCategoria(cat)) | t }}</span>
         </button>
       </div>
 
@@ -76,16 +76,16 @@
         <li *ngFor="let p of perguntasFiltradas" [class.aberta]="estaAberta(p)">
           <button type="button" class="faq-pergunta" [attr.aria-expanded]="estaAberta(p)" (click)="alternar(p)">
             <span>
-              <small>{{ p.categoria }}</small>
-              {{ p.pergunta }}
+              <small>{{ (p.categoria) | t }}</small>
+              {{ (p.pergunta) | t }}
             </span>
             <svg class="ico seta" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
           </button>
 
           <div class="faq-resposta" *ngIf="estaAberta(p)">
-            <p>{{ p.resposta }}</p>
+            <p>{{ (p.resposta) | t }}</p>
             <a *ngIf="p.link" class="link-action" [routerLink]="p.link.rota" [queryParams]="p.link.queryParams">
-              {{ p.link.rotulo }}
+              {{ (p.link.rotulo) | t }}
               <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
@@ -93,10 +93,10 @@
       </ul>
 
       <div class="vazio" *ngIf="perguntasFiltradas.length === 0">
-        Nenhuma resposta para "{{ termoBusca }}".
-        <button type="button" class="link-action" (click)="limparBusca()">Ver todas</button>
+        {{ 'Nenhuma resposta para "' | t }}{{ (termoBusca) | t }}".
+        <button type="button" class="link-action" (click)="limparBusca()">{{ 'Ver todas' | t }}</button>
         ou
-        <button type="button" class="link-action" (click)="irParaRelato()">relate o problema</button>.
+        <button type="button" class="link-action" (click)="irParaRelato()">{{ 'relate o problema' | t }}</button>.
       </div>
     </article>
 
@@ -104,66 +104,66 @@
     <article class="panel" id="relatar">
       <div class="panel-head">
         <div>
-          <h3>Relatar um problema</h3>
-          <p>Não achou a resposta? Conte o que aconteceu.</p>
+          <h3>{{ 'Relatar um problema' | t }}</h3>
+          <p>{{ 'Não achou a resposta? Conte o que aconteceu.' | t }}</p>
         </div>
       </div>
 
       <ng-container *ngIf="!relatoPronto">
-        <div class="alert alert-erro" *ngIf="erroRelato" role="alert">{{ erroRelato }}</div>
+        <div class="alert alert-erro" *ngIf="erroRelato" role="alert">{{ (erroRelato) | t }}</div>
 
         <div class="form-grid">
           <div class="campo span-2">
-            <label for="relato-tipo">Tipo de problema</label>
+            <label for="relato-tipo">{{ 'Tipo de problema' | t }}</label>
             <select id="relato-tipo" [(ngModel)]="relato.tipo">
-              <option *ngFor="let t of tiposProblema" [value]="t">{{ t }}</option>
+              <option *ngFor="let t of tiposProblema" [value]="t">{{ (t) | t }}</option>
             </select>
           </div>
 
           <div class="campo span-2">
-            <span class="campo-label">Urgência</span>
-            <div class="segmented" role="group" aria-label="Urgência">
-              <button type="button" [class.ativo]="relato.urgencia === 'normal'" (click)="relato.urgencia = 'normal'">Normal</button>
-              <button type="button" [class.ativo]="relato.urgencia === 'alta'" (click)="relato.urgencia = 'alta'">Está travando o atendimento</button>
+            <span class="campo-label">{{ 'Urgência' | t }}</span>
+            <div class="segmented" role="group" [attr.aria-label]="'Urgência' | t">
+              <button type="button" [class.ativo]="relato.urgencia === 'normal'" (click)="relato.urgencia = 'normal'">{{ 'Normal' | t }}</button>
+              <button type="button" [class.ativo]="relato.urgencia === 'alta'" (click)="relato.urgencia = 'alta'">{{ 'Está travando o atendimento' | t }}</button>
             </div>
           </div>
 
           <div class="campo span-2">
-            <label for="relato-descricao">O que aconteceu?</label>
+            <label for="relato-descricao">{{ 'O que aconteceu?' | t }}</label>
             <textarea maxlength="500" id="relato-descricao" rows="5" [(ngModel)]="relato.descricao"
-              placeholder="Ex.: Cliquei em Iniciar na consulta do Thor às 14h e apareceu 'fora da janela de alteração'."></textarea>
-            <small>Inclua o pet, o horário e a mensagem de erro, se houver. Seu nome, data e hora vão junto automaticamente.</small>
+              [placeholder]="'Ex.: Cliquei em Iniciar na consulta do Thor às 14h e apareceu \'fora da janela de alteração\'.' | t"></textarea>
+            <small>{{ 'Inclua o pet, o horário e a mensagem de erro, se houver. Seu nome, data e hora vão junto automaticamente.' | t }}</small>
           </div>
         </div>
 
         <div class="form-acoes">
-          <button type="button" class="btn btn-primary" (click)="prepararRelato()">Continuar</button>
+          <button type="button" class="btn btn-primary" (click)="prepararRelato()">{{ 'Continuar' | t }}</button>
         </div>
       </ng-container>
 
       <ng-container *ngIf="relatoPronto">
         <div class="alert alert-ok" role="status">
-          Relato pronto. Envie por e-mail ou copie o texto para mandar por outro canal.
+          {{ 'Relato pronto. Envie por e-mail ou copie o texto para mandar por outro canal.' | t }}
         </div>
 
-        <pre class="relato-previa">{{ assuntoRelato }}
+        <pre class="relato-previa">{{ (assuntoRelato) | t }}
 
-{{ textoRelato }}</pre>
+{{ (textoRelato) | t }}</pre>
 
-        <div class="alert alert-erro" *ngIf="erroRelato" role="alert">{{ erroRelato }}</div>
+        <div class="alert alert-erro" *ngIf="erroRelato" role="alert">{{ (erroRelato) | t }}</div>
 
         <div class="form-acoes">
-          <button type="button" class="btn btn-ghost" (click)="relatoPronto = false">Editar</button>
+          <button type="button" class="btn btn-ghost" (click)="relatoPronto = false">{{ 'Editar' | t }}</button>
           <button type="button" class="btn btn-ghost" (click)="copiarRelato()">
-            {{ copiado ? 'Copiado!' : 'Copiar texto' }}
+            {{ (copiado ? 'Copiado!' : 'Copiar texto') | t }}
           </button>
-          <a class="btn btn-primary" [href]="linkEmail">Enviar por e-mail</a>
+          <a class="btn btn-primary" [href]="linkEmail">{{ 'Enviar por e-mail' | t }}</a>
         </div>
 
-        <button type="button" class="link-action novo" (click)="novoRelato()">Começar um novo relato</button>
+        <button type="button" class="link-action novo" (click)="novoRelato()">{{ 'Começar um novo relato' | t }}</button>
       </ng-container>
 
-      <p class="nota">O e-mail abre no seu aplicativo de e-mail, endereçado para {{ emailSuporte }}.</p>
+      <p class="nota">{{ 'O e-mail abre no seu aplicativo de e-mail, endereçado para' | t }} {{ (emailSuporte) | t }}.</p>
     </article>
 
   </div>

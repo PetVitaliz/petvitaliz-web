@@ -2,7 +2,7 @@
 
   <a routerLink="/" class="btn-voltar">
     <span class="ms">arrow_back</span>
-    Voltar para a home
+    {{ 'Voltar para a home' | t }}
   </a>
 
   <div class="login-shell">
@@ -14,11 +14,11 @@
       <span class="deco deco-2"></span>
 
       <div class="brand-top">
-        <a routerLink="/" class="brand-logo" aria-label="PetVitaliz, ir para a home"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
+        <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
 
-        <h1>Clínica de referência, todo o cuidado com o seu pet</h1>
+        <h1>{{ 'Clínica de referência, todo o cuidado com o seu pet' | t }}</h1>
 
-        <p>Tutores, equipe e administração conectados no mesmo lugar.</p>
+        <p>{{ 'Tutores, equipe e administração conectados no mesmo lugar.' | t }}</p>
 
       </div>
 
@@ -27,24 +27,24 @@
         <li>
           <span class="perfil-icon ms">person</span>
           <div>
-            <strong>Tutores</strong>
-            <small>Consultas, pets e plano</small>
+            <strong>{{ 'Tutores' | t }}</strong>
+            <small>{{ 'Consultas, pets e plano' | t }}</small>
           </div>
         </li>
 
         <li>
           <span class="perfil-icon ms">stethoscope</span>
           <div>
-            <strong>Equipe</strong>
-            <small>Agenda e atendimentos</small>
+            <strong>{{ 'Equipe' | t }}</strong>
+            <small>{{ 'Agenda e atendimentos' | t }}</small>
           </div>
         </li>
 
         <li>
           <span class="perfil-icon ms">bar_chart</span>
           <div>
-            <strong>Administração</strong>
-            <small>Gestão da clínica</small>
+            <strong>{{ 'Administração' | t }}</strong>
+            <small>{{ 'Gestão da clínica' | t }}</small>
           </div>
         </li>
 
@@ -52,7 +52,7 @@
 
       <p class="brand-footer">
         <span class="ms">verified_user</span>
-        Ambiente seguro e dados protegidos
+        {{ 'Ambiente seguro e dados protegidos' | t }}
       </p>
 
     </aside>
@@ -60,14 +60,14 @@
     <!-- Formulário -->
     <div class="form-panel">
 
-      <h2>Acesse sua conta</h2>
-      <p class="subtitle">Use seu e-mail e senha. Vamos te levar para a área certa.</p>
+      <h2>{{ 'Acesse sua conta' | t }}</h2>
+      <p class="subtitle">{{ 'Use seu e-mail e senha. Vamos te levar para a área certa.' | t }}</p>
 
       <form (ngSubmit)="entrar()">
 
         <div class="form-group">
 
-          <label for="email">E-mail</label>
+          <label for="email">{{ 'E-mail' | t }}</label>
 
           <div class="input-box">
 
@@ -80,12 +80,12 @@
 
           <span class="perfil-badge" *ngIf="perfilDetectado === 'funcionario'">
             <span class="ms">stethoscope</span>
-            Acesso da equipe
+            {{ 'Acesso da equipe' | t }}
           </span>
 
           <span class="perfil-badge" *ngIf="perfilDetectado === 'admin'">
             <span class="ms">admin_panel_settings</span>
-            Acesso administrativo
+            {{ 'Acesso administrativo' | t }}
           </span>
 
         </div>
@@ -94,9 +94,9 @@
 
           <div class="label-row">
 
-            <label for="senha">Senha</label>
+            <label for="senha">{{ 'Senha' | t }}</label>
 
-            <a routerLink="/esqueci-senha" class="forgot-password">Esqueci minha senha</a>
+            <a routerLink="/esqueci-senha" class="forgot-password">{{ 'Esqueci minha senha' | t }}</a>
 
           </div>
 
@@ -104,13 +104,13 @@
 
             <span class="ms input-icon">lock</span>
 
-            <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" placeholder="Digite sua senha"
+            <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha" [placeholder]="'Digite sua senha' | t"
               autocomplete="current-password" [(ngModel)]="senha">
 
             <button type="button" class="eye-btn" (click)="senhaVisivel = !senhaVisivel"
               [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
 
-              <span class="ms">{{ senhaVisivel ? 'visibility_off' : 'visibility' }}</span>
+              <span class="ms">{{ (senhaVisivel ? 'visibility_off' : 'visibility') | t }}</span>
 
             </button>
 
@@ -122,27 +122,27 @@
 
           <input type="checkbox" name="lembrar" [(ngModel)]="lembrar">
 
-          <span>Lembrar-me neste dispositivo</span>
+          <span>{{ 'Lembrar-me neste dispositivo' | t }}</span>
 
         </label>
 
         <p class="erro" *ngIf="erro">
 
           <span class="ms">error</span>
-          {{ erro }}
+          {{ (erro) | t }}
 
         </p>
 
         <button type="submit" class="btn-login" [disabled]="carregando">
 
           <ng-container *ngIf="!carregando">
-            Entrar
+            {{ 'Entrar' | t }}
             <span class="ms">arrow_forward</span>
           </ng-container>
 
           <ng-container *ngIf="carregando">
             <span class="spinner"></span>
-            Entrando…
+            {{ 'Entrando…' | t }}
           </ng-container>
 
         </button>
@@ -152,8 +152,8 @@
       <div class="divider"><span>ou</span></div>
 
       <p class="register">
-        É tutor e ainda não tem conta?
-        <a routerLink="/cadastro">Cadastre-se grátis</a>
+        {{ 'É tutor e ainda não tem conta?' | t }}
+        <a routerLink="/cadastro">{{ 'Cadastre-se grátis' | t }}</a>
       </p>
 
     </div>

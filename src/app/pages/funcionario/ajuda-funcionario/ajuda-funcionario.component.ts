@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +19,7 @@ const EMAIL_SUPORTE = 'equipepetvitaliz@gmail.com';
 @Component({
   selector: 'app-ajuda-funcionario',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink],
   templateUrl: './ajuda-funcionario.component.html',
   styleUrl: './ajuda-funcionario.component.css'
 })

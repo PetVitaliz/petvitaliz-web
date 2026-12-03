@@ -6,15 +6,15 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-2.5 0-5.5 3.4-5.5 6 0 1.6 1.2 2.5 2.7 2.5 1.2 0 1.8-.6 2.8-.6s1.6.6 2.8.6c1.5 0 2.7-.9 2.7-2.5 0-2.6-3-6-5.5-6z"/></svg>
       </div>
       <div>
-        <h1>Clientes e pets</h1>
-        <p>Tutores e seus pets em um só lugar.</p>
+        <h1>{{ 'Clientes e pets' | t }}</h1>
+        <p>{{ 'Tutores e seus pets em um só lugar.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" (click)="carregarClientesDoBanco()" [disabled]="carregando">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-        {{ carregando ? 'Atualizando...' : 'Atualizar' }}
+        {{ (carregando ? 'Atualizando...' : 'Atualizar') | t }}
       </button>
     </div>
   </header>
@@ -26,9 +26,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </span>
       <div>
-        <span>Pets cadastrados</span>
-        <strong>{{ clientes.length }}</strong>
-        <small *ngIf="apiTemPlano">{{ totalComPlano }} com plano</small>
+        <span>{{ 'Pets cadastrados' | t }}</span>
+        <strong>{{ (clientes.length) | t }}</strong>
+        <small *ngIf="apiTemPlano">{{ (totalComPlano) | t }} {{ 'com plano' | t }}</small>
       </div>
     </div>
 
@@ -37,9 +37,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M10 5.17C10 3.78 8.42 2.67 6.5 3c-2.82.5-4.5 4-4.5 6 0 1.5 1 2.5 2 3l1 .5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5l1-.5c1-.5 2-1.5 2-3 0-2-1.68-5.5-4.5-6-1.92-.33-3.5.78-3.5 2.17"/><path d="M9 14h.01M15 14h.01M11 17.5c.5.5 1.5.5 2 0"/></svg>
       </span>
       <div>
-        <span>Cães</span>
-        <strong>{{ totalCaes }}</strong>
-        <small>clique para filtrar</small>
+        <span>{{ 'Cães' | t }}</span>
+        <strong>{{ (totalCaes) | t }}</strong>
+        <small>{{ 'clique para filtrar' | t }}</small>
       </div>
     </button>
 
@@ -48,9 +48,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5M16 14v.5M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>
       </span>
       <div>
-        <span>Gatos</span>
-        <strong>{{ totalGatos }}</strong>
-        <small>clique para filtrar</small>
+        <span>{{ 'Gatos' | t }}</span>
+        <strong>{{ (totalGatos) | t }}</strong>
+        <small>{{ 'clique para filtrar' | t }}</small>
       </div>
     </button>
 
@@ -59,9 +59,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </span>
       <div>
-        <span>Em tratamento</span>
-        <strong>{{ totalTratamento }}</strong>
-        <small>acompanhamento ativo</small>
+        <span>{{ 'Em tratamento' | t }}</span>
+        <strong>{{ (totalTratamento) | t }}</strong>
+        <small>{{ 'acompanhamento ativo' | t }}</small>
       </div>
     </button>
   </section>
@@ -70,8 +70,8 @@
   <section class="toolbar">
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input maxlength="60" type="text" placeholder="Buscar por tutor, pet ou telefone" [(ngModel)]="busca" (input)="aplicarFiltros()">
-      <button *ngIf="busca" type="button" class="clear-btn" (click)="busca = ''; aplicarFiltros()" aria-label="Limpar busca">
+      <input maxlength="60" type="text" [placeholder]="'Buscar por tutor, pet ou telefone' | t" [(ngModel)]="busca" (input)="aplicarFiltros()">
+      <button *ngIf="busca" type="button" class="clear-btn" (click)="busca = ''; aplicarFiltros()" [attr.aria-label]="'Limpar busca' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </label>
@@ -79,36 +79,36 @@
     <div class="chips">
       <button type="button" class="chip" *ngFor="let s of filtrosStatus"
         [class.ativo]="status === s" (click)="definirStatus(s)">
-        {{ s === 'Todos' ? 'Todos' : s }}
-        <span class="chip-count">{{ contagemStatus(s) }}</span>
+        {{ (s === 'Todos' ? 'Todos' : s) | t }}
+        <span class="chip-count">{{ (contagemStatus(s)) | t }}</span>
       </button>
     </div>
 
-    <select class="sort" [(ngModel)]="especie" (change)="aplicarFiltros()" aria-label="Espécie">
-      <option value="Todas">Todas as espécies</option>
-      <option value="Cão">Cães</option>
-      <option value="Gato">Gatos</option>
-      <option value="Ave">Aves</option>
-      <option value="Coelho">Coelhos</option>
-      <option value="Réptil">Répteis</option>
-      <option value="Outro">Outros</option>
+    <select class="sort" [(ngModel)]="especie" (change)="aplicarFiltros()" [attr.aria-label]="'Espécie' | t">
+      <option value="Todas">{{ 'Todas as espécies' | t }}</option>
+      <option value="Cão">{{ 'Cães' | t }}</option>
+      <option value="Gato">{{ 'Gatos' | t }}</option>
+      <option value="Ave">{{ 'Aves' | t }}</option>
+      <option value="Coelho">{{ 'Coelhos' | t }}</option>
+      <option value="Réptil">{{ 'Répteis' | t }}</option>
+      <option value="Outro">{{ 'Outros' | t }}</option>
     </select>
 
-    <select class="sort" [(ngModel)]="filtroPlano" (change)="aplicarFiltros()" aria-label="Plano">
-      <option value="todos">Todos os planos</option>
-      <option value="com">Com plano</option>
-      <option value="sem">Sem plano</option>
-      <option value="bronze">Plano Bronze</option>
-      <option value="prata">Plano Prata</option>
-      <option value="ouro">Plano Ouro</option>
-      <option value="diamante">Plano Diamante</option>
+    <select class="sort" [(ngModel)]="filtroPlano" (change)="aplicarFiltros()" [attr.aria-label]="'Plano' | t">
+      <option value="todos">{{ 'Todos os planos' | t }}</option>
+      <option value="com">{{ 'Com plano' | t }}</option>
+      <option value="sem">{{ 'Sem plano' | t }}</option>
+      <option value="bronze">{{ 'Plano Bronze' | t }}</option>
+      <option value="prata">{{ 'Plano Prata' | t }}</option>
+      <option value="ouro">{{ 'Plano Ouro' | t }}</option>
+      <option value="diamante">{{ 'Plano Diamante' | t }}</option>
     </select>
 
-    <button type="button" class="btn btn-ghost" (click)="limparFiltros()">Limpar</button>
+    <button type="button" class="btn btn-ghost" (click)="limparFiltros()">{{ 'Limpar' | t }}</button>
   </section>
 
   <p class="aviso-plano" *ngIf="!carregando && clientes.length && !apiTemPlano">
-    O servidor ainda não envia o plano de cada pet nesta lista. Assim que a resposta de <code>/adm/listar/clientes</code> trouxer o plano, ele aparece na coluna Plano.
+    {{ 'O servidor ainda não envia o plano de cada pet nesta lista. Assim que a resposta de' | t }} <code>{{ '/adm/listar/clientes' | t }}</code> {{ 'trouxer o plano, ele aparece na coluna Plano.' | t }}
   </p>
 
   <!-- TABELA -->
@@ -117,13 +117,13 @@
       <table class="tbl">
         <thead>
           <tr>
-            <th>Pet</th>
-            <th>Tutor</th>
-            <th>Telefone</th>
-            <th>Espécie</th>
-            <th>Plano</th>
-            <th>Status</th>
-            <th class="col-acoes">Ações</th>
+            <th>{{ 'Pet' | t }}</th>
+            <th>{{ 'Tutor' | t }}</th>
+            <th>{{ 'Telefone' | t }}</th>
+            <th>{{ 'Espécie' | t }}</th>
+            <th>{{ 'Plano' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th class="col-acoes">{{ 'Ações' | t }}</th>
           </tr>
         </thead>
 
@@ -140,26 +140,26 @@
                 <div class="pessoa">
                   <ng-container *ngTemplateOutlet="iconeEspecie; context: { $implicit: especieDoPet(cliente), foto: cliente.foto_url }"></ng-container>
                   <div>
-                    <strong>{{ cliente.nome }}</strong>
-                    <small>{{ cliente.pet }} · {{ cliente.idade }}</small>
+                    <strong>{{ (cliente.nome) | t }}</strong>
+                    <small>{{ (cliente.pet) | t }} · {{ (cliente.idade) | t }}</small>
                   </div>
                 </div>
               </td>
 
-              <td>{{ cliente.tutor }}</td>
+              <td>{{ (cliente.tutor) | t }}</td>
 
-              <td class="cell-muted">{{ cliente.telefone }}</td>
+              <td class="cell-muted">{{ (cliente.telefone) | t }}</td>
 
-              <td><span class="tag">{{ especieDoPet(cliente) }}</span></td>
+              <td><span class="tag">{{ (especieDoPet(cliente)) | t }}</span></td>
 
               <td>
                 <ng-container *ngIf="planoDe(cliente) as plano; else semPlano">
                   <span class="plano-tag" [attr.data-nivel]="plano.nivel">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
-                    {{ plano.nome }}
+                    {{ (plano.nome) | t }}
                   </span>
                 </ng-container>
-                <ng-template #semPlano><span class="plano-sem">{{ apiTemPlano ? 'Sem plano' : '—' }}</span></ng-template>
+                <ng-template #semPlano><span class="plano-sem">{{ (apiTemPlano ? 'Sem plano' : '—') | t }}</span></ng-template>
               </td>
 
               <td>
@@ -167,7 +167,7 @@
                   [class.pill-ok]="cliente.status === 'Ativo'"
                   [class.pill-warn]="cliente.status === 'Em tratamento'"
                   [class.pill-muted]="cliente.status === 'Inativo'">
-                  <i></i>{{ cliente.status }}
+                  <i></i>{{ (cliente.status) | t }}
                 </span>
               </td>
 
@@ -175,18 +175,18 @@
                 <div class="acoes">
                   <button type="button" class="btn btn-soft btn-sm" (click)="abrirAgendamento(cliente)">
                     <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
-                    Agendar
+                    {{ 'Agendar' | t }}
                   </button>
-                  <button type="button" class="icon-btn" title="Prontuário" (click)="abrirProntuario(cliente)">
+                  <button type="button" class="icon-btn" [attr.title]="'Prontuário' | t" (click)="abrirProntuario(cliente)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
                   </button>
-                  <button type="button" class="icon-btn" title="Editar" (click)="editarCliente(cliente)">
+                  <button type="button" class="icon-btn" [attr.title]="'Editar' | t" (click)="editarCliente(cliente)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                   </button>
                   <button type="button" class="icon-btn" [title]="cliente.status === 'Inativo' ? 'Ativar' : 'Inativar'" (click)="alternarStatus(cliente)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
                   </button>
-                  <button type="button" class="icon-btn icon-btn-danger" title="Excluir" (click)="excluirCliente(cliente)">
+                  <button type="button" class="icon-btn icon-btn-danger" [attr.title]="'Excluir' | t" (click)="excluirCliente(cliente)">
                     <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
                   </button>
                 </div>
@@ -194,7 +194,7 @@
             </tr>
 
             <tr *ngIf="clientesFiltrados.length === 0">
-              <td colspan="7" class="empty">Nenhum cliente encontrado.</td>
+              <td colspan="7" class="empty">{{ 'Nenhum cliente encontrado.' | t }}</td>
             </tr>
           </ng-container>
         </tbody>
@@ -202,12 +202,12 @@
     </div>
 
     <div class="table-footer" *ngIf="clientesFiltrados.length > 0">
-      <span>Mostrando {{ clientesPaginados.length }} de {{ clientesFiltrados.length }} clientes</span>
+      <span>{{ 'Mostrando' | t }} {{ (clientesPaginados.length) | t }} de {{ (clientesFiltrados.length) | t }} clientes</span>
 
       <div class="paginas" *ngIf="totalPaginas > 1">
-        <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ p }}</button>
-        <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" aria-label="Próxima"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="pag-btn" [disabled]="paginaAtual === 1" (click)="mudarPagina(paginaAtual - 1)" [attr.aria-label]="'Anterior' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="pag-btn" *ngFor="let p of paginas" [class.ativo]="p === paginaAtual" (click)="mudarPagina(p)">{{ (p) | t }}</button>
+        <button type="button" class="pag-btn" [disabled]="paginaAtual === totalPaginas" (click)="mudarPagina(paginaAtual + 1)" [attr.aria-label]="'Próxima' | t"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
   </div>
@@ -219,10 +219,10 @@
   <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
     <div class="modal-head">
       <div>
-        <h2>Editar informações do pet</h2>
-        <p>Dados do tutor são gerenciados pelo próprio cliente.</p>
+        <h2>{{ 'Editar informações do pet' | t }}</h2>
+        <p>{{ 'Dados do tutor são gerenciados pelo próprio cliente.' | t }}</p>
       </div>
-      <button type="button" class="icon-btn" (click)="fecharModais()" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="fecharModais()" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -230,52 +230,52 @@
     <div class="modal-body">
       <div class="form-grid">
         <div class="campo">
-          <label>Nome do pet</label>
+          <label>{{ 'Nome do pet' | t }}</label>
           <input maxlength="50" type="text" appSoLetras [(ngModel)]="novoCliente.nome">
         </div>
 
         <div class="campo">
-          <label>Raça</label>
+          <label>{{ 'Raça' | t }}</label>
           <input maxlength="30" type="text" appSoLetras [(ngModel)]="novoCliente.pet">
         </div>
 
         <div class="campo">
-          <label>Idade</label>
+          <label>{{ 'Idade' | t }}</label>
           <input maxlength="15" type="text" [(ngModel)]="novoCliente.idade">
         </div>
 
         <div class="campo">
-          <label>Espécie</label>
+          <label>{{ 'Espécie' | t }}</label>
           <select [(ngModel)]="novoCliente.especie">
-            <option>Cão</option>
-            <option>Gato</option>
+            <option value="Cão">{{ 'Cão' | t }}</option>
+            <option value="Gato">{{ 'Gato' | t }}</option>
           </select>
         </div>
 
         <div class="campo">
-          <label>Tutor</label>
+          <label>{{ 'Tutor' | t }}</label>
           <input maxlength="50" type="text" [(ngModel)]="novoCliente.tutor" disabled>
         </div>
 
         <div class="campo">
-          <label>Telefone</label>
+          <label>{{ 'Telefone' | t }}</label>
           <input maxlength="15" type="text" [(ngModel)]="novoCliente.telefone" disabled>
         </div>
 
         <div class="campo span-2">
-          <label>Status</label>
+          <label>{{ 'Status' | t }}</label>
           <select [(ngModel)]="novoCliente.status">
-            <option>Ativo</option>
-            <option>Em tratamento</option>
-            <option>Inativo</option>
+            <option value="Ativo">{{ 'Ativo' | t }}</option>
+            <option value="Em tratamento">{{ 'Em tratamento' | t }}</option>
+            <option value="Inativo">{{ 'Inativo' | t }}</option>
           </select>
         </div>
       </div>
     </div>
 
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="fecharModais()">Cancelar</button>
-      <button type="button" class="btn btn-primary" (click)="salvarCliente()">Salvar</button>
+      <button type="button" class="btn btn-ghost" (click)="fecharModais()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-primary" (click)="salvarCliente()">{{ 'Salvar' | t }}</button>
     </div>
   </div>
 </div>
@@ -287,40 +287,40 @@
       <div class="pessoa">
         <ng-container *ngTemplateOutlet="iconeEspecie; context: { $implicit: especieDoPet(clienteSelecionado), foto: clienteSelecionado?.foto_url, grande: true }"></ng-container>
         <div>
-          <h2>{{ clienteSelecionado.nome }}</h2>
-          <p>{{ clienteSelecionado.pet }} · {{ clienteSelecionado.idade }}</p>
+          <h2>{{ (clienteSelecionado.nome) | t }}</h2>
+          <p>{{ (clienteSelecionado.pet) | t }} · {{ (clienteSelecionado.idade) | t }}</p>
         </div>
       </div>
-      <button type="button" class="icon-btn" (click)="fecharModais()" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="fecharModais()" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="modal-body">
       <div class="detalhes">
-        <div class="detalhe"><small>Tutor</small><strong>{{ clienteSelecionado.tutor }}</strong></div>
-        <div class="detalhe"><small>Telefone</small><strong>{{ clienteSelecionado.telefone }}</strong></div>
-        <div class="detalhe"><small>Espécie</small><strong>{{ especieDoPet(clienteSelecionado) }}</strong></div>
-        <div class="detalhe"><small>Plano</small><strong>{{ planoDe(clienteSelecionado)?.nome || (apiTemPlano ? 'Sem plano' : '—') }}</strong></div>
+        <div class="detalhe"><small>{{ 'Tutor' | t }}</small><strong>{{ (clienteSelecionado.tutor) | t }}</strong></div>
+        <div class="detalhe"><small>{{ 'Telefone' | t }}</small><strong>{{ (clienteSelecionado.telefone) | t }}</strong></div>
+        <div class="detalhe"><small>{{ 'Espécie' | t }}</small><strong>{{ (especieDoPet(clienteSelecionado)) | t }}</strong></div>
+        <div class="detalhe"><small>{{ 'Plano' | t }}</small><strong>{{ (planoDe(clienteSelecionado)?.nome || (apiTemPlano ? 'Sem plano' : '—')) | t }}</strong></div>
         <div class="detalhe">
-          <small>Status</small>
+          <small>{{ 'Status' | t }}</small>
           <span class="pill"
             [class.pill-ok]="clienteSelecionado.status === 'Ativo'"
             [class.pill-warn]="clienteSelecionado.status === 'Em tratamento'"
             [class.pill-muted]="clienteSelecionado.status === 'Inativo'">
-            <i></i>{{ clienteSelecionado.status }}
+            <i></i>{{ (clienteSelecionado.status) | t }}
           </span>
         </div>
       </div>
 
-      <h4 class="secao-titulo">Histórico clínico e sintomas</h4>
-      <blockquote class="observacao">{{ clienteSelecionado.observacoes || 'Sem observações registradas.' }}</blockquote>
-      <p class="nota">Manter cadastro do tutor atualizado e conferir status vacinal na triagem.</p>
+      <h4 class="secao-titulo">{{ 'Histórico clínico e sintomas' | t }}</h4>
+      <blockquote class="observacao">{{ (clienteSelecionado.observacoes || 'Sem observações registradas.') | t }}</blockquote>
+      <p class="nota">{{ 'Manter cadastro do tutor atualizado e conferir status vacinal na triagem.' | t }}</p>
     </div>
 
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="fecharModais()">Fechar</button>
-      <button type="button" class="btn btn-primary" (click)="abrirAgendamento(clienteSelecionado)">Agendar consulta</button>
+      <button type="button" class="btn btn-ghost" (click)="fecharModais()">{{ 'Fechar' | t }}</button>
+      <button type="button" class="btn btn-primary" (click)="abrirAgendamento(clienteSelecionado)">{{ 'Agendar consulta' | t }}</button>
     </div>
   </div>
 </div>
@@ -330,10 +330,10 @@
   <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
     <div class="modal-head">
       <div>
-        <h2>Agendar consulta</h2>
-        <p>{{ clienteSelecionado.nome }} · Tutor: {{ clienteSelecionado.tutor }}</p>
+        <h2>{{ 'Agendar consulta' | t }}</h2>
+        <p>{{ (clienteSelecionado.nome) | t }} {{ '· Tutor:' | t }} {{ (clienteSelecionado.tutor) | t }}</p>
       </div>
-      <button type="button" class="icon-btn" (click)="fecharModais()" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="fecharModais()" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -341,46 +341,46 @@
     <div class="modal-body">
       <div class="form-grid">
         <div class="campo">
-          <label>Data</label>
+          <label>{{ 'Data' | t }}</label>
           <input type="date" [(ngModel)]="novaConsulta.data" (ngModelChange)="verificarDisponibilidade()">
         </div>
 
         <div class="campo">
-          <label>Horário</label>
+          <label>{{ 'Horário' | t }}</label>
           <input type="time" [(ngModel)]="novaConsulta.horario" (ngModelChange)="verificarDisponibilidade()">
-          <small class="aviso-horario" *ngIf="horarioSemProfissional">Sem profissionais livres nesse horário.</small>
+          <small class="aviso-horario" *ngIf="horarioSemProfissional">{{ 'Sem profissionais livres nesse horário.' | t }}</small>
         </div>
 
         <div class="campo">
-          <label>Veterinário</label>
+          <label>{{ 'Veterinário' | t }}</label>
           <select [(ngModel)]="novaConsulta.veterinario">
-            <option>Dr. Ricardo Silva</option>
-            <option>Dra. Marina Costa</option>
-            <option>Plantão</option>
+            <option value="Dr. Ricardo Silva">{{ 'Dr. Ricardo Silva' | t }}</option>
+            <option value="Dra. Marina Costa">{{ 'Dra. Marina Costa' | t }}</option>
+            <option value="Plantão">{{ 'Plantão' | t }}</option>
           </select>
         </div>
 
         <div class="campo">
-          <label>Procedimento</label>
+          <label>{{ 'Procedimento' | t }}</label>
           <select [(ngModel)]="novaConsulta.procedimento" (ngModelChange)="verificarDisponibilidade()">
-            <option>Consulta de Rotina</option>
-            <option>Vacinação</option>
-            <option>Retorno</option>
-            <option>Exames</option>
-            <option>Emergência</option>
+            <option value="Consulta de Rotina">{{ 'Consulta de Rotina' | t }}</option>
+            <option value="Vacinação">{{ 'Vacinação' | t }}</option>
+            <option value="Retorno">{{ 'Retorno' | t }}</option>
+            <option value="Exames">{{ 'Exames' | t }}</option>
+            <option value="Emergência">{{ 'Emergência' | t }}</option>
           </select>
         </div>
 
         <div class="campo span-2">
-          <label>Observação</label>
-          <textarea maxlength="500" [(ngModel)]="novaConsulta.observacao" placeholder="Informe detalhes importantes..."></textarea>
+          <label>{{ 'Observação' | t }}</label>
+          <textarea maxlength="500" [(ngModel)]="novaConsulta.observacao" [placeholder]="'Informe detalhes importantes...' | t"></textarea>
         </div>
       </div>
     </div>
 
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="fecharModais()">Cancelar</button>
-      <button type="button" class="btn btn-primary" (click)="salvarAgendamento()" [disabled]="horarioSemProfissional">Confirmar agendamento</button>
+      <button type="button" class="btn btn-ghost" (click)="fecharModais()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-primary" (click)="salvarAgendamento()" [disabled]="horarioSemProfissional">{{ 'Confirmar agendamento' | t }}</button>
     </div>
   </div>
 </div>
@@ -392,19 +392,19 @@
       <div class="modal-icon">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
       </div>
-      <h2>Remover {{ clienteParaExcluir.nome }}?</h2>
-      <p>O pet será removido do diretório clínico. Essa ação não pode ser desfeita.</p>
+      <h2>{{ 'Remover' | t }} {{ (clienteParaExcluir.nome) | t }}?</h2>
+      <p>{{ 'O pet será removido do diretório clínico. Essa ação não pode ser desfeita.' | t }}</p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="cancelarExclusao()">Cancelar</button>
-      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Remover</button>
+      <button type="button" class="btn btn-ghost" (click)="cancelarExclusao()">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">{{ 'Remover' | t }}</button>
     </div>
   </div>
 </div>
 
 <!-- TOAST -->
 <div class="toast" *ngIf="toast" [class.toast-erro]="toast.tipo === 'erro'" role="status">
-  {{ toast.texto }}
+  {{ (toast.texto) | t }}
 </div>
 
 <!-- ÍCONE DA ESPÉCIE (usado na tabela e no prontuário) -->
@@ -420,4 +420,4 @@
       <svg *ngSwitchDefault class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
     </ng-container>
   </div>
-</ng-template>
+</ng-template>

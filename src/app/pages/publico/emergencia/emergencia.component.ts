@@ -1,10 +1,11 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-emergencia',
   standalone: true,
-  imports: [RouterLink],
+  imports: [TPipe, RouterLink],
   templateUrl: './emergencia.component.html',
   styleUrl: './emergencia.component.css'
 })
@@ -44,4 +45,4 @@ imgLinha24h = '';
 imgComoFunciona = '';
 imgSinaisEmergencia = '';
 
-}
+}

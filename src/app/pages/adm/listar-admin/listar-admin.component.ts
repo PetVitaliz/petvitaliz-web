@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { environment } from '../../../environments/environment';
 @Component({
   selector: 'app-listar-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [TPipe, CommonModule, FormsModule],
   templateUrl: './listar-admin.component.html',
   styleUrl: './listar-admin.component.css'
 })
@@ -16,7 +17,7 @@ export class ListarAdminComponent implements OnInit {
   filtroStatus = 'Todos';
   termoBusca = '';
   paginaAtual = 1;
-  itensPorPagina = 4;
+  itensPorPagina = 6;
 
   adminEditando: any = null;
   tituloModal = 'Editar Administrador';
@@ -252,4 +253,4 @@ export class ListarAdminComponent implements OnInit {
 
   paginaAnterior() { if (this.paginaAtual > 1) this.paginaAtual--; }
   proximaPagina() { if (this.paginaAtual < this.totalPaginas) this.paginaAtual++; }
-}
+}

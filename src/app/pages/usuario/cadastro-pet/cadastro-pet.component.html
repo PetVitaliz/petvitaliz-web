@@ -3,34 +3,34 @@
   <div class="page-inner">
 
     <div class="page-title">
-      <h1>Cadastro</h1>
-      <p>Preencha os campos abaixo para cadastrar o seu Pet:</p>
+      <h1>{{ 'Cadastro' | t }}</h1>
+      <p>{{ 'Preencha os campos abaixo para cadastrar o seu Pet:' | t }}</p>
     </div>
 
     <div class="cadastro-card">
 
       <aside class="photo-card">
-        <h2>Foto do Pet</h2>
+        <h2>{{ 'Foto do Pet' | t }}</h2>
 
         <label class="photo-upload">
           <input type="file" accept="image/*" (change)="carregarFoto($event)">
-          <img *ngIf="fotoPreview" [src]="fotoPreview" alt="Foto do pet">
+          <img *ngIf="fotoPreview" [src]="fotoPreview" [attr.alt]="'Foto do pet' | t">
           <div *ngIf="!fotoPreview" class="photo-placeholder"></div>
           <span>+</span>
         </label>
 
         <p class="photo-info">
-          Formatos aceitos: JPG, PNG. Máximo 5MB. Prefira fotos nítidas e iluminadas.
+          {{ 'Formatos aceitos: JPG, PNG. Máximo 5MB. Prefira fotos nítidas e iluminadas.' | t }}
         </p>
 
         <div class="info-box">
-          <strong>DICA VITAL</strong>
-          <small>O perfil visual ajuda na rápida identificação em emergências.</small>
+          <strong>{{ 'DICA VITAL' | t }}</strong>
+          <small>{{ 'O perfil visual ajuda na rápida identificação em emergências.' | t }}</small>
         </div>
 
         <div class="info-box">
-          <strong>PROTEÇÃO DE DADOS</strong>
-          <small>As informações cadastradas são sigilosas.</small>
+          <strong>{{ 'PROTEÇÃO DE DADOS' | t }}</strong>
+          <small>{{ 'As informações cadastradas são sigilosas.' | t }}</small>
         </div>
       </aside>
 
@@ -38,37 +38,37 @@
 
         <div class="form-header">
           <span>▣</span>
-          <h2>Informações Básicas</h2>
+          <h2>{{ 'Informações Básicas' | t }}</h2>
         </div>
 
         <div class="form-grid">
 
           <div class="field full">
-            <label>Nome do Pet</label>
-            <input maxlength="30" type="text" placeholder="Ex: Maximus Aurelius" appSoLetras [(ngModel)]="nomePet">
+            <label>{{ 'Nome do Pet' | t }}</label>
+            <input maxlength="30" type="text" [placeholder]="'Ex: Maximus Aurelius' | t" appSoLetras [(ngModel)]="nomePet">
           </div>
 
           <div class="field">
-            <label>Espécie</label>
+            <label>{{ 'Espécie' | t }}</label>
             <select [(ngModel)]="especie">
-              <option value="">Selecione</option>
-              <option value="Cachorro">Cachorro</option>
-              <option value="Gato">Gato</option>
-              <option value="Ave">Ave</option>
-              <option value="Coelho">Coelho</option>
-              <option value="Outro">Outro</option> </select>
+              <option value="">{{ 'Selecione' | t }}</option>
+              <option value="Cachorro">{{ 'Cachorro' | t }}</option>
+              <option value="Gato">{{ 'Gato' | t }}</option>
+              <option value="Ave">{{ 'Ave' | t }}</option>
+              <option value="Coelho">{{ 'Coelho' | t }}</option>
+              <option value="Outro">{{ 'Outro' | t }}</option> </select>
           </div>
 
           <div class="field" *ngIf="especie === 'Outro'">
-            <label>Qual a espécie?</label>
-            <input maxlength="40" type="text" placeholder="Ex: Porquinho da índia" appSoLetras [(ngModel)]="outraEspecie">
+            <label>{{ 'Qual a espécie?' | t }}</label>
+            <input maxlength="40" type="text" [placeholder]="'Ex: Porquinho da índia' | t" appSoLetras [(ngModel)]="outraEspecie">
           </div>
 
           <div class="field">
-            <label>Data de Nascimento</label>
+            <label>{{ 'Data de Nascimento' | t }}</label>
             <input 
               type="text" 
-              placeholder="dd/mm/yyyy" 
+              [placeholder]="'dd/mm/yyyy' | t" 
               [(ngModel)]="dataNascimento" 
               (input)="calcularIdadeAutomaticamente()"
               appDataMask 
@@ -76,27 +76,27 @@
           </div>
 
           <div class="field">
-            <label>Idade</label>
-            <input type="text" [value]="idade" disabled placeholder="Preenchido automaticamente">
+            <label>{{ 'Idade' | t }}</label>
+            <input type="text" [value]="idade" disabled [placeholder]="'Preenchido automaticamente' | t">
           </div>
 
           <div class="field">
-            <label>Sexo</label>
+            <label>{{ 'Sexo' | t }}</label>
             <div class="option-row">
               <button type="button" [class.active]="sexo === 'Masculino'" (click)="selecionarSexo('Masculino')">
-                Masculino
+                {{ 'Masculino' | t }}
               </button>
               <button type="button" [class.active]="sexo === 'Feminino'" (click)="selecionarSexo('Feminino')">
-                Feminino
+                {{ 'Feminino' | t }}
               </button>
             </div>
           </div>
 
           <div class="field">
-            <label>Peso (kg)</label>
+            <label>{{ 'Peso (kg)' | t }}</label>
             <div class="weight-field">
               <input type="text" inputmode="decimal" appSoNumeros [permitirDecimal]="true" [maxDigitos]="3" placeholder="0.0" [(ngModel)]="peso">
-              <span>KG</span>
+              <span>{{ 'KG' | t }}</span>
             </div>
           </div>
 
@@ -104,18 +104,18 @@
         
         <br>
         <p class="erro" *ngIf="erro">
-          {{ erro }}
+          {{ (erro) | t }}
         </p>
         <p class="sucesso" *ngIf="sucesso">
-          {{ sucesso }}
+          {{ (sucesso) | t }}
         </p>
 
         <div class="actions">
           <button type="button" class="btn-cancelar" routerLink="/user/listar/pet">
-            Cancelar
+            {{ 'Cancelar' | t }}
           </button>
           <button type="submit" class="btn-confirmar" [disabled]="salvando" (click)="confirmarCadastro()">
-            {{ salvando ? 'Cadastrando...' : 'Salvar' }}
+            {{ (salvando ? 'Cadastrando...' : 'Salvar') | t }}
           </button>
         </div>
 
@@ -125,4 +125,4 @@
 
   </div>
 
-</section>
+</section>

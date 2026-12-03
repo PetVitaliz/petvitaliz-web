@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective, SoNumerosDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component, OnInit, ElementRef, ViewChild, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -6,7 +7,7 @@ import { Router, RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { mensagemDeErro } from '../../../core/utils/mensagem-erro';
 import { MSG_PALAVRAO, temPalavrao } from '../../../core/utils/palavroes';
-import { Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
+import { AvisoProntuario, Prontuario, ProntuarioService } from '../../../core/services/prontuario.service';
 import { ProntuarioResumoComponent } from '../../../components/prontuario-resumo/prontuario-resumo.component';
 import { baixarProntuarioPdf } from '../../../core/utils/prontuario-pdf';
 import { formatarPreco, nomeDoPlano } from '../../../core/utils/formato-plano';
@@ -23,7 +24,7 @@ import { PagamentoPendenteComponent } from '../../../components/pagamento-penden
 @Component({
   selector: 'app-listar-cadastro-pet',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, DataMaskDirective, IconePetComponent, PlanoCheckoutComponent, PagamentoPendenteComponent, ExcluirPetComponent, SoLetrasDirective, SoNumerosDirective, ProntuarioResumoComponent],
+  imports: [TPipe, CommonModule, FormsModule, RouterModule, DataMaskDirective, IconePetComponent, PlanoCheckoutComponent, PagamentoPendenteComponent, ExcluirPetComponent, SoLetrasDirective, SoNumerosDirective, ProntuarioResumoComponent],
   templateUrl: './listar-cadastro-pet.component.html',
   styleUrl: './listar-cadastro-pet.component.css'
 })
@@ -207,9 +208,16 @@ export class ListarCadastroPetComponent implements OnInit {
     this.editarPet();
   }
 
+  /** Avisos do prontuário para o pet aberto (retorno, vacina, prontuário novo). */
+  avisosDoPet(pet: any): AvisoProntuario[] {
+    if (!pet?.id_pet) return [];
+    return this.prontuarios.avisosDoTutor([{ id_pet: Number(pet.id_pet), nome: pet.nome }]);
+  }
+
   prontuariosDoPet(pet: any): Prontuario[] {
     if (!pet) return [];
-    return this.prontuarios.listarDoPet(pet.nome, pet.id_pet ?? null).filter(p => this.prontuarios.temRegistro(p));
+    // Tutor vê só registros assinados (e consultas com ocorrência, como cancelamento)
+    return this.prontuarios.listarDoPetParaTutor(pet.id_pet ?? null);
   }
 
   baixarPdf(pet: any): void {
@@ -226,8 +234,22 @@ export class ListarCadastroPetComponent implements OnInit {
       sexo: this.sexoTexto(pet),
       idade: this.obterIdadeExtenso(pet.data_nascimento),
       peso: this.pesoTexto(pet),
-      tutor
+      raca: pet.raca || '',
+      tutor,
+      tutorCpf: this.dadosTutor('cpf'),
+      tutorEndereco: this.dadosTutor('endereco')
     }, lista);
+  }
+
+  /** Dado do tutor salvo no login, se existir (CPF e endereço vão na cópia do prontuário). */
+  private dadosTutor(campo: 'cpf' | 'endereco'): string {
+    try {
+      const u = JSON.parse(localStorage.getItem('usuarioLogado') || 'null');
+      const v = u?.[campo];
+      return typeof v === 'string' ? v : '';
+    } catch {
+      return '';
+    }
   }
 
   alternarProntuario(id: number): void {
@@ -240,10 +262,7 @@ export class ListarCadastroPetComponent implements OnInit {
   }
 
   tituloProntuario(p: Prontuario): string {
-    const ultima = p.ocorrencias?.[p.ocorrencias.length - 1];
-    if (ultima?.tipo === 'cancelada') return 'Consulta cancelada';
-    if (ultima?.tipo === 'reagendada' && !this.prontuarios.temConteudo(p)) return 'Consulta reagendada';
-    return (p.diagnostico || p.procedimentos || p.queixa || 'Atendimento').split('\n')[0];
+    return this.prontuarios.titulo(p);
   }
 
   ngOnInit(): void {

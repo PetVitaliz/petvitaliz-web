@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -15,7 +16,7 @@ type Metodo = 'cartao' | 'pix' | 'boleto';
 @Component({
   selector: 'app-gerenciar-plano',
   standalone: true,
-  imports: [CommonModule, PagamentoPendenteComponent],
+  imports: [TPipe, CommonModule, PagamentoPendenteComponent],
   templateUrl: './gerenciar-plano.component.html',
   styleUrl: './gerenciar-plano.component.css'
 })

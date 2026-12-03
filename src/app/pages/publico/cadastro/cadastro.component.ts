@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { SoLetrasDirective } from '../../../core/directives/filtro-campo.directive';
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -10,7 +11,7 @@ import { DataMaskDirective } from './data-mask.directive';
 @Component({
   selector: 'app-cadastro',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective],
+  imports: [TPipe, CommonModule, FormsModule, RouterLink, DataMaskDirective, SoLetrasDirective],
   templateUrl: './cadastro.component.html',
   styleUrl: './cadastro.component.css'
 })
@@ -212,4 +213,4 @@ export class CadastroComponent {
       }
     });
   }
-}
+}

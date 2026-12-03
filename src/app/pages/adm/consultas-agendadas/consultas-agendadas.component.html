@@ -1,17 +1,16 @@
 <section class="page-container">
 
   <div class="breadcrumb">
-    <span>ADMIN</span>
+    <span>{{ 'ADMIN' | t }}</span>
     <small>›</small>
-    <small>CONSULTAS</small>
+    <small>{{ 'CONSULTAS' | t }}</small>
   </div>
 
   <div class="page-header">
     <div>
-      <h1>Consultas Agendadas</h1>
+      <h1>{{ 'Consultas Agendadas' | t }}</h1>
       <p>
-        Gerencie o fluxo de atendimento da clínica, acompanhe status e facilite
-        o agendamento de retorno dos pacientes.
+        {{ 'Gerencie o fluxo de atendimento da clínica, acompanhe status e facilite o agendamento de retorno dos pacientes.' | t }}
       </p>
     </div>
 
@@ -26,8 +25,8 @@
           </svg>
         </div>
         <div>
-          <span>HOJE</span>
-          <strong>{{ totalHoje }}</strong>
+          <span>{{ 'HOJE' | t }}</span>
+          <strong>{{ (totalHoje) | t }}</strong>
         </div>
       </div>
 
@@ -39,8 +38,8 @@
           </svg>
         </div>
         <div>
-          <span>PENDENTES</span>
-          <strong>{{ totalPendentes }}</strong>
+          <span>{{ 'PENDENTES' | t }}</span>
+          <strong>{{ (totalPendentes) | t }}</strong>
         </div>
       </div>
     </div>
@@ -51,16 +50,16 @@
     <div class="filters">
 
       <div class="filter-pet">
-        <label>FILTRAR POR PET</label>
+        <label>{{ 'FILTRAR POR PET' | t }}</label>
         <input maxlength="60"
           type="text"
-          placeholder="Nome do pet ou ID..."
+          [placeholder]="'Nome do pet ou ID...' | t"
           [(ngModel)]="filtroPet"
           (ngModelChange)="aplicarFiltros()">
       </div>
 
       <div class="filter-small">
-        <label>DATA</label>
+        <label>{{ 'DATA' | t }}</label>
         <input
           type="date"
           [(ngModel)]="filtroData"
@@ -68,21 +67,21 @@
       </div>
 
       <div class="filter-small">
-        <label>STATUS</label>
+        <label>{{ 'STATUS' | t }}</label>
         <select [(ngModel)]="filtroStatus" (change)="aplicarFiltros()">
-          <option value="Todos">Todos os Status</option>
-          <option value="Confirmado">Confirmado</option>
-          <option value="Pendente">Pendente</option>
-          <option value="Cancelado">Cancelado</option>
+          <option value="Todos">{{ 'Todos os Status' | t }}</option>
+          <option value="Confirmado">{{ 'Confirmado' | t }}</option>
+          <option value="Pendente">{{ 'Pendente' | t }}</option>
+          <option value="Cancelado">{{ 'Cancelado' | t }}</option>
         </select>
       </div>
 
       <button class="btn-filtrar" type="button" (click)="aplicarFiltros()">
-        Aplicar Filtros
+        {{ 'Aplicar Filtros' | t }}
       </button>
 
       <button class="btn-limpar" type="button" (click)="limparFiltros()">
-        Limpar
+        {{ 'Limpar' | t }}
       </button>
 
     </div>
@@ -92,29 +91,29 @@
       <div class="consulta-card" *ngFor="let consulta of consultasPaginadas">
 
         <div class="horario">
-          <strong>{{ consulta.horario }}</strong>
-          <span>{{ consulta.periodo }}</span>
+          <strong>{{ (consulta.horario) | t }}</strong>
+          <span>{{ (consulta.periodo) | t }}</span>
         </div>
 
         <div class="pet-area">
           <div class="pet-avatar">
-            {{ consulta.pet.charAt(0) }}
+            {{ (consulta.pet.charAt(0)) | t }}
           </div>
 
           <div>
-            <strong>{{ consulta.pet }}</strong>
-            <span>IDADE: {{ consulta.idade }}</span>
+            <strong>{{ (consulta.pet) | t }}</strong>
+            <span>{{ 'IDADE:' | t }} {{ (consulta.idade) | t }}</span>
           </div>
         </div>
 
         <div class="info">
-          <span>TUTOR</span>
-          <strong>{{ consulta.tutor }}</strong>
+          <span>{{ 'TUTOR' | t }}</span>
+          <strong>{{ (consulta.tutor) | t }}</strong>
         </div>
 
         <div class="info">
-          <span>MOTIVO</span>
-          <strong>{{ consulta.motivo }}</strong>
+          <span>{{ 'MOTIVO' | t }}</span>
+          <strong>{{ (consulta.motivo) | t }}</strong>
         </div>
 
         <div>
@@ -122,40 +121,40 @@
             class="status"
             [class.pendente]="consulta.status === 'Pendente'"
             [class.cancelado]="consulta.status === 'Cancelado'">
-            {{ consulta.status }}
+            {{ (consulta.status) | t }}
           </span>
         </div>
 
         <div class="acoes">
 
-          <button type="button" class="btn-ver" title="Detalhes" (click)="abrirDetalhes(consulta)">
+          <button type="button" class="btn-ver" [attr.title]="'Detalhes' | t" (click)="abrirDetalhes(consulta)">
             <svg viewBox="0 0 24 24">
               <path d="M1 12S5 5 12 5s11 7 11 7-4 7-11 7S1 12 1 12Z"></path>
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
           </button>
 
-          <button type="button" class="btn-confirmar" title="Confirmar" (click)="confirmarConsulta(consulta)">
+          <button type="button" class="btn-confirmar" [attr.title]="'Confirmar' | t" (click)="confirmarConsulta(consulta)">
             <svg viewBox="0 0 24 24">
               <path d="M20 6L9 17L4 12"></path>
             </svg>
           </button>
 
-          <button type="button" class="btn-editar" title="Reagendar" (click)="reagendarConsulta(consulta)">
+          <button type="button" class="btn-editar" [attr.title]="'Reagendar' | t" (click)="reagendarConsulta(consulta)">
             <svg viewBox="0 0 24 24">
               <path d="M12 20H21"></path>
               <path d="M16.5 3.5A2.12 2.12 0 0 1 19.5 6.5L7 19L3 20L4 16L16.5 3.5Z"></path>
             </svg>
           </button>
 
-          <button type="button" class="btn-cancelar-consulta" title="Cancelar" (click)="cancelarConsulta(consulta.id)">
+          <button type="button" class="btn-cancelar-consulta" [attr.title]="'Cancelar' | t" (click)="cancelarConsulta(consulta.id)">
             <svg viewBox="0 0 24 24">
               <path d="M18 6L6 18"></path>
               <path d="M6 6L18 18"></path>
             </svg>
           </button>
 
-          <button type="button" class="btn-excluir" title="Excluir" (click)="excluirConsulta(consulta.id)">
+          <button type="button" class="btn-excluir" [attr.title]="'Excluir' | t" (click)="excluirConsulta(consulta.id)">
             <svg viewBox="0 0 24 24">
               <path d="M3 6H21"></path>
               <path d="M8 6V4H16V6"></path>
@@ -170,14 +169,14 @@
       </div>
 
       <div class="empty" *ngIf="consultasPaginadas.length === 0">
-        Nenhuma consulta encontrada.
+        {{ 'Nenhuma consulta encontrada.' | t }}
       </div>
 
     </div>
 
     <div class="footer-lista">
       <span>
-        Mostrando {{ consultasFiltradas.length }} de {{ consultas.length }} consultas para hoje
+        {{ 'Mostrando' | t }} {{ (consultasFiltradas.length) | t }} de {{ (consultas.length) | t }} {{ 'consultas para hoje' | t }}
       </span>
 
       <div class="pagination" *ngIf="totalPaginas > 1">
@@ -186,7 +185,7 @@
         </button>
 
         <button type="button" class="active">
-          {{ paginaAtual }}
+          {{ (paginaAtual) | t }}
         </button>
 
         <button type="button" (click)="proximaPagina()" [disabled]="paginaAtual === totalPaginas">
@@ -201,61 +200,61 @@
 
     <div class="modal">
 
-      <h2>Detalhes da Consulta</h2>
+      <h2>{{ 'Detalhes da Consulta' | t }}</h2>
 
       <div class="modal-grid">
 
         <label>
-          Pet
+          {{ 'Pet' | t }}
           <input maxlength="30" type="text" appSoLetras [(ngModel)]="consultaSelecionada.pet">
         </label>
 
         <label>
-          Idade
+          {{ 'Idade' | t }}
           <input maxlength="15" type="text" [(ngModel)]="consultaSelecionada.idade">
         </label>
 
         <label>
-          Tutor
+          {{ 'Tutor' | t }}
           <input maxlength="50" type="text" appSoLetras [(ngModel)]="consultaSelecionada.tutor">
         </label>
 
         <label>
-          Horário
+          {{ 'Horário' | t }}
           <input type="time" [(ngModel)]="consultaSelecionada.horario">
         </label>
 
         <label>
-          Período
+          {{ 'Período' | t }}
           <select [(ngModel)]="consultaSelecionada.periodo">
-            <option value="AM">AM</option>
-            <option value="PM">PM</option>
+            <option value="AM">{{ 'AM' | t }}</option>
+            <option value="PM">{{ 'PM' | t }}</option>
           </select>
         </label>
 
         <label>
-          Status
+          {{ 'Status' | t }}
           <select [(ngModel)]="consultaSelecionada.status">
-            <option value="Confirmado">Confirmado</option>
-            <option value="Pendente">Pendente</option>
-            <option value="Cancelado">Cancelado</option>
+            <option value="Confirmado">{{ 'Confirmado' | t }}</option>
+            <option value="Pendente">{{ 'Pendente' | t }}</option>
+            <option value="Cancelado">{{ 'Cancelado' | t }}</option>
           </select>
         </label>
 
       </div>
 
       <label class="full">
-        Motivo
+        {{ 'Motivo' | t }}
         <textarea maxlength="500" [(ngModel)]="consultaSelecionada.motivo"></textarea>
       </label>
 
       <div class="modal-actions">
         <button type="button" class="btn-cancelar" (click)="fecharModal()">
-          Fechar
+          {{ 'Fechar' | t }}
         </button>
 
         <button type="button" class="btn-salvar" (click)="salvarAlteracoes()">
-          Salvar Alterações
+          {{ 'Salvar Alterações' | t }}
         </button>
       </div>
 
@@ -263,4 +262,4 @@
 
   </div>
 
-</section>
+</section>

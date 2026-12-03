@@ -1,27 +1,24 @@
 <main class="adocao-page">
   <section class="adocao-hero">
     <div class="adocao-content">
-      <span class="adocao-badge">Seu amigo espera por você</span>
+      <span class="adocao-badge">{{ 'Seu amigo espera por você' | t }}</span>
 
       <h1>
-        Encontre seu novo
-        melhor amigo na<br />
-        Petvitaliz
+        {{ 'Encontre seu novo melhor amigo na' | t }}<br />
+        {{ 'Petvitaliz' | t }}
       </h1>
 
       <p>
-        Adotar é um ato de amor que transforma vidas. Na PetVitaliz,
-        conectamos animais resgatados a lares cheios de carinho e
-        responsabilidade.
+        {{ 'Adotar é um ato de amor que transforma vidas. Na PetVitaliz, conectamos animais resgatados a lares cheios de carinho e responsabilidade.' | t }}
       </p>
 
       <a (click)="irParaHome()" class="adocao-button">
-        Venha nos visitar
+        {{ 'Venha nos visitar' | t }}
       </a>
     </div>
 
     <div class="adocao-image-area">
-      <img class="adocao-pets" [src]="imgPetsAdocao" alt="Cachorro e gato" />
+      <img class="adocao-pets" [src]="imgPetsAdocao" [attr.alt]="'Cachorro e gato' | t" />
     </div>
   </section>
 
@@ -36,15 +33,15 @@
             <img [src]="petsAdocao[petSelecionado].imagemMini1" [alt]="petsAdocao[petSelecionado].nome" />
 
             <p>
-              {{ petsAdocao[petSelecionado].destaque }}
+              {{ (petsAdocao[petSelecionado].destaque) | t }}
             </p>
           </div>
         </div>
 
         <div class="adocao-thumbs">
-          <img [src]="petsAdocao[petSelecionado].imagemMini1" alt="Foto pet 1" />
-          <img [src]="petsAdocao[petSelecionado].imagemMini2" alt="Foto pet 2" />
-          <img [src]="petsAdocao[petSelecionado].imagemMini3" alt="Foto pet 3" />
+          <img [src]="petsAdocao[petSelecionado].imagemMini1" [attr.alt]="'Foto pet 1' | t" />
+          <img [src]="petsAdocao[petSelecionado].imagemMini2" [attr.alt]="'Foto pet 2' | t" />
+          <img [src]="petsAdocao[petSelecionado].imagemMini3" [attr.alt]="'Foto pet 3' | t" />
         </div>
       </div>
 
@@ -54,29 +51,29 @@
           <button type="button" (click)="proximoPet()">→</button>
         </div>
 
-        <h2>{{ petsAdocao[petSelecionado].titulo }}</h2>
+        <h2>{{ (petsAdocao[petSelecionado].titulo) | t }}</h2>
 
         <p class="adocao-profile-description">
-          {{ petsAdocao[petSelecionado].descricao }}
+          {{ (petsAdocao[petSelecionado].descricao) | t }}
         </p>
 
         <div class="adocao-profile-tags">
           @for (tag of petsAdocao[petSelecionado].tags; track tag) {
-          <span>{{ tag }}</span>
+          <span>{{ (tag) | t }}</span>
           }
         </div>
 
         <div class="adocao-profile-buttons">
           <a (click)="irParaContato()">
-            Adote {{ petsAdocao[petSelecionado].nome }} Hoje
+            {{ 'Adote' | t }} {{ (petsAdocao[petSelecionado].nome) | t }} {{ 'Hoje' | t }}
           </a>
 
           <a (click)="irParaContato()">
-            Processo de Adoção
+            {{ 'Processo de Adoção' | t }}
           </a>
         </div>
       </div>
     </div>
   </section>
 
-</main>
+</main>

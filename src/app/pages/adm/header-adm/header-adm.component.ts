@@ -1,3 +1,4 @@
+import { TPipe } from '../../../core/i18n/t.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
@@ -14,7 +15,7 @@ interface ItemMenu {
 @Component({
   selector: 'app-header-adm',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [TPipe, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './header-adm.component.html',
   styleUrl: './header-adm.component.css'
 })
@@ -86,4 +87,4 @@ export class HeaderAdmComponent implements OnInit {
     localStorage.removeItem('usuarioLogado');
     this.router.navigate(['/login']);
   }
-}
+}

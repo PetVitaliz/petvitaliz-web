@@ -3,7 +3,7 @@
   <img
     class="emergencia-pata"
     [src]="imgPataEmergencia"
-    alt="Pata decorativa"
+    [attr.alt]="'Pata decorativa' | t"
   />
 
   <div class="emergencia-container">
@@ -11,17 +11,14 @@
     <div class="emergencia-content">
 
       <h1>
-        Sempre pronto,<br>
-        ajuda de<br>
-        emergência a<br>
-        qualquer hora
+        {{ 'Sempre pronto,' | t }}<br>
+        {{ 'ajuda de' | t }}<br>
+        {{ 'emergência a' | t }}<br>
+        {{ 'qualquer hora' | t }}
       </h1>
 
       <p>
-        Serviços de emergência confiáveis 24/7 garantindo
-        cuidados imediatos, atenção especializada e apoio
-        compassivo para seus amados pets em momentos
-        críticos
+        {{ 'Serviços de emergência confiáveis 24/7 garantindo cuidados imediatos, atenção especializada e apoio compassivo para seus amados pets em momentos críticos' | t }}
       </p>
 
       <div class="emergencia-buttons">
@@ -30,14 +27,14 @@
           class="btn-emergencia"
           routerLink="/contato"
         >
-          Marcar consulta
+          {{ 'Marcar consulta' | t }}
         </button>
 
         <button
           class="btn-emergencia"
           routerLink="/cadastro"
         >
-          Começar
+          {{ 'Começar' | t }}
         </button>
 
       </div>
@@ -49,7 +46,7 @@
       <img
         class="emergencia-image"
         [src]="imgVeterinaria"
-        alt="Veterinária"
+        [attr.alt]="'Veterinária' | t"
       />
 
     </div>
@@ -66,7 +63,7 @@
 
       <img
         [src]="imgEmergenciaInfo"
-        alt="Emergência veterinária"
+        [attr.alt]="'Emergência veterinária' | t"
       />
 
     </div>
@@ -74,8 +71,7 @@
     <div class="emergencia-cuidados-content">
 
       <h2>
-        Não se preocupe mais se o seu
-        pet precisar de ajuda urgente.
+        {{ 'Não se preocupe mais se o seu pet precisar de ajuda urgente.' | t }}
       </h2>
 
       <div class="emergencia-cuidados-grid">
@@ -87,15 +83,15 @@
             <img
               class="emergencia-card-number"
               [src]="card.numero"
-              alt="Número do passo"
+              [attr.alt]="'Número do passo' | t"
             />
 
             <h3>
-              {{ card.titulo }}
+              {{ (card.titulo) | t }}
             </h3>
 
             <p>
-              {{ card.descricao }}
+              {{ (card.descricao) | t }}
             </p>
 
           </div>
@@ -112,78 +108,75 @@
 
 <section class="emergencia-final-section">
   <h2>
-    Cuidados rápidos, confiáveis e compassivos quando seu<br />
-    animal de estimação mais precisa
+    {{ 'Cuidados rápidos, confiáveis e compassivos quando seu' | t }}<br />
+    {{ 'animal de estimação mais precisa' | t }}
   </h2>
 
   <div class="emergencia-final-grid">
-    <img class="emergencia-final-img" [src]="imgLinha24h" alt="Linha de emergência 24h" />
+    <img class="emergencia-final-img" [src]="imgLinha24h" [attr.alt]="'Linha de emergência 24h' | t" />
 
     <div class="emergencia-final-text">
-      <h3>Linha de emergência 24/7</h3>
+      <h3>{{ 'Linha de emergência 24/7' | t }}</h3>
 
       <p>
-        Fornecendo cuidados de emergência rápidos, confiáveis e compassivos
-        para seus amados animais de estimação em momentos críticos
+        {{ 'Fornecendo cuidados de emergência rápidos, confiáveis e compassivos para seus amados animais de estimação em momentos críticos' | t }}
       </p>
 
-      <span>◎ 60 min/sessão</span>
+      <span>{{ '◎ 60 min/sessão' | t }}</span>
 
-      <h4>O que você vai ganhar?</h4>
+      <h4>{{ 'O que você vai ganhar?' | t }}</h4>
 
       <ul>
-        <li>Suporte 24 horas</li>
-        <li>Equipe veterinária especializada</li>
-        <li>Serviços sob demanda</li>
+        <li>{{ 'Suporte 24 horas' | t }}</li>
+        <li>{{ 'Equipe veterinária especializada' | t }}</li>
+        <li>{{ 'Serviços sob demanda' | t }}</li>
       </ul>
 
-      <a routerLink="/contato">Agendar uma visita</a>
+      <a routerLink="/contato">{{ 'Agendar uma visita' | t }}</a>
     </div>
 
     <div class="emergencia-final-text">
-      <h3>Como funciona</h3>
+      <h3>{{ 'Como funciona' | t }}</h3>
 
       <p>
-        Nosso serviço de emergência 24/7 é simples, ágil e eficiente.
-        Veja como você pode obter ajuda imediata para o seu pet:
+        {{ 'Nosso serviço de emergência 24/7 é simples, ágil e eficiente. Veja como você pode obter ajuda imediata para o seu pet:' | t }}
       </p>
 
-      <span>◎ 60 min/sessão</span>
+      <span>{{ '◎ 60 min/sessão' | t }}</span>
 
-      <h4>O que esperar do atendimento?</h4>
+      <h4>{{ 'O que esperar do atendimento?' | t }}</h4>
 
       <ul>
-        <li>Agende ou ligue diretamente</li>
-        <li>Conecte-se com um especialista</li>
-        <li>Receba orientação ou encaminhamento</li>
+        <li>{{ 'Agende ou ligue diretamente' | t }}</li>
+        <li>{{ 'Conecte-se com um especialista' | t }}</li>
+        <li>{{ 'Receba orientação ou encaminhamento' | t }}</li>
       </ul>
 
-      <a routerLink="/contato">Agendar uma visita</a>
+      <a routerLink="/contato">{{ 'Agendar uma visita' | t }}</a>
     </div>
 
-    <img class="emergencia-final-img" [src]="imgComoFunciona" alt="Atendimento online" />
+    <img class="emergencia-final-img" [src]="imgComoFunciona" [attr.alt]="'Atendimento online' | t" />
 
-    <img class="emergencia-final-img" [src]="imgSinaisEmergencia" alt="Sinais de emergência" />
+    <img class="emergencia-final-img" [src]="imgSinaisEmergencia" [attr.alt]="'Sinais de emergência' | t" />
 
     <div class="emergencia-final-text">
-      <h3>Quando acionar a linha de emergência?</h3>
+      <h3>{{ 'Quando acionar a linha de emergência?' | t }}</h3>
 
       <p>
-        Nem sempre é fácil saber quando seu pet precisa de atendimento imediato.
-        Aqui estão alguns sinais de alerta que indicam uma emergência:
+        {{ 'Nem sempre é fácil saber quando seu pet precisa de atendimento imediato. Aqui estão alguns sinais de alerta que indicam uma emergência:' | t }}
       </p>
 
-      <span>◎ 60 min/sessão</span>
+      <span>{{ '◎ 60 min/sessão' | t }}</span>
 
-      <h4>Quais os sinais?</h4>
+      <h4>{{ 'Quais os sinais?' | t }}</h4>
 
       <ul>
-        <li>Sangramento excessivo</li>
-        <li>Dificuldade para respirar</li>
-        <li>Letargia extrema</li>
+        <li>{{ 'Sangramento excessivo' | t }}</li>
+        <li>{{ 'Dificuldade para respirar' | t }}</li>
+        <li>{{ 'Letargia extrema' | t }}</li>
       </ul>
 
-      <a routerLink="/contato">Agendar uma visita</a>
+      <a routerLink="/contato">{{ 'Agendar uma visita' | t }}</a>
     </div>
   </div>
-</section>
+</section>

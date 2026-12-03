@@ -7,19 +7,19 @@
         <svg class="ico" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
       </div>
       <div>
-        <h1>Olá, {{ saudacaoNome }}</h1>
-        <p class="data-atual">{{ dataFormatada }}</p>
+        <h1>{{ 'Olá,' | t }} {{ (saudacaoNome) | t }}</h1>
+        <p class="data-atual">{{ (dataFormatada) | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" (click)="carregarDadosHome()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-        Atualizar
+        {{ 'Atualizar' | t }}
       </button>
       <button type="button" class="btn btn-primary" (click)="abrirConfirmacaoPonto()">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Bater ponto
+        {{ 'Bater ponto' | t }}
       </button>
     </div>
   </header>
@@ -31,10 +31,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Consultas hoje</span>
-        <small>{{ finalizadas }} finalizadas</small>
+        <span>{{ 'Consultas hoje' | t }}</span>
+        <small>{{ (finalizadas) | t }} finalizadas</small>
       </div>
-      <strong>{{ carregando ? '–' : totalHoje }}</strong>
+      <strong>{{ (carregando ? '–' : totalHoje) | t }}</strong>
     </button>
 
     <button type="button" class="kpi" [class.ativo]="filtroSelecionado === 'EM ESPERA'" (click)="aplicarFiltro('EM ESPERA')">
@@ -42,10 +42,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Em espera</span>
-        <small>aguardando triagem</small>
+        <span>{{ 'Em espera' | t }}</span>
+        <small>{{ 'aguardando triagem' | t }}</small>
       </div>
-      <strong>{{ carregando ? '–' : laudosPendentes }}</strong>
+      <strong>{{ (carregando ? '–' : laudosPendentes) | t }}</strong>
     </button>
 
     <button type="button" class="kpi" [class.ativo]="filtroSelecionado === 'EM ATENDIMENTO'" (click)="aplicarFiltro('EM ATENDIMENTO')">
@@ -53,10 +53,10 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Em atendimento</span>
-        <small>no consultório agora</small>
+        <span>{{ 'Em atendimento' | t }}</span>
+        <small>{{ 'no consultório agora' | t }}</small>
       </div>
-      <strong>{{ carregando ? '–' : emAtendimento }}</strong>
+      <strong>{{ (carregando ? '–' : emAtendimento) | t }}</strong>
     </button>
 
     <div class="kpi" [class.kpi-alerta]="!carregando && cargaDisponivel <= 0">
@@ -64,10 +64,10 @@
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </span>
       <div class="kpi-texto">
-        <span>Carga disponível</span>
-        <small>atendimentos restantes</small>
+        <span>{{ 'Carga disponível' | t }}</span>
+        <small>{{ 'atendimentos restantes' | t }}</small>
       </div>
-      <strong>{{ carregando ? '–' : cargaDisponivel }}</strong>
+      <strong>{{ (carregando ? '–' : cargaDisponivel) | t }}</strong>
     </div>
   </section>
 
@@ -78,33 +78,33 @@
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3>Agenda do dia</h3>
-          <p>{{ especialidade || 'Colaborador' }} · {{ dataAtual }}</p>
+          <h3>{{ 'Agenda do dia' | t }}</h3>
+          <p>{{ (especialidade || 'Colaborador') | t }} · {{ (dataAtual) | t }}</p>
         </div>
         <a routerLink="/funcionario/consultas" class="link-action">
-          Agenda completa
+          {{ 'Agenda completa' | t }}
           <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </div>
 
       <div class="chips filtros">
         <button type="button" class="chip" [class.ativo]="filtroSelecionado === 'Todos'" (click)="aplicarFiltro('Todos')">
-          Todas <span class="chip-count">{{ contarStatus('Todos') }}</span>
+          {{ 'Todas' | t }} <span class="chip-count">{{ (contarStatus('Todos')) | t }}</span>
         </button>
         <button type="button" class="chip" [class.ativo]="filtroSelecionado === 'EM ESPERA'" (click)="aplicarFiltro('EM ESPERA')">
-          Em espera <span class="chip-count">{{ contarStatus('EM ESPERA') }}</span>
+          {{ 'Em espera' | t }} <span class="chip-count">{{ (contarStatus('EM ESPERA')) | t }}</span>
         </button>
         <button type="button" class="chip" [class.ativo]="filtroSelecionado === 'EM ATENDIMENTO'" (click)="aplicarFiltro('EM ATENDIMENTO')">
-          Em atendimento <span class="chip-count">{{ contarStatus('EM ATENDIMENTO') }}</span>
+          {{ 'Em atendimento' | t }} <span class="chip-count">{{ (contarStatus('EM ATENDIMENTO')) | t }}</span>
         </button>
         <button type="button" class="chip" [class.ativo]="filtroSelecionado === 'FINALIZADO'" (click)="aplicarFiltro('FINALIZADO')">
-          Finalizadas <span class="chip-count">{{ contarStatus('FINALIZADO') }}</span>
+          {{ 'Finalizadas' | t }} <span class="chip-count">{{ (contarStatus('FINALIZADO')) | t }}</span>
         </button>
       </div>
 
       <div class="carregando" *ngIf="carregando">
         <div class="loader"></div>
-        <span>Sincronizando sua agenda...</span>
+        <span>{{ 'Sincronizando sua agenda...' | t }}</span>
       </div>
 
       <ng-container *ngIf="!carregando">
@@ -112,40 +112,40 @@
           <li *ngFor="let consulta of consultasHomePaginadas"
               [class.selecionada]="consultaSelecionada === consulta"
               (click)="selecionarConsulta(consulta)">
-            <span class="hora">{{ consulta.horario }}</span>
+            <span class="hora">{{ (consulta.horario) | t }}</span>
 
             <span class="avatar avatar-pet"><img *ngIf="consulta?.foto" class="foto-pet" [src]="consulta?.foto" alt="" loading="lazy"><ng-container *ngIf="!consulta?.foto">{{ inicialPet(consulta) }}</ng-container></span>
 
             <div class="lista-info">
-              <strong>{{ consulta.pet }}</strong>
-              <span>{{ consulta.motivo }} · Tutor: {{ consulta.tutor }}</span>
+              <strong>{{ (consulta.pet) | t }}</strong>
+              <span>{{ (consulta.motivo) | t }} {{ '· Tutor:' | t }} {{ (consulta.tutor) | t }}</span>
             </div>
 
-            <span class="pill" [ngClass]="pillClasse(consulta.status)"><i></i>{{ consulta.status | titlecase }}</span>
+            <span class="pill" [ngClass]="pillClasse(consulta.status)"><i></i>{{ (consulta.status | titlecase) | t }}</span>
 
             <div class="acoes-linha">
               <button type="button" class="btn btn-ghost btn-sm"
                 (click)="selecionarConsulta(consulta); abrirProntuario(); $event.stopPropagation()">
-                Prontuário
+                {{ 'Prontuário' | t }}
               </button>
               <button type="button" class="btn btn-primary btn-sm" *ngIf="consulta.status === 'EM ESPERA'"
                 (click)="selecionarConsulta(consulta); iniciarConsulta(); $event.stopPropagation()">
-                Iniciar
+                {{ 'Iniciar' | t }}
               </button>
             </div>
           </li>
         </ul>
 
         <a class="ver-mais" routerLink="/funcionario/consultas" *ngIf="consultasFiltradas.length > consultasHomePaginadas.length">
-          + {{ consultasFiltradas.length - consultasHomePaginadas.length }} consultas na agenda completa
+          + {{ (consultasFiltradas.length - consultasHomePaginadas.length) | t }} {{ 'consultas na agenda completa' | t }}
         </a>
 
         <div class="vazio" *ngIf="consultasFiltradas.length === 0">
           <svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-          <span *ngIf="filtroSelecionado === 'Todos'">Nenhuma consulta agendada para hoje.</span>
+          <span *ngIf="filtroSelecionado === 'Todos'">{{ 'Nenhuma consulta agendada para hoje.' | t }}</span>
           <span *ngIf="filtroSelecionado !== 'Todos'">
-            Nenhuma consulta neste filtro.
-            <button type="button" class="link-action" (click)="aplicarFiltro('Todos')">Ver todas</button>
+            {{ 'Nenhuma consulta neste filtro.' | t }}
+            <button type="button" class="link-action" (click)="aplicarFiltro('Todos')">{{ 'Ver todas' | t }}</button>
           </span>
         </div>
       </ng-container>
@@ -157,28 +157,28 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Próximo atendimento</h3>
-            <p>Quem você atende a seguir</p>
+            <h3>{{ 'Próximo atendimento' | t }}</h3>
+            <p>{{ 'Quem você atende a seguir' | t }}</p>
           </div>
         </div>
 
         <div class="proximo" *ngIf="proximaConsulta as prox; else semProximo">
           <span class="avatar avatar-lg"><img *ngIf="prox?.foto" class="foto-pet" [src]="prox?.foto" alt="" loading="lazy"><ng-container *ngIf="!prox?.foto">{{ inicialPet(prox) }}</ng-container></span>
           <div class="proximo-info">
-            <strong>{{ prox.pet }}</strong>
-            <span>{{ prox.horario }} · {{ prox.motivo }}</span>
-            <span>Tutor: {{ prox.tutor }}</span>
+            <strong>{{ (prox.pet) | t }}</strong>
+            <span>{{ (prox.horario) | t }} · {{ (prox.motivo) | t }}</span>
+            <span>{{ 'Tutor:' | t }} {{ (prox.tutor) | t }}</span>
           </div>
         </div>
         <div class="proximo-acoes" *ngIf="proximaConsulta">
-          <button type="button" class="btn btn-ghost btn-sm" (click)="selecionarConsulta(proximaConsulta!); abrirProntuario()">Ver prontuário</button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="selecionarConsulta(proximaConsulta!); abrirProntuario()">{{ 'Ver prontuário' | t }}</button>
           <button type="button" class="btn btn-primary btn-sm" *ngIf="proximaConsulta?.status === 'EM ESPERA'"
-            (click)="selecionarConsulta(proximaConsulta!); iniciarConsulta()">Iniciar atendimento</button>
+            (click)="selecionarConsulta(proximaConsulta!); iniciarConsulta()">{{ 'Iniciar atendimento' | t }}</button>
         </div>
         <ng-template #semProximo>
           <div class="vazio">
             <svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
-            Nada pendente por agora.
+            {{ 'Nada pendente por agora.' | t }}
           </div>
         </ng-template>
       </article>
@@ -186,28 +186,28 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Acesso rápido</h3>
+            <h3>{{ 'Acesso rápido' | t }}</h3>
           </div>
         </div>
         <nav class="atalhos">
           <a routerLink="/funcionario/consultas">
             <span class="kpi-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
-            <div><strong>Minha agenda</strong><small>Todas as suas consultas</small></div>
+            <div><strong>{{ 'Minha agenda' | t }}</strong><small>{{ 'Todas as suas consultas' | t }}</small></div>
             <svg class="ico seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
           </a>
           <a routerLink="/funcionario/clientes">
             <span class="kpi-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <div><strong>Tutores</strong><small>Dados, pets e histórico</small></div>
+            <div><strong>{{ 'Tutores' | t }}</strong><small>{{ 'Dados, pets e histórico' | t }}</small></div>
             <svg class="ico seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
           </a>
           <a routerLink="/funcionario/clientes" [queryParams]="{ aba: 'pets' }">
             <span class="kpi-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
-            <div><strong>Pets</strong><small>Fichas dos pacientes</small></div>
+            <div><strong>{{ 'Pets' | t }}</strong><small>{{ 'Fichas dos pacientes' | t }}</small></div>
             <svg class="ico seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
           </a>
           <a routerLink="/funcionario/perfil">
             <span class="kpi-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-            <div><strong>Meu perfil</strong><small>Dados e senha</small></div>
+            <div><strong>{{ 'Meu perfil' | t }}</strong><small>{{ 'Dados e senha' | t }}</small></div>
             <svg class="ico seta" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
           </a>
         </nav>
@@ -223,11 +223,11 @@
         <div class="pessoa" *ngIf="consultaSelecionada">
           <span class="avatar"><img *ngIf="consultaSelecionada?.foto" class="foto-pet" [src]="consultaSelecionada?.foto" alt="" loading="lazy"><ng-container *ngIf="!consultaSelecionada?.foto">{{ inicialPet(consultaSelecionada) }}</ng-container></span>
           <div>
-            <h2>Ficha de atendimento</h2>
-            <p>{{ consultaSelecionada.pet }} · {{ consultaSelecionada.horario }}</p>
+            <h2>{{ 'Ficha de atendimento' | t }}</h2>
+            <p>{{ (consultaSelecionada.pet) | t }} · {{ (consultaSelecionada.horario) | t }}</p>
           </div>
         </div>
-        <button type="button" class="icon-btn" aria-label="Fechar" (click)="fecharProntuario()">
+        <button type="button" class="icon-btn" [attr.aria-label]="'Fechar' | t" (click)="fecharProntuario()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -235,35 +235,35 @@
       <div class="modal-body" *ngIf="consultaSelecionada">
         <div class="detalhes">
           <div class="detalhe">
-            <small>Paciente</small>
-            <strong>{{ consultaSelecionada.pet }}</strong>
+            <small>{{ 'Paciente' | t }}</small>
+            <strong>{{ (consultaSelecionada.pet) | t }}</strong>
           </div>
           <div class="detalhe">
-            <small>Status</small>
-            <strong><span class="pill" [ngClass]="pillClasse(consultaSelecionada.status)"><i></i>{{ consultaSelecionada.status | titlecase }}</span></strong>
+            <small>{{ 'Status' | t }}</small>
+            <strong><span class="pill" [ngClass]="pillClasse(consultaSelecionada.status)"><i></i>{{ (consultaSelecionada.status | titlecase) | t }}</span></strong>
           </div>
           <div class="detalhe">
-            <small>Tutor</small>
-            <strong>{{ consultaSelecionada.tutor }}</strong>
+            <small>{{ 'Tutor' | t }}</small>
+            <strong>{{ (consultaSelecionada.tutor) | t }}</strong>
           </div>
           <div class="detalhe">
-            <small>Procedimento</small>
-            <strong>{{ consultaSelecionada.motivo }}</strong>
+            <small>{{ 'Procedimento' | t }}</small>
+            <strong>{{ (consultaSelecionada.motivo) | t }}</strong>
           </div>
         </div>
 
         <div class="observacao">
-          <small>Queixa principal / sintomas relatados pelo tutor</small>
-          <p>{{ consultaSelecionada.observacoes }}</p>
+          <small>{{ 'Queixa principal / sintomas relatados pelo tutor' | t }}</small>
+          <p>{{ (consultaSelecionada.observacoes) | t }}</p>
         </div>
       </div>
 
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" (click)="fecharProntuario()">Voltar</button>
+        <button type="button" class="btn btn-ghost" (click)="fecharProntuario()">{{ 'Voltar' | t }}</button>
         <button type="button" class="btn btn-primary"
           *ngIf="consultaSelecionada?.status === 'EM ESPERA'"
           (click)="iniciarConsulta()">
-          Iniciar consulta
+          {{ 'Iniciar consulta' | t }}
         </button>
       </div>
     </div>
@@ -276,13 +276,13 @@
         <div class="modal-icon modal-icon-info">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
-        <h2>Bater ponto agora?</h2>
-        <p>Seu ponto será registrado e sua carga de atendimentos restaurada.</p>
+        <h2>{{ 'Bater ponto agora?' | t }}</h2>
+        <p>{{ 'Seu ponto será registrado e sua carga de atendimentos restaurada.' | t }}</p>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" (click)="fecharConfirmacaoPonto()">Cancelar</button>
+        <button type="button" class="btn btn-ghost" (click)="fecharConfirmacaoPonto()">{{ 'Cancelar' | t }}</button>
         <button type="button" class="btn btn-primary" [disabled]="registrandoPonto" (click)="baterPonto()">
-          {{ registrandoPonto ? 'Registrando...' : 'Confirmar ponto' }}
+          {{ (registrandoPonto ? 'Registrando...' : 'Confirmar ponto') | t }}
         </button>
       </div>
     </div>
@@ -296,13 +296,13 @@
           <svg *ngIf="dialogoTipo === 'sucesso'" class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
           <svg *ngIf="dialogoTipo !== 'sucesso'" class="ico" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
         </div>
-        <h2>{{ dialogoTitulo }}</h2>
-        <p>{{ dialogoMensagem }}</p>
+        <h2>{{ (dialogoTitulo) | t }}</h2>
+        <p>{{ (dialogoMensagem) | t }}</p>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-primary btn-block" (click)="fecharDialogo()">OK</button>
+        <button type="button" class="btn btn-primary btn-block" (click)="fecharDialogo()">{{ 'OK' | t }}</button>
       </div>
     </div>
   </div>
 
-</div>
+</div>

@@ -2,35 +2,35 @@
 
   <div class="page-header">
     <div>
-      <h1>Diretório de Pacientes</h1>
-      <p>Gerencie o histórico clínico e agendamentos de todos os animais da clínica.</p>
+      <h1>{{ 'Diretório de Pacientes' | t }}</h1>
+      <p>{{ 'Gerencie o histórico clínico e agendamentos de todos os animais da clínica.' | t }}</p>
     </div>
   </div>
 
   <div class="filters-area">
     <div class="filter-group">
-      <span>ESPÉCIE</span>
-      <button type="button" [class.active]="filtroEspecie === 'Todos'" (click)="alterarEspecie('Todos')">Todos</button>
-      <button type="button" [class.active]="filtroEspecie === 'Cão'" (click)="alterarEspecie('Cão')">Cães</button>
-      <button type="button" [class.active]="filtroEspecie === 'Gato'" (click)="alterarEspecie('Gato')">Gatos</button>
-      <button type="button" [class.active]="filtroEspecie === 'Ave'" (click)="alterarEspecie('Ave')">Aves</button>
-      <button type="button" [class.active]="filtroEspecie === 'Coelho'" (click)="alterarEspecie('Coelho')">Coelhos</button>
-      <button type="button" [class.active]="filtroEspecie === 'Outro'" (click)="alterarEspecie('Outro')">Outros</button>
+      <span>{{ 'ESPÉCIE' | t }}</span>
+      <button type="button" [class.active]="filtroEspecie === 'Todos'" (click)="alterarEspecie('Todos')">{{ 'Todos' | t }}</button>
+      <button type="button" [class.active]="filtroEspecie === 'Cão'" (click)="alterarEspecie('Cão')">{{ 'Cães' | t }}</button>
+      <button type="button" [class.active]="filtroEspecie === 'Gato'" (click)="alterarEspecie('Gato')">{{ 'Gatos' | t }}</button>
+      <button type="button" [class.active]="filtroEspecie === 'Ave'" (click)="alterarEspecie('Ave')">{{ 'Aves' | t }}</button>
+      <button type="button" [class.active]="filtroEspecie === 'Coelho'" (click)="alterarEspecie('Coelho')">{{ 'Coelhos' | t }}</button>
+      <button type="button" [class.active]="filtroEspecie === 'Outro'" (click)="alterarEspecie('Outro')">{{ 'Outros' | t }}</button>
     </div>
 
     <div class="filter-group">
-      <span>STATUS</span>
-      <button type="button" [class.active]="filtroStatus === 'Todos'" (click)="alterarStatus('Todos')">Todos</button>
-      <button type="button" [class.active]="filtroStatus === 'Ativo'" (click)="alterarStatus('Ativo')">Ativo</button>
-      <button type="button" [class.active]="filtroStatus === 'Em Tratamento'" (click)="alterarStatus('Em Tratamento')">Em Tratamento</button>
+      <span>{{ 'STATUS' | t }}</span>
+      <button type="button" [class.active]="filtroStatus === 'Todos'" (click)="alterarStatus('Todos')">{{ 'Todos' | t }}</button>
+      <button type="button" [class.active]="filtroStatus === 'Ativo'" (click)="alterarStatus('Ativo')">{{ 'Ativo' | t }}</button>
+      <button type="button" [class.active]="filtroStatus === 'Em Tratamento'" (click)="alterarStatus('Em Tratamento')">{{ 'Em Tratamento' | t }}</button>
     </div>
 
     <button class="view-box" type="button" (click)="alternarVisualizacao()">
       <div>
-        <span>VISUALIZAÇÃO</span>
-        <strong>{{ visualizacao === 'grid' ? 'Grade' : 'Lista' }}</strong>
+        <span>{{ 'VISUALIZAÇÃO' | t }}</span>
+        <strong>{{ (visualizacao === 'grid' ? 'Grade' : 'Lista') | t }}</strong>
       </div>
-      <span class="grid-icon">{{ visualizacao === 'grid' ? '▦' : '☰' }}</span>
+      <span class="grid-icon">{{ (visualizacao === 'grid' ? '▦' : '☰') | t }}</span>
     </button>
   </div>
 
@@ -38,20 +38,20 @@
     <article class="pet-card" *ngFor="let pet of petsPaginados">
       <div class="pet-card-header">
         <div class="pet-avatar">
-          {{ inicialPet(pet) }}
+          {{ (inicialPet(pet)) | t }}
         </div>
 
         <div class="pet-main-info">
           <div class="pet-name-row">
-            <h3>{{ pet.nome }}</h3>
+            <h3>{{ (pet.nome) | t }}</h3>
             <span class="pet-status" [class.tratamento]="pet.status === 'Em Tratamento'">
-              {{ pet.status }}
+              {{ (pet.status) | t }}
             </span>
           </div>
 
           <div class="pet-meta">
-            <span>{{ pet.especie }} <ng-container *ngIf="pet.detalheEspecie">({{ pet.detalheEspecie }})</ng-container></span>
-            <strong>{{ pet.idadeTexto }}</strong>
+            <span>{{ (pet.especie) | t }} <ng-container *ngIf="pet.detalheEspecie">({{ (pet.detalheEspecie) | t }})</ng-container></span>
+            <strong>{{ (pet.idadeTexto) | t }}</strong>
           </div>
         </div>
       </div>
@@ -61,30 +61,30 @@
       <div class="pet-tutor-row">
         <div class="tutor-icon">👤</div>
         <div>
-          <span>TUTOR</span>
-          <strong>{{ pet.tutor }}</strong>
+          <span>{{ 'TUTOR' | t }}</span>
+          <strong>{{ (pet.tutor) | t }}</strong>
         </div>
       </div>
 
       <div class="card-actions">
         <button class="btn-prontuario" type="button" (click)="abrirProntuario(pet)">
-          Ficha & Prontuário
+          {{ 'Ficha & Prontuário' | t }}
         </button>
 
         <button class="btn-agendar" type="button" (click)="abrirAgendamento(pet)">
-          Agendar
+          {{ 'Agendar' | t }}
         </button>
       </div>
     </article>
   </div>
 
   <div class="sem-pacientes" *ngIf="petsPaginados.length === 0">
-    Nenhum paciente encontrado neste filtro.
+    {{ 'Nenhum paciente encontrado neste filtro.' | t }}
   </div>
 
   <div class="bottom-area">
     <span>
-      Exibindo {{ petsPaginados.length }} de {{ petsFiltrados.length }} pacientes
+      {{ 'Exibindo' | t }} {{ (petsPaginados.length) | t }} de {{ (petsFiltrados.length) | t }} pacientes
     </span>
 
     <div class="pagination" *ngIf="totalPaginas > 1">
@@ -95,7 +95,7 @@
         [class.active]="paginaAtual === pagina"
         (click)="mudarPagina(pagina)"
       >
-        {{ pagina }}
+        {{ (pagina) | t }}
       </button>
       <button type="button" (click)="mudarPagina(paginaAtual + 1)">&gt;</button>
     </div>
@@ -107,68 +107,68 @@
     <button class="btn-fechar" type="button" (click)="fecharModal()">×</button>
 
     <div *ngIf="modalTipo === 'prontuario' && petSelecionado">
-      <h2>Ficha Clínica do Paciente</h2>
+      <h2>{{ 'Ficha Clínica do Paciente' | t }}</h2>
 
       <div class="modal-pet-header">
         <div class="modal-pet-avatar">
-          {{ inicialPet(petSelecionado) }}
+          {{ (inicialPet(petSelecionado)) | t }}
         </div>
         <div>
-          <h3>{{ petSelecionado.nome }}</h3>
-          <p>Categoria: {{ petSelecionado.especie }} <span *ngIf="petSelecionado.detalheEspecie">({{ petSelecionado.detalheEspecie }})</span></p>
+          <h3>{{ (petSelecionado.nome) | t }}</h3>
+          <p>{{ 'Categoria:' | t }} {{ (petSelecionado.especie) | t }} <span *ngIf="petSelecionado.detalheEspecie">({{ (petSelecionado.detalheEspecie) | t }})</span></p>
         </div>
       </div>
 
       <div class="detalhes-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; background: #f8f9fb; padding: 16px; border-radius: 14px; border: 1px solid #edf0f7;">
-        <div style="font-size: 13px; color: #64748b;">SEXO: <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ petSelecionado.sexo }}</strong></div>
-        <div style="font-size: 13px; color: #64748b;">PESO REGISTRADO: <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ petSelecionado.peso }}</strong></div>
-        <div style="font-size: 13px; color: #64748b;">TEMPO DE VIDA: <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ petSelecionado.idadeTexto }}</strong></div>
-        <div style="font-size: 13px; color: #64748b;">TUTOR RESPONSÁVEL: <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ petSelecionado.tutor }}</strong></div>
+        <div style="font-size: 13px; color: #64748b;">{{ 'SEXO:' | t }} <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ (petSelecionado.sexo) | t }}</strong></div>
+        <div style="font-size: 13px; color: #64748b;">{{ 'PESO REGISTRADO:' | t }} <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ (petSelecionado.peso) | t }}</strong></div>
+        <div style="font-size: 13px; color: #64748b;">{{ 'TEMPO DE VIDA:' | t }} <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ (petSelecionado.idadeTexto) | t }}</strong></div>
+        <div style="font-size: 13px; color: #64748b;">{{ 'TUTOR RESPONSÁVEL:' | t }} <strong style="color: #1e293b; display: block; font-size: 14px; margin-top: 2px;">{{ (petSelecionado.tutor) | t }}</strong></div>
       </div>
 
       <div class="prontuario-box">
-        <span>Histórico Clínico e Observações Gerais</span>
-        <p>{{ petSelecionado.prontuario }}</p>
+        <span>{{ 'Histórico Clínico e Observações Gerais' | t }}</span>
+        <p>{{ (petSelecionado.prontuario) | t }}</p>
       </div>
 
       <div class="modal-actions" style="margin-top: 18px;">
-        <button class="btn-salvar" type="button" (click)="fecharModal()" style="width: 100%;">Fechar Ficha</button>
+        <button class="btn-salvar" type="button" (click)="fecharModal()" style="width: 100%;">{{ 'Fechar Ficha' | t }}</button>
       </div>
     </div>
 
     <div *ngIf="modalTipo === 'agendar' && petSelecionado">
-      <h2>Agendar Consulta</h2>
+      <h2>{{ 'Agendar Consulta' | t }}</h2>
 
       <div class="modal-pet-header">
         <div class="modal-pet-avatar">
-          {{ inicialPet(petSelecionado) }}
+          {{ (inicialPet(petSelecionado)) | t }}
         </div>
         <div>
-          <h3>{{ petSelecionado.nome }}</h3>
-          <p>Responsável: {{ petSelecionado.tutor }}</p>
+          <h3>{{ (petSelecionado.nome) | t }}</h3>
+          <p>{{ 'Responsável:' | t }} {{ (petSelecionado.tutor) | t }}</p>
         </div>
       </div>
 
-      <label>Data de Atendimento</label>
+      <label>{{ 'Data de Atendimento' | t }}</label>
       <input type="date" [(ngModel)]="agendamento.data">
 
-      <label>Horário</label>
+      <label>{{ 'Horário' | t }}</label>
       <input type="time" [(ngModel)]="agendamento.horario">
 
-      <label>Motivo</label>
+      <label>{{ 'Motivo' | t }}</label>
       <select [(ngModel)]="agendamento.motivo">
-        <option value="Consulta de rotina">Consulta de rotina</option>
-        <option value="Retorno">Retorno</option>
-        <option value="Vacinação">Vacinação</option>
-        <option value="Cirurgia">Cirurgia</option>
-        <option value="Urgência">Urgência</option>
-        <option value="Exame">Exame</option>
+        <option value="Consulta de rotina">{{ 'Consulta de rotina' | t }}</option>
+        <option value="Retorno">{{ 'Retorno' | t }}</option>
+        <option value="Vacinação">{{ 'Vacinação' | t }}</option>
+        <option value="Cirurgia">{{ 'Cirurgia' | t }}</option>
+        <option value="Urgência">{{ 'Urgência' | t }}</option>
+        <option value="Exame">{{ 'Exame' | t }}</option>
       </select>
 
       <div class="modal-actions">
-        <button class="btn-cancelar" type="button" (click)="fecharModal()">Cancelar</button>
-        <button class="btn-salvar" type="button" (click)="salvarAgendamento()">Agendar</button>
+        <button class="btn-cancelar" type="button" (click)="fecharModal()">{{ 'Cancelar' | t }}</button>
+        <button class="btn-salvar" type="button" (click)="salvarAgendamento()">{{ 'Agendar' | t }}</button>
       </div>
     </div>
   </div>
-</div>
+</div>

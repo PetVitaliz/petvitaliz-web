@@ -7,51 +7,51 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <div>
-        <h1>Meu perfil</h1>
-        <p>Seus dados de contato, foto e acesso.</p>
+        <h1>{{ 'Meu perfil' | t }}</h1>
+        <p>{{ 'Seus dados de contato, foto e acesso.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <button type="button" class="btn btn-ghost" *ngIf="!editando" (click)="habilitarEdicao()" [disabled]="carregando">
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        Editar informações
+        {{ 'Editar informações' | t }}
       </button>
       <ng-container *ngIf="editando">
-        <button type="button" class="btn btn-ghost" (click)="cancelarEdicao()" [disabled]="salvando">Cancelar</button>
+        <button type="button" class="btn btn-ghost" (click)="cancelarEdicao()" [disabled]="salvando">{{ 'Cancelar' | t }}</button>
         <button type="button" class="btn btn-primary" (click)="salvarEdicao()" [disabled]="salvando">
-          {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
+          {{ (salvando ? 'Salvando...' : 'Salvar alterações') | t }}
         </button>
       </ng-container>
     </div>
   </header>
 
   <div class="alert alert-erro" *ngIf="erroMensagem" role="alert">
-    <span>{{ erroMensagem }}</span>
-    <button type="button" class="link-action" (click)="erroMensagem = ''">Fechar</button>
+    <span>{{ (erroMensagem) | t }}</span>
+    <button type="button" class="link-action" (click)="erroMensagem = ''">{{ 'Fechar' | t }}</button>
   </div>
 
   <!-- IDENTIDADE -->
   <section class="panel identidade">
     <div class="foto-wrap">
       <span class="avatar avatar-xl">
-        <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Sua foto de perfil">
-        <span *ngIf="!fotoPerfil">{{ iniciais }}</span>
+        <img *ngIf="fotoPerfil" [src]="fotoPerfil" [attr.alt]="'Sua foto de perfil' | t">
+        <span *ngIf="!fotoPerfil">{{ (iniciais) | t }}</span>
       </span>
-      <label class="foto-btn" title="Trocar foto">
+      <label class="foto-btn" [attr.title]="'Trocar foto' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-        <span class="sr-only">Trocar foto</span>
+        <span class="sr-only">{{ 'Trocar foto' | t }}</span>
         <input type="file" accept="image/*" (change)="alterarFoto($event)">
       </label>
     </div>
 
     <div class="identidade-info">
-      <h2>{{ ehVeterinario ? 'Dr(a). ' : '' }}{{ nomeCompleto }}</h2>
-      <p>{{ funcionario.email }}</p>
+      <h2>{{ (ehVeterinario ? 'Dr(a). ' : '') | t }}{{ (nomeCompleto) | t }}</h2>
+      <p>{{ (funcionario.email) | t }}</p>
       <div class="identidade-tags">
-        <span class="pill pill-info"><i></i>{{ funcionario.cargo }}</span>
-        <span class="pill pill-muted" *ngIf="ehVeterinario">CRMV: {{ funcionario.crmv || 'não informado' }}</span>
-        <span class="pill pill-ok"><i></i>Conta ativa</span>
+        <span class="pill pill-info"><i></i>{{ (funcionario.cargo) | t }}</span>
+        <span class="pill pill-muted" *ngIf="ehVeterinario">{{ 'CRMV:' | t }} {{ (funcionario.crmv || 'não informado') | t }}</span>
+        <span class="pill pill-ok"><i></i>{{ 'Conta ativa' | t }}</span>
       </div>
     </div>
   </section>
@@ -62,50 +62,50 @@
     <article class="panel">
       <div class="panel-head">
         <div>
-          <h3>Informações pessoais</h3>
-          <p>{{ editando ? 'Edite os campos e clique em Salvar alterações.' : 'Clique em Editar informações para alterar.' }}</p>
+          <h3>{{ 'Informações pessoais' | t }}</h3>
+          <p>{{ (editando ? 'Edite os campos e clique em Salvar alterações.' : 'Clique em Editar informações para alterar.') | t }}</p>
         </div>
       </div>
 
       <div class="carregando" *ngIf="carregando">
         <div class="loader"></div>
-        <span>Carregando seus dados...</span>
+        <span>{{ 'Carregando seus dados...' | t }}</span>
       </div>
 
       <div class="form-grid" *ngIf="!carregando">
         <div class="campo">
-          <label for="perfil-nome">Nome</label>
+          <label for="perfil-nome">{{ 'Nome' | t }}</label>
           <input maxlength="50" id="perfil-nome" type="text" appSoLetras [(ngModel)]="dadosTemp.nome" [readonly]="!editando">
         </div>
 
         <div class="campo">
-          <label for="perfil-sobrenome">Sobrenome</label>
+          <label for="perfil-sobrenome">{{ 'Sobrenome' | t }}</label>
           <input maxlength="50" id="perfil-sobrenome" type="text" appSoLetras [(ngModel)]="dadosTemp.sobrenome" [readonly]="!editando">
         </div>
 
         <div class="campo">
-          <label for="perfil-email">E-mail de acesso</label>
+          <label for="perfil-email">{{ 'E-mail de acesso' | t }}</label>
           <input id="perfil-email" type="email" [value]="funcionario.email" readonly>
-          <small>Só o administrador pode alterar.</small>
+          <small>{{ 'Só o administrador pode alterar.' | t }}</small>
         </div>
 
         <div class="campo">
-          <label for="perfil-telefone">Telefone</label>
+          <label for="perfil-telefone">{{ 'Telefone' | t }}</label>
           <input maxlength="15" id="perfil-telefone" type="text" [(ngModel)]="dadosTemp.telefone" [readonly]="!editando"
             appDataMask="phone" placeholder="(00) 00000-0000">
         </div>
 
         <div class="campo">
-          <label for="perfil-nascimento">Data de nascimento</label>
+          <label for="perfil-nascimento">{{ 'Data de nascimento' | t }}</label>
           <input maxlength="10" id="perfil-nascimento" type="text" [(ngModel)]="dadosTemp.nascimento" [readonly]="!editando"
-            appDataMask="date" placeholder="DD/MM/AAAA">
-          <small>Fica salva apenas neste navegador.</small>
+            appDataMask="date" [placeholder]="'DD/MM/AAAA' | t">
+          <small>{{ 'Fica salva apenas neste navegador.' | t }}</small>
         </div>
 
         <div class="campo">
-          <label for="perfil-funcao">Função</label>
+          <label for="perfil-funcao">{{ 'Função' | t }}</label>
           <input id="perfil-funcao" type="text" [value]="funcionario.cargo" readonly>
-          <small>Definida pelo administrador.</small>
+          <small>{{ 'Definida pelo administrador.' | t }}</small>
         </div>
       </div>
     </article>
@@ -116,25 +116,25 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Seus atendimentos</h3>
-            <p>Com base na sua agenda</p>
+            <h3>{{ 'Seus atendimentos' | t }}</h3>
+            <p>{{ 'Com base na sua agenda' | t }}</p>
           </div>
           <a routerLink="/funcionario/consultas" class="link-action">
-            Ver agenda
+            {{ 'Ver agenda' | t }}
             <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
 
         <div class="carregando" *ngIf="carregandoResumo">
           <div class="loader"></div>
-          <span>Calculando...</span>
+          <span>{{ 'Calculando...' | t }}</span>
         </div>
 
         <dl class="resumo" *ngIf="!carregandoResumo">
-          <div><dt>Hoje</dt><dd>{{ resumo.hoje }}</dd></div>
-          <div><dt>Em espera</dt><dd>{{ resumo.emEspera }}</dd></div>
-          <div><dt>Finalizadas</dt><dd>{{ resumo.finalizadas }}</dd></div>
-          <div><dt>Total na agenda</dt><dd>{{ resumo.total }}</dd></div>
+          <div><dt>{{ 'Hoje' | t }}</dt><dd>{{ (resumo.hoje) | t }}</dd></div>
+          <div><dt>{{ 'Em espera' | t }}</dt><dd>{{ (resumo.emEspera) | t }}</dd></div>
+          <div><dt>{{ 'Finalizadas' | t }}</dt><dd>{{ (resumo.finalizadas) | t }}</dd></div>
+          <div><dt>{{ 'Total na agenda' | t }}</dt><dd>{{ (resumo.total) | t }}</dd></div>
         </dl>
       </article>
 
@@ -142,7 +142,7 @@
       <article class="panel">
         <div class="panel-head">
           <div>
-            <h3>Acesso e segurança</h3>
+            <h3>{{ 'Acesso e segurança' | t }}</h3>
           </div>
         </div>
 
@@ -150,18 +150,18 @@
           <li>
             <span class="kpi-icon"><svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
             <div>
-              <strong>Senha</strong>
-              <small>A troca de senha é feita pelo administrador da clínica.</small>
+              <strong>{{ 'Senha' | t }}</strong>
+              <small>{{ 'A troca de senha é feita pelo administrador da clínica.' | t }}</small>
             </div>
-            <a routerLink="/funcionario/ajuda" class="btn btn-ghost btn-sm">Solicitar</a>
+            <a routerLink="/funcionario/ajuda" class="btn btn-ghost btn-sm">{{ 'Solicitar' | t }}</a>
           </li>
           <li>
             <span class="kpi-icon"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
             <div>
-              <strong>Precisa de ajuda?</strong>
-              <small>Perguntas frequentes e relato de problemas.</small>
+              <strong>{{ 'Precisa de ajuda?' | t }}</strong>
+              <small>{{ 'Perguntas frequentes e relato de problemas.' | t }}</small>
             </div>
-            <a routerLink="/funcionario/ajuda" class="btn btn-ghost btn-sm">Abrir</a>
+            <a routerLink="/funcionario/ajuda" class="btn btn-ghost btn-sm">{{ 'Abrir' | t }}</a>
           </li>
         </ul>
       </article>
@@ -169,6 +169,6 @@
     </div>
   </div>
 
-  <div class="toast" *ngIf="toastMensagem" role="status">{{ toastMensagem }}</div>
+  <div class="toast" *ngIf="toastMensagem" role="status">{{ (toastMensagem) | t }}</div>
 
-</div>
+</div>

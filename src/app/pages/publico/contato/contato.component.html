@@ -1,55 +1,55 @@
 <main class="contato-page">
   <section class="contato-hero">
-    <span>SUPORTE PETVITALIZ</span>
-    <h1>Como podemos ajudar você?</h1>
+    <span>{{ 'SUPORTE PETVITALIZ' | t }}</span>
+    <h1>{{ 'Como podemos ajudar você?' | t }}</h1>
     <p>
-      Estamos aqui para garantir a vitalidade do seu pet. Entre em contato com nossa equipe para tirar dúvidas sobre consultas, planos, pets cadastrados ou atendimentos.
+      {{ 'Estamos aqui para garantir a vitalidade do seu pet. Entre em contato com nossa equipe para tirar dúvidas sobre consultas, planos, pets cadastrados ou atendimentos.' | t }}
     </p>
   </section>
 
   <section class="contato-content">
     <div class="info-card">
-      <h2>Atendimento</h2>
+      <h2>{{ 'Atendimento' | t }}</h2>
 
       <div class="info-item">
-        <strong>E-mail de Suporte</strong>
-        <p class="link-direto">equipepetvitaliz&#64;gmail.com</p>
+        <strong>{{ 'E-mail de Suporte' | t }}</strong>
+        <p class="link-direto">{{ 'equipepetvitaliz&#64;gmail.com' | t }}</p>
       </div>
 
       <div class="info-item">
-        <strong>Telefone</strong>
+        <strong>{{ 'Telefone' | t }}</strong>
         <p class="link-direto">+55 (11) 4002-8922</p>
       </div>
 
       <div class="info-item">
-        <strong>Horário de Funcionamento</strong>
-        <p>Segunda a Sexta, das 8h às 20h</p>
-        <p>Sábado e Domingo, das 9h às 20h</p>
+        <strong>{{ 'Horário de Funcionamento' | t }}</strong>
+        <p>{{ 'Segunda a Sexta, das 8h às 20h' | t }}</p>
+        <p>{{ 'Sábado e Domingo, das 9h às 20h' | t }}</p>
       </div>
 
       <div class="info-item">
-        <strong>Unidade Central</strong>
-        <p>Av. Paulista, 1000 - Bela Vista<br />São Paulo - SP</p>
+        <strong>{{ 'Unidade Central' | t }}</strong>
+        <p>{{ 'Av. Paulista, 1000 - Bela Vista' | t }}<br />{{ 'São Paulo - SP' | t }}</p>
       </div>
     </div>
 
     <form class="form-card" (ngSubmit)="enviarMensagem()">
-      <h2>Envie uma mensagem</h2>
+      <h2>{{ 'Envie uma mensagem' | t }}</h2>
 
       <div class="contato-form-row">
         <label>
-          Nome Completo
+          {{ 'Nome Completo' | t }}
           <input maxlength="50"
             type="text"
             name="nome"
             appSoLetras [(ngModel)]="contato.nome"
-            placeholder="Como devemos te chamar?"
+            [placeholder]="'Como devemos te chamar?' | t"
             required
           />
         </label>
 
         <label>
-          E-mail
+          {{ 'E-mail' | t }}
           <input maxlength="100"
             type="email"
             name="email"
@@ -61,32 +61,32 @@
       </div>
 
       <label>
-        Assunto
+        {{ 'Assunto' | t }}
         <select name="assunto" [(ngModel)]="contato.assunto" required>
-          <option value="Agendamento de Consulta">Agendamento de Consulta</option>
-          <option value="Dúvidas sobre Serviços">Dúvidas sobre Serviços</option>
-          <option value="Emergência">Emergência</option>
-          <option value="Planos e Valores">Planos e Valores</option>
+          <option value="Agendamento de Consulta">{{ 'Agendamento de Consulta' | t }}</option>
+          <option value="Dúvidas sobre Serviços">{{ 'Dúvidas sobre Serviços' | t }}</option>
+          <option value="Emergência">{{ 'Emergência' | t }}</option>
+          <option value="Planos e Valores">{{ 'Planos e Valores' | t }}</option>
         </select>
       </label>
 
       <label>
-        Mensagem
+        {{ 'Mensagem' | t }}
         <textarea maxlength="500"
           name="mensagem"
           [(ngModel)]="contato.mensagem"
-          placeholder="Conte-nos como podemos ajudar você e seu pet..."
+          [placeholder]="'Conte-nos como podemos ajudar você e seu pet...' | t"
           required
         ></textarea>
       </label>
 
       <button type="submit">
         <span class="material-icons">send</span>
-        Enviar mensagem
+        {{ 'Enviar mensagem' | t }}
       </button>
 
       <p class="erro" *ngIf="erro">
-        {{ erro }}
+        {{ (erro) | t }}
       </p>
     </form>
   </section>
@@ -97,9 +97,9 @@
       [style.background-image]="'url(' + imgContatoFundo + ')'"
     >
       <div class="contato-location-overlay">
-        <h2>Fundada em 2025</h2>
+        <h2>{{ 'Fundada em 2025' | t }}</h2>
         <p>
-          Compromisso com a inovação e o bem-estar animal desde o primeiro dia.
+          {{ 'Compromisso com a inovação e o bem-estar animal desde o primeiro dia.' | t }}
         </p>
       </div>
     </div>
@@ -115,14 +115,14 @@
           <span class="material-icons">location_on</span>
         </div>
 
-        <h2>Visite Nossa Unidade</h2>
+        <h2>{{ 'Visite Nossa Unidade' | t }}</h2>
 
         <p>
-          Ambiente seguro, higienizado e pronto para receber seu melhor amigo.
+          {{ 'Ambiente seguro, higienizado e pronto para receber seu melhor amigo.' | t }}
         </p>
 
-        <span>Ver no Google Maps ↗</span>
+        <span>{{ 'Ver no Google Maps ↗' | t }}</span>
       </div>
     </a>
   </section>
-</main>
+</main>

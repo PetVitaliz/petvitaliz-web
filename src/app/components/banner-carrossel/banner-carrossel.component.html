@@ -1,4 +1,4 @@
-<section class="carrossel" aria-roledescription="carrossel" aria-label="Destaques da PetVitaliz"
+<section class="carrossel" aria-roledescription="carrossel" [attr.aria-label]="'Destaques da PetVitaliz' | t"
   (mouseenter)="pausar(true)" (mouseleave)="pausar(false)" (focusin)="pausar(true)" (focusout)="pausar(false)">
 
   <div class="janela">
@@ -15,26 +15,26 @@
           <div class="card" [attr.data-tema]="b.tema">
 
             <div class="texto">
-              <p class="etiqueta">{{ b.etiqueta }} <strong>petvitaliz</strong></p>
+              <p class="etiqueta">{{ (b.etiqueta) | t }} <strong>petvitaliz</strong></p>
               <h2>
-                <span>{{ b.titulo }}</span>
-                <span class="destaque">{{ b.destaque }}</span>
+                <span>{{ (b.titulo) | t }}</span>
+                <span class="destaque">{{ (b.destaque) | t }}</span>
               </h2>
 
               <ul class="checks">
                 @for (c of b.checks; track c) {
-                  <li><span class="ms">check</span>{{ c }}</li>
+                  <li><span class="ms">check</span>{{ (c) | t }}</li>
                 }
               </ul>
 
               <button type="button" class="botao" [tabindex]="i === atual ? 0 : -1"
                 (click)="$event.stopPropagation(); clicar(b, i)">
-                {{ b.botao }}
+                {{ (b.botao) | t }}
                 <span class="ms">arrow_forward</span>
               </button>
 
               @if (b.nota) {
-                <p class="nota">{{ b.nota }}</p>
+                <p class="nota">{{ (b.nota) | t }}</p>
               }
             </div>
 
@@ -51,10 +51,10 @@
 
     </div>
 
-    <button type="button" class="seta seta-esq" (click)="anterior()" aria-label="Banner anterior">
+    <button type="button" class="seta seta-esq" (click)="anterior()" [attr.aria-label]="'Banner anterior' | t">
       <span class="ms">arrow_back</span>
     </button>
-    <button type="button" class="seta seta-dir" (click)="proximo()" aria-label="Próximo banner">
+    <button type="button" class="seta seta-dir" (click)="proximo()" [attr.aria-label]="'Próximo banner' | t">
       <span class="ms">arrow_forward</span>
     </button>
 

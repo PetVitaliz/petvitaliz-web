@@ -1,0 +1,1499 @@
+/* TEMA ESCURO: gerado a partir das cores de cada tela (script gerar.py).
+   Mantém as cores da marca, escurece fundos claros e clareia textos escuros. */
+
+/* components/assistente/assistente.component.css */
+html[data-tema='escuro'] app-assistente { --azul-escuro: #8dadde !important; --cinza: #687792 !important; --borda: #20242c !important; --fundo: #12171e !important; }
+html[data-tema='escuro'] app-assistente .btn-topo { background: #121212 !important; }
+html[data-tema='escuro'] app-assistente .btn-topo:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .badge { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .dica { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .chat { background: #121212 !important; }
+html[data-tema='escuro'] app-assistente .chat-topo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .chat-fechar { background: rgba(18, 18, 18, 0.12) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .chat-fechar:hover { background: rgba(18, 18, 18, 0.24) !important; }
+html[data-tema='escuro'] app-assistente .bolha { background: #121212 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .msg.eu .bolha { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .msg-links button { background: #121212 !important; }
+html[data-tema='escuro'] app-assistente .msg-links button:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-assistente .chat-sugestoes { background: #121212 !important; }
+html[data-tema='escuro'] app-assistente .chat-form { background: #121212 !important; }
+html[data-tema='escuro'] app-assistente .chat-form input:focus { background: #121212 !important; }
+html[data-tema='escuro'] app-assistente .chat-form button { color: #e6e6e6 !important; }
+
+/* components/banner-carrossel/banner-carrossel.component.css */
+html[data-tema='escuro'] app-banner-carrossel .slide { background: #161c27 !important; }
+html[data-tema='escuro'] app-banner-carrossel .card { --fundo: #8dadde !important; --texto: #e6e6e6 !important; --suave: #262e3d !important; --circulo: #121212 !important; --botao-texto: #b8ccea !important; }
+html[data-tema='escuro'] app-banner-carrossel .card[data-tema='amarelo'] { --texto: #b8ccea !important; --suave: #8dadde !important; --circulo: #121212 !important; --botao: #8dadde !important; --botao-texto: #e6e6e6 !important; }
+html[data-tema='escuro'] app-banner-carrossel .card[data-tema='verde'] { --texto: #b8ccea !important; --suave: #8dadde !important; --destaque: #121212 !important; --circulo: #161c27 !important; --botao: #8dadde !important; --botao-texto: #e6e6e6 !important; }
+html[data-tema='escuro'] app-banner-carrossel .card[data-tema='claro'] { --texto: #e6e6e6 !important; --suave: #262e3d !important; --circulo: #121212 !important; --botao-texto: #b8ccea !important; }
+html[data-tema='escuro'] app-banner-carrossel .seta { background: #121212 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-banner-carrossel .pontos button { background: #2b2f37 !important; }
+
+/* components/footer/footer.component.css */
+html[data-tema='escuro'] app-footer .footer { background: #8dadde !important; color: #e0e4eb !important; }
+html[data-tema='escuro'] app-footer h3 { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-footer .links button { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-footer .info a { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-footer .info a:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-footer input, html[data-tema='escuro'] app-footer select, html[data-tema='escuro'] app-footer textarea { background: rgba(18, 18, 18, 0.08) !important; border: 1px solid rgba(38, 46, 61, 0.25) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-footer input:focus, html[data-tema='escuro'] app-footer select:focus, html[data-tema='escuro'] app-footer textarea:focus { background: rgba(18, 18, 18, 0.12) !important; }
+html[data-tema='escuro'] app-footer select option { color: #b8ccea !important; }
+html[data-tema='escuro'] app-footer .aviso { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-footer .btn-enviar { color: #b8ccea !important; }
+html[data-tema='escuro'] app-footer .footer-base { border-top: 1px solid rgba(38, 46, 61, 0.18) !important; }
+
+/* components/gerenciar-plano/gerenciar-plano.component.css */
+html[data-tema='escuro'] app-gerenciar-plano .fundo { background: rgba(194, 207, 237, 0.55) !important; }
+html[data-tema='escuro'] app-gerenciar-plano .janela { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-gerenciar-plano .fechar { background: #12161c !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-gerenciar-plano h3 { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .atual { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .atual small { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-gerenciar-plano .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-gerenciar-plano .info { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-gerenciar-plano .opcao, html[data-tema='escuro'] app-gerenciar-plano .plano { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-gerenciar-plano .opcao.ativa, html[data-tema='escuro'] app-gerenciar-plano .plano.ativo { background: #12161c !important; }
+html[data-tema='escuro'] app-gerenciar-plano .opcao .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-gerenciar-plano em { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .nota { color: #a0aabc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .linha { background: #12161c !important; }
+html[data-tema='escuro'] app-gerenciar-plano .linha small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .valor { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .faturas li { border: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .faturas small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .plano:disabled { background: #12161c !important; }
+html[data-tema='escuro'] app-gerenciar-plano .plano-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .plano-preco { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .plano-preco small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .selo { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .resumo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-gerenciar-plano .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-gerenciar-plano .btn-perigo { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-gerenciar-plano .btn-contorno { background: #121212 !important; color: #a3b7e4 !important; border: 1.5px solid #262e3d !important; }
+html[data-tema='escuro'] app-gerenciar-plano .confirmar { background: #1f0e0c !important; border: 1px solid #37201d !important; }
+html[data-tema='escuro'] app-gerenciar-plano .confirmar p { color: #b1bbcc !important; }
+
+/* components/header/header.component.css */
+html[data-tema='escuro'] app-header .header { background: #121212 !important; }
+html[data-tema='escuro'] app-header .header-top { border-bottom: 1px solid #171a1f !important; }
+html[data-tema='escuro'] app-header .cep-btn { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .cep-btn:hover, html[data-tema='escuro'] app-header .cep-btn[aria-expanded='true'] { background: #12161c !important; }
+html[data-tema='escuro'] app-header .cep-btn > .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .cep-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-header .cep-pop { background: #121212 !important; border: 1px solid #20242c !important; }
+html[data-tema='escuro'] app-header .cep-titulo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .cep-sub { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-header .cep-form input { border: 1px solid #20242c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .cep-form button { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-header .cep-erro { color: #e2a19c !important; }
+html[data-tema='escuro'] app-header .cep-resultado { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .cep-resultado .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .cep-resultado p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-header .cep-limpar, html[data-tema='escuro'] app-header .cep-link { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .busca { background: #12161c !important; border: 1px solid #20242c !important; }
+html[data-tema='escuro'] app-header .busca:focus-within { background: #121212 !important; }
+html[data-tema='escuro'] app-header .busca input { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .busca input::placeholder { color: #a0aabc !important; }
+html[data-tema='escuro'] app-header .busca-btn { color: #a0aabc !important; }
+html[data-tema='escuro'] app-header .busca-btn:hover { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .sugestoes { background: #121212 !important; border: 1px solid #20242c !important; }
+html[data-tema='escuro'] app-header .sugestoes-titulo { color: #a0aabc !important; }
+html[data-tema='escuro'] app-header .sugestao { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-header .sugestao strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .sugestao.ativa { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .btn-entrar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-header .menu-mobile { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .menu-area { border-bottom: 1px solid #2c2824 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-header .cat-link { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-header .cat-link:hover, html[data-tema='escuro'] app-header .cat-link.ativo, html[data-tema='escuro'] app-header .cat-dropdown:hover > .cat-link, html[data-tema='escuro'] app-header .cat-dropdown:focus-within > .cat-link { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .dropdown-menu { background: #121212 !important; border: 1px solid #2c2824 !important; }
+html[data-tema='escuro'] app-header .dropdown-item:hover { background: #161c27 !important; }
+html[data-tema='escuro'] app-header .item-icon { background: #12161c !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .dropdown-item:hover .item-icon { background: #121212 !important; }
+html[data-tema='escuro'] app-header .dropdown-item strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .dropdown-item small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-header .dropdown-all { border-top: 1px solid #2c2824 !important; color: #a3b7e4 !important; }
+@media (max-width: 900px) {
+html[data-tema='escuro'] app-header .menu-area { border: 1px solid #2c2824 !important; }
+html[data-tema='escuro'] app-header .cat-link { color: #b8ccea !important; border-bottom: 1px solid #171a1f !important; }
+html[data-tema='escuro'] app-header .cat-link.ativo { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .dropdown-menu, html[data-tema='escuro'] app-header .cat-dropdown:hover .dropdown-menu, html[data-tema='escuro'] app-header .cat-dropdown:focus-within .dropdown-menu { border-bottom: 1px solid #171a1f !important; }
+}
+html[data-tema='escuro'] app-header .btn-agendar { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .conta-btn { border: 1px solid #262e3d !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .conta-avatar { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-header .conta-nome small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-header .conta-menu { border: 1px solid #161c27 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-header .conta-topo { border-bottom: 1px solid #161c27 !important; }
+html[data-tema='escuro'] app-header .conta-topo strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .conta-topo small { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .conta-item.divisor { border-top: 1px solid #161c27 !important; }
+html[data-tema='escuro'] app-header .conta-item { color: #b8ccea !important; }
+html[data-tema='escuro'] app-header .conta-item:hover { background: #12161c !important; }
+html[data-tema='escuro'] app-header .conta-item .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-header .conta-sair { border-top: 1px solid #161c27 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-header .conta-sair .ms { color: #e29e9a !important; }
+html[data-tema='escuro'] app-header .ico-pata { stroke: #a3b7e4 !important; }
+
+/* components/pagamento-pendente/pagamento-pendente.component.css */
+html[data-tema='escuro'] app-pagamento-pendente { color: #b8ccea !important; }
+html[data-tema='escuro'] app-pagamento-pendente .sub { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-pagamento-pendente .qr { border: 1.5px solid #20242c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-pagamento-pendente .qr-logo { background: #121212 !important; box-shadow: 0 0 0 4px #121212 !important; }
+html[data-tema='escuro'] app-pagamento-pendente .boleto-icone { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-pagamento-pendente .valor { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-pagamento-pendente .prazo { color: #a0aabc !important; }
+html[data-tema='escuro'] app-pagamento-pendente .rotulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-pagamento-pendente .codigo { border: 1.5px dashed #262e3d !important; background: #12161c !important; }
+html[data-tema='escuro'] app-pagamento-pendente .codigo code { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-pagamento-pendente .codigo button { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pagamento-pendente .status { color: #e3d19f !important; }
+html[data-tema='escuro'] app-pagamento-pendente .demo { color: #8997ac !important; }
+html[data-tema='escuro'] app-pagamento-pendente .girando { border: 5px solid #161c27 !important; }
+
+/* components/plano-checkout/plano-checkout.component.css */
+html[data-tema='escuro'] app-plano-checkout { color: #b8ccea !important; }
+html[data-tema='escuro'] app-plano-checkout .carregando { color: #a0aabc !important; }
+html[data-tema='escuro'] app-plano-checkout .rotulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-plano-checkout .plano, html[data-tema='escuro'] app-plano-checkout .metodo, html[data-tema='escuro'] app-plano-checkout .ciclo { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-plano-checkout .plano.ativo, html[data-tema='escuro'] app-plano-checkout .metodo.ativo, html[data-tema='escuro'] app-plano-checkout .ciclo.ativo { background: #12161c !important; }
+html[data-tema='escuro'] app-plano-checkout .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-checkout .plano-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-plano-checkout .plano-preco { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .plano-preco small, html[data-tema='escuro'] app-plano-checkout .ciclo small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-plano-checkout .ver-inclusos { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .inclusos { background: #12161c !important; }
+html[data-tema='escuro'] app-plano-checkout .inclusos .ms { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-plano-checkout .b-qtd { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-plano-checkout .ciclo > span { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .off { color: #b8ccea !important; }
+html[data-tema='escuro'] app-plano-checkout .termos { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-plano-checkout .termos a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .caixa { border: 2px solid #262e3d !important; }
+html[data-tema='escuro'] app-plano-checkout .termos input:checked + .caixa { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-checkout .total { border-top: 1px solid #161a21 !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-plano-checkout .total strong { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .resumo-plano { background: #12161c !important; }
+html[data-tema='escuro'] app-plano-checkout .resumo-plano small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-plano-checkout .metodo > .ms { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .metodo small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-plano-checkout .radio { border: 2px solid #262e3d !important; }
+html[data-tema='escuro'] app-plano-checkout .select .ms { color: #a0aabc !important; }
+html[data-tema='escuro'] app-plano-checkout select, html[data-tema='escuro'] app-plano-checkout .cartao input { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-plano-checkout .cartao label { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-plano-checkout .bandeira { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .alternativo { background: #12161c !important; }
+html[data-tema='escuro'] app-plano-checkout .alternativo .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-plano-checkout .alternativo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-plano-checkout .alternativo small { color: #8997ac !important; }
+
+/* components/planos-carrossel/planos-carrossel.component.css */
+html[data-tema='escuro'] app-planos-carrossel .nivel-botao { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-carrossel .ciclo { background: rgba(18, 18, 18, 0.12) !important; }
+html[data-tema='escuro'] app-planos-carrossel .ciclo button { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-planos-carrossel .ciclo button.ativo { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-planos-carrossel .ciclo-off { color: #b8ccea !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-card { background: #121212 !important; border: 1px solid #1e2129 !important; }
+html[data-tema='escuro'] app-planos-carrossel .faixa-nivel { color: #b8ccea !important; }
+html[data-tema='escuro'] app-planos-carrossel .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-nome h3 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-nome p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-preco { border-bottom: 1px solid #1e2129 !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-preco strong { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-preco.anual strong { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-preco small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-planos-carrossel .preco-de { color: #a0aabc !important; }
+html[data-tema='escuro'] app-planos-carrossel .preco-anual { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-planos-carrossel .economia { background: #1a2a23 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-planos-carrossel .nivel-beneficios .ico { stroke: #b1e8d3 !important; }
+html[data-tema='escuro'] app-planos-carrossel .b-texto { color: #b8ccea !important; }
+html[data-tema='escuro'] app-planos-carrossel .b-qtd { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-planos-carrossel .planos-pontos button { background: #161c27 !important; }
+html[data-tema='escuro'] app-planos-carrossel .planos-seta { background: #121212 !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-planos-carrossel .planos-seta:hover { color: #b8ccea !important; }
+
+/* components/servicos-home/servicos-home.component.css */
+html[data-tema='escuro'] app-servicos-home { color: #bfc7d8 !important; }
+html[data-tema='escuro'] app-servicos-home .titulo-marca { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .promo-esq { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos-home .promo-esq h3 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .estrela { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .promo-itens li { background: #8dadde !important; color: #e0e4eb !important; }
+html[data-tema='escuro'] app-servicos-home .promo-itens strong { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-home .promo-icone { border: 1px solid rgba(18, 18, 18, 0.25) !important; }
+html[data-tema='escuro'] app-servicos-home .b-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .b-claro { border: 1.5px solid #262e3d !important; background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .seta { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-home .seta:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-servicos-home .servico { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos-home .servico h3 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .servico > strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-home .servico .extra { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-servicos-home .b-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-home .b-suave { border: 1.5px solid #262e3d !important; background: #161c27 !important; color: #a3b7e4 !important; }
+
+/* pages/adm/adm-theme.css */
+html[data-tema='escuro'] .adm-shell { --ink: #d8ddf0 !important; --ink-soft: #adb3c3 !important; --ink-mute: #8b94ac !important; --surface: #121212 !important; --page: #13161e !important; --line: #1e2129 !important; --track: #171b22 !important; --navy-950: #cdd0f0 !important; --navy-900: #b2b7e9 !important; --navy-800: #a3abe4 !important; --accent-soft: #0e1225 !important; --accent-line: #171b32 !important; --ok-bg: #1a2a23 !important; --warn-bg: #302815 !important; --danger-bg: #251111 !important; --info-bg: #0e1225 !important; }
+html[data-tema='escuro'] .adm-main::-webkit-scrollbar-thumb { background: #2c2f3a !important; }
+html[data-tema='escuro'] .adm-main::-webkit-scrollbar-thumb:hover { background: #3b4465 !important; }
+html[data-tema='escuro'] .adm-shell .title-icon { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .btn-primary { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .btn-danger { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .btn-soft:hover:not(:disabled) { background: #11162d !important; }
+html[data-tema='escuro'] .adm-shell .icon-btn-danger:hover { border-color: #492626 !important; }
+html[data-tema='escuro'] .adm-shell .stat-icon { background: #13151d !important; }
+html[data-tema='escuro'] .adm-shell .stat-icon.icon-green, html[data-tema='escuro'] .adm-shell .stat-icon.icon-amber, html[data-tema='escuro'] .adm-shell .stat-icon.icon-red { background: #13151d !important; }
+html[data-tema='escuro'] .adm-shell .chip.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .chip.ativo .chip-count { background: rgba(18, 18, 18, 0.18) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .tbl th { background: #10131b !important; }
+html[data-tema='escuro'] .adm-shell .tbl tbody tr:hover { background: #0b0f1d !important; }
+html[data-tema='escuro'] .adm-shell .pag-btn.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .skeleton { background: linear-gradient(90deg, var(--track) 25%, #12141b 50%, var(--track) 75%) !important; }
+html[data-tema='escuro'] .adm-shell .alert-erro { border: 1px solid #3f2121 !important; }
+html[data-tema='escuro'] .adm-shell .alert-ok { color: #b4e9d4 !important; border: 1px solid #2e453a !important; }
+html[data-tema='escuro'] .adm-shell .campo input:disabled, html[data-tema='escuro'] .adm-shell .campo input[readonly] { background: #10131b !important; }
+html[data-tema='escuro'] .adm-shell .modal-foot { background: #0e111b !important; }
+html[data-tema='escuro'] .adm-shell .detalhe { background: #0e111b !important; }
+html[data-tema='escuro'] .adm-shell .dias button.outro-mes { color: #e3e4e8 !important; }
+html[data-tema='escuro'] .adm-shell .dias button.selecionado { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .stat-card.stat-alerta { border-color: #3f2121 !important; }
+html[data-tema='escuro'] .adm-shell .toast { color: #e6e6e6 !important; }
+html[data-tema='escuro'] .adm-shell .observacao { background: #10131b !important; }
+
+/* pages/adm/clientes-adm/clientes-adm.component.css */
+html[data-tema='escuro'] app-clientes-adm .avatar.esp-cao { background: #0e1225 !important; color: #a3abe4 !important; }
+html[data-tema='escuro'] app-clientes-adm .avatar.esp-gato { background: #302815 !important; color: #e3c99f !important; }
+html[data-tema='escuro'] app-clientes-adm .avatar.esp-ave { background: #1a2a23 !important; color: #a3e4ca !important; }
+html[data-tema='escuro'] app-clientes-adm .avatar.esp-coelho { background: #25111a !important; }
+html[data-tema='escuro'] app-clientes-adm .avatar.esp-reptil { background: #1c2a2a !important; color: #b2e9e4 !important; }
+html[data-tema='escuro'] app-clientes-adm .avatar.esp-outro { background: #171b22 !important; color: #adb3c3 !important; }
+html[data-tema='escuro'] app-clientes-adm .plano-tag { background: #171b22 !important; color: #a3abe4 !important; }
+html[data-tema='escuro'] app-clientes-adm .plano-tag[data-nivel='bronze'] { background: #30241c !important; color: #e7c4ab !important; }
+html[data-tema='escuro'] app-clientes-adm .plano-tag[data-nivel='prata'] { background: #1b1d22 !important; color: #bbc2cd !important; }
+html[data-tema='escuro'] app-clientes-adm .plano-tag[data-nivel='ouro'] { background: #352d14 !important; color: #eaddb8 !important; }
+html[data-tema='escuro'] app-clientes-adm .plano-tag[data-nivel='diamante'] { background: #16262c !important; color: #a9d5e6 !important; }
+html[data-tema='escuro'] app-clientes-adm .plano-sem { color: #969eb1 !important; }
+html[data-tema='escuro'] app-clientes-adm .aviso-plano { background: #2e2711 !important; color: #ece1bf !important; }
+
+/* pages/adm/consultas-agendadas/consultas-agendadas.component.css */
+html[data-tema='escuro'] app-consultas-agendadas .page-container { background: radial-gradient(circle at top left, rgba(93, 110, 211, 0.12), transparent 34%),
+    linear-gradient(180deg, #12141b 0%, #171c22 100%) !important; }
+html[data-tema='escuro'] app-consultas-agendadas .breadcrumb small { color: #98a0ae !important; }
+html[data-tema='escuro'] app-consultas-agendadas .page-header h1 { color: #afbfe8 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .page-header p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-consultas-agendadas .resumo-card { background: #0b101c !important; border: 1px solid #181d27 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .resumo-card.azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .resumo-icon { background: #0e1325 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .resumo-card.azul .resumo-icon { background: rgba(18, 18, 18, 0.15) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .resumo-icon.laranja { background: #362a14 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .content-card { background: #12141b !important; border: 1px solid #1b1f27 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .filters { background: #0b101c !important; border: 1px solid #181d27 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .filters label { color: #bdc3ce !important; }
+html[data-tema='escuro'] app-consultas-agendadas .filters input, html[data-tema='escuro'] app-consultas-agendadas .filters select { border: 1px solid #232833 !important; background: #121212 !important; color: #cbd1dd !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-filtrar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-limpar { background: #252628 !important; color: #bdc3ce !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-limpar:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .consulta-card { background: #121212 !important; border: 1px solid #181d27 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .horario strong { color: #afbfe8 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .horario span { color: #aab3c2 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .pet-avatar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .pet-area strong, html[data-tema='escuro'] app-consultas-agendadas .info strong { color: #d2dcf0 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .pet-area span, html[data-tema='escuro'] app-consultas-agendadas .info span { color: #99a3b3 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .status { background: #0e1325 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .status.pendente { background: #362a14 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .status.cancelado { background: #2d1111 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-ver, html[data-tema='escuro'] app-consultas-agendadas .btn-confirmar, html[data-tema='escuro'] app-consultas-agendadas .btn-editar { background: #0e1325 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-cancelar-consulta, html[data-tema='escuro'] app-consultas-agendadas .btn-excluir { background: #230d10 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-ver:hover, html[data-tema='escuro'] app-consultas-agendadas .btn-confirmar:hover, html[data-tema='escuro'] app-consultas-agendadas .btn-editar:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-cancelar-consulta:hover, html[data-tema='escuro'] app-consultas-agendadas .btn-excluir:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .empty { background: #0b101c !important; border: 1px solid #181d27 !important; color: #a4aab5 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .footer-lista span { color: #98a0ae !important; }
+html[data-tema='escuro'] app-consultas-agendadas .pagination button { background: #252628 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .pagination button:hover, html[data-tema='escuro'] app-consultas-agendadas .pagination button.active { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .modal-overlay { background: rgba(196, 208, 238, 0.55) !important; }
+html[data-tema='escuro'] app-consultas-agendadas .modal { background: #0b101c !important; }
+html[data-tema='escuro'] app-consultas-agendadas .modal h2 { color: #afbfe8 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .modal label { color: #cbd1dd !important; }
+html[data-tema='escuro'] app-consultas-agendadas .modal input, html[data-tema='escuro'] app-consultas-agendadas .modal select, html[data-tema='escuro'] app-consultas-agendadas .modal textarea { border: 1px solid #232833 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-cancelar { background: #252628 !important; color: #bdc3ce !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-salvar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-agendadas .btn-cancelar:hover, html[data-tema='escuro'] app-consultas-agendadas .btn-salvar:hover { color: #e6e6e6 !important; }
+
+/* pages/adm/equipe-funcionarios/equipe-funcionarios.component.css */
+html[data-tema='escuro'] app-equipe-funcionarios .ajuda { background: linear-gradient(160deg, var(--accent-soft), #121212 70%) !important; }
+
+/* pages/adm/financeiro-adm/financeiro-adm.component.css */
+html[data-tema='escuro'] app-financeiro-adm .bar-despesa { background: #292c3b !important; }
+html[data-tema='escuro'] app-financeiro-adm .tooltip { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-financeiro-adm .dot-despesa { background: #292c3b !important; }
+
+/* pages/adm/header-adm/header-adm.component.css */
+html[data-tema='escuro'] app-header-adm { --side-accent: #202755 !important; --side-text: #dfe1ec !important; }
+html[data-tema='escuro'] app-header-adm .sidebar { color: #e6e6e6 !important; background: radial-gradient(circle at top left, rgba(93, 110, 211, 0.35), transparent 40%),
+    linear-gradient(180deg, #232f8f 0%, #848bdb 50%, #a0a7e3 100%) !important; border-right: 1px solid rgba(18, 18, 18, 0.05) !important; }
+html[data-tema='escuro'] app-header-adm .brand { border-bottom: 1px solid rgba(18, 18, 18, 0.1) !important; }
+html[data-tema='escuro'] app-header-adm .brand-icon { background: #121212 !important; }
+html[data-tema='escuro'] app-header-adm .profile-card { background: rgba(18, 18, 18, 0.07) !important; border: 1px solid rgba(18, 18, 18, 0.09) !important; }
+html[data-tema='escuro'] app-header-adm .profile-avatar { color: #daddf1 !important; background: rgba(32, 39, 85, 0.2) !important; border: 1px solid rgba(32, 39, 85, 0.3) !important; }
+html[data-tema='escuro'] app-header-adm .sidebar ul li a:hover:not(.active) { color: #e6e6e6 !important; background: rgba(18, 18, 18, 0.08) !important; }
+html[data-tema='escuro'] app-header-adm .sidebar ul li a.active { color: #e6e6e6 !important; background: linear-gradient(90deg, rgba(32, 39, 85, 0.22), rgba(32, 39, 85, 0.08)) !important; border-color: rgba(32, 39, 85, 0.18) !important; }
+html[data-tema='escuro'] app-header-adm .footer-divider { background: rgba(18, 18, 18, 0.1) !important; }
+html[data-tema='escuro'] app-header-adm .logout-button { border: 1px solid rgba(18, 18, 18, 0.1) !important; background: rgba(18, 18, 18, 0.03) !important; color: #eedddf !important; }
+html[data-tema='escuro'] app-header-adm .logout-button:hover { color: #e6e6e6 !important; }
+@media (max-width: 900px) {
+html[data-tema='escuro'] app-header-adm .mobile-bar { background: #121212 !important; border-bottom: 1px solid #1e2129 !important; }
+html[data-tema='escuro'] app-header-adm .hamburguer { border: 1px solid #1e2129 !important; background: #121212 !important; color: #b2b7e9 !important; }
+html[data-tema='escuro'] app-header-adm .mobile-avatar { background: #0e1225 !important; color: #a3abe4 !important; }
+}
+
+/* pages/adm/home-adm/home-adm.component.css */
+html[data-tema='escuro'] app-home-adm .kpi-icon { background: #13151d !important; }
+html[data-tema='escuro'] app-home-adm .plano-coroa { background: #13151d !important; }
+html[data-tema='escuro'] app-home-adm .resumo > div { background: #10131b !important; }
+html[data-tema='escuro'] app-home-adm .dia:hover { background: #10131b !important; }
+html[data-tema='escuro'] app-home-adm .dia.hoje .dia-numero { color: #e6e6e6 !important; }
+
+/* pages/adm/planos-adm/planos-adm.component.css */
+html[data-tema='escuro'] app-planos-adm .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-adm .chip.ativo .ponto { box-shadow: 0 0 0 2px rgba(18, 18, 18, 0.6) !important; }
+html[data-tema='escuro'] app-planos-adm .aviso-api code { background: #121212 !important; }
+html[data-tema='escuro'] app-planos-adm .btn.btn-cancelar-assinaturas:hover:not(:disabled) { background: #251111 !important; }
+
+/* pages/funcionario/ajuda-funcionario/ajuda-funcionario.component.css */
+html[data-tema='escuro'] app-ajuda-funcionario .faq li.aberta { background: #0e111b !important; }
+html[data-tema='escuro'] app-ajuda-funcionario .relato-previa { background: #0e111b !important; }
+
+/* pages/funcionario/clientes-funcionario/clientes-funcionario.component.css */
+html[data-tema='escuro'] app-clientes-funcionario .timeline li { background: #0e111b !important; }
+html[data-tema='escuro'] app-clientes-funcionario .prontuario-box { background: #121212 !important; }
+html[data-tema='escuro'] app-clientes-funcionario .avatar.esp-cao { background: #0e1225 !important; color: #a3abe4 !important; }
+html[data-tema='escuro'] app-clientes-funcionario .avatar.esp-gato { background: #302815 !important; color: #e3c99f !important; }
+html[data-tema='escuro'] app-clientes-funcionario .avatar.esp-ave { background: #1a2a23 !important; color: #a3e4ca !important; }
+html[data-tema='escuro'] app-clientes-funcionario .avatar.esp-coelho { background: #25111a !important; }
+html[data-tema='escuro'] app-clientes-funcionario .avatar.esp-reptil { background: #1c2a2a !important; color: #b2e9e4 !important; }
+html[data-tema='escuro'] app-clientes-funcionario .avatar.esp-outro { background: #171b22 !important; color: #adb3c3 !important; }
+html[data-tema='escuro'] app-clientes-funcionario .plano-badge { --cor-plano: #4f5870 !important; background: color-mix(in srgb, var(--cor-plano) 14%, #121212) !important; }
+html[data-tema='escuro'] app-clientes-funcionario .cobertura li { background: #0e111b !important; }
+html[data-tema='escuro'] app-clientes-funcionario .passo-num { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-clientes-funcionario .pet-escolha { background: #0e111b !important; }
+html[data-tema='escuro'] app-clientes-funcionario .servico-card.bloqueado, html[data-tema='escuro'] app-clientes-funcionario .servico-card:disabled { background: #10131b !important; }
+html[data-tema='escuro'] app-clientes-funcionario .horario-btn.ativo { color: #e6e6e6 !important; }
+
+/* pages/funcionario/consultas-funcionario/consultas-funcionario.component.css */
+html[data-tema='escuro'] app-consultas-funcionario .historico li { background: #0e111b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .faixa-consulta { background: #12141b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .vazio-suave { background: #10131b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .btn-antecipar:hover:not(:disabled) { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .menu-acoes button:hover, html[data-tema='escuro'] app-consultas-funcionario .menu-acoes button:focus-visible { background: #13161e !important; }
+html[data-tema='escuro'] app-consultas-funcionario .item-roxo .item-icone { background: #171125 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .slot.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .slot:disabled { background: #16171d !important; }
+html[data-tema='escuro'] app-consultas-funcionario .abas .letra { background: var(--accent-soft, #0e1225) !important; }
+html[data-tema='escuro'] app-consultas-funcionario .faixa-registro { background: #12161c !important; }
+html[data-tema='escuro'] app-consultas-funcionario .faixa-registro select { background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .checklist { background: #0e111b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .aviso-faixa { color: #ecdabd !important; }
+html[data-tema='escuro'] app-consultas-funcionario .adendo-form { border: 1px solid #201831 !important; background: #140e1f !important; }
+html[data-tema='escuro'] app-consultas-funcionario .busca-historico { border: 1px solid var(--accent-line, #171b32) !important; background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .chip-ano { background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .chip-ano.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .faixa-consulta { background: linear-gradient(0deg, #10141f, #10141f) !important; }
+html[data-tema='escuro'] app-consultas-funcionario .faixa-data { background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .bloco { background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .dados dt, html[data-tema='escuro'] app-consultas-funcionario .dados dd { border-bottom: 1px solid #171920 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .sobre-pet { background: #12141b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .contato { background: #12141b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .vazio-suave { border: 1px dashed #171b32 !important; background: #0b0f1d !important; }
+html[data-tema='escuro'] app-consultas-funcionario .etapas button { background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .etapas li.atual button { background: var(--accent-soft, #0e1225) !important; }
+html[data-tema='escuro'] app-consultas-funcionario .etapas li.atual .num { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .atalho-historico { background: #12141b !important; }
+html[data-tema='escuro'] app-consultas-funcionario .historico > li { background: #121212 !important; }
+html[data-tema='escuro'] app-consultas-funcionario .historico > li.aberto { border-color: var(--accent-line, #171b32) !important; }
+html[data-tema='escuro'] app-consultas-funcionario .hist-linha:hover { background: #0e111b !important; }
+
+/* pages/funcionario/header-funcionario/header-funcionario.component.css */
+html[data-tema='escuro'] app-header-funcionario { --side-accent: #202755 !important; --side-text: #dfe1ec !important; }
+html[data-tema='escuro'] app-header-funcionario .sidebar { color: #e6e6e6 !important; background: radial-gradient(circle at top left, rgba(93, 110, 211, 0.35), transparent 40%),
+    linear-gradient(180deg, #232f8f 0%, #848bdb 50%, #a0a7e3 100%) !important; border-right: 1px solid rgba(18, 18, 18, 0.05) !important; }
+html[data-tema='escuro'] app-header-funcionario .brand { border-bottom: 1px solid rgba(18, 18, 18, 0.1) !important; }
+html[data-tema='escuro'] app-header-funcionario .brand-icon { background: #121212 !important; }
+html[data-tema='escuro'] app-header-funcionario .profile-card { background: rgba(18, 18, 18, 0.07) !important; border: 1px solid rgba(18, 18, 18, 0.09) !important; }
+html[data-tema='escuro'] app-header-funcionario .profile-avatar { color: #daddf1 !important; background: rgba(32, 39, 85, 0.2) !important; border: 1px solid rgba(32, 39, 85, 0.3) !important; }
+html[data-tema='escuro'] app-header-funcionario .sidebar ul li a:hover:not(.active) { color: #e6e6e6 !important; background: rgba(18, 18, 18, 0.08) !important; }
+html[data-tema='escuro'] app-header-funcionario .sidebar ul li a.active { color: #e6e6e6 !important; background: linear-gradient(90deg, rgba(32, 39, 85, 0.22), rgba(32, 39, 85, 0.08)) !important; border-color: rgba(32, 39, 85, 0.18) !important; }
+html[data-tema='escuro'] app-header-funcionario .footer-divider { background: rgba(18, 18, 18, 0.1) !important; }
+html[data-tema='escuro'] app-header-funcionario .logout-button { border: 1px solid rgba(18, 18, 18, 0.1) !important; background: rgba(18, 18, 18, 0.03) !important; color: #eedddf !important; }
+html[data-tema='escuro'] app-header-funcionario .logout-button:hover { color: #e6e6e6 !important; }
+@media (max-width: 900px) {
+html[data-tema='escuro'] app-header-funcionario .mobile-bar { background: #121212 !important; border-bottom: 1px solid #1e2129 !important; }
+html[data-tema='escuro'] app-header-funcionario .hamburguer { border: 1px solid #1e2129 !important; background: #121212 !important; color: #b2b7e9 !important; }
+html[data-tema='escuro'] app-header-funcionario .mobile-avatar { background: #0e1225 !important; color: #a3abe4 !important; }
+}
+html[data-tema='escuro'] app-header-funcionario a.profile-card:hover { background: rgba(18, 18, 18, 0.12) !important; }
+
+/* pages/funcionario/home-funcionario/home-funcionario.component.css */
+html[data-tema='escuro'] app-home-funcionario .kpi-icon { background: #13151d !important; }
+html[data-tema='escuro'] app-home-funcionario .kpi-alerta { border-color: #422323 !important; }
+html[data-tema='escuro'] app-home-funcionario .lista li:hover { background: #0b0f1d !important; }
+
+/* pages/funcionario/perfil-funcionario/perfil-funcionario.component.css */
+html[data-tema='escuro'] app-perfil-funcionario .foto-btn { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-perfil-funcionario .campo input[readonly] { background: #10131b !important; }
+html[data-tema='escuro'] app-perfil-funcionario .resumo > div { background: #0e111b !important; }
+html[data-tema='escuro'] app-perfil-funcionario .kpi-icon { background: #13151d !important; }
+
+/* pages/funcionario/pets-funcionario/pets-funcionario.component.css */
+html[data-tema='escuro'] app-pets-funcionario .pets-page { background: radial-gradient(circle at top left, rgba(93, 110, 211, 0.10), transparent 34%),
+    linear-gradient(180deg, #10131b 0%, #171c22 100%) !important; color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .page-header h1 { color: #afbfe8 !important; }
+html[data-tema='escuro'] app-pets-funcionario .page-header p { color: #aab3c2 !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-novo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .filter-group, html[data-tema='escuro'] app-pets-funcionario .view-box { background: #121212 !important; border: 1px solid #1b1f27 !important; }
+html[data-tema='escuro'] app-pets-funcionario .filter-group span, html[data-tema='escuro'] app-pets-funcionario .view-box span { color: #9ba4b8 !important; }
+html[data-tema='escuro'] app-pets-funcionario .filter-group button { background: #0d1021 !important; color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .filter-group button.active, html[data-tema='escuro'] app-pets-funcionario .filter-group button:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .view-box strong { color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-card { background: #121212 !important; border: 1px solid #1b1f27 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-card:hover { border-color: #171e3c !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-avatar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-name-row h3 { color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-status { background: #16301f !important; color: #bfecd0 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-status.tratamento { background: #3e3719 !important; color: #e8c4af !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-meta span { color: #aab3c2 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-meta strong { color: #cbd6eb !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-divider { background: #181c23 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-tutor-row { background: #0c111e !important; border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-pets-funcionario .tutor-icon { background: #0e1325 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-tutor-row span { color: #97a0b0 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pet-tutor-row strong { color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-prontuario, html[data-tema='escuro'] app-pets-funcionario .btn-editar { background: #161b20 !important; color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-agendar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-excluir { background: #230d0d !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-prontuario:hover, html[data-tema='escuro'] app-pets-funcionario .btn-editar:hover { background: #10142a !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-excluir:hover { background: #2d1212 !important; }
+html[data-tema='escuro'] app-pets-funcionario .sem-pacientes { background: #121212 !important; color: #aab3c2 !important; border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-pets-funcionario .bottom-area { border-top: 1px solid #25282e !important; }
+html[data-tema='escuro'] app-pets-funcionario .bottom-area > span { color: #aab3c2 !important; }
+html[data-tema='escuro'] app-pets-funcionario .pagination button { border: 1px solid #181c23 !important; background: #121212 !important; color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .pagination button:hover, html[data-tema='escuro'] app-pets-funcionario .pagination .active { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal-fundo { background: rgba(196, 208, 238, 0.55) !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal { background: #121212 !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-fechar { background: #0d1021 !important; color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-fechar:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal h2 { color: #afbfe8 !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal label { color: #b3bbcb !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal input, html[data-tema='escuro'] app-pets-funcionario .modal select, html[data-tema='escuro'] app-pets-funcionario .modal textarea { border: 1px solid #232833 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal-pet-avatar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal-pet-header h3 { color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .modal-pet-header p { color: #aab3c2 !important; }
+html[data-tema='escuro'] app-pets-funcionario .prontuario-box { background: #0d1021 !important; }
+html[data-tema='escuro'] app-pets-funcionario .prontuario-box span { color: #9aa1ae !important; }
+html[data-tema='escuro'] app-pets-funcionario .prontuario-box p { color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-cancelar { background: #252628 !important; color: #c3d2ee !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-salvar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-pets-funcionario .btn-cancelar:hover { background: #333436 !important; }
+
+/* pages/publico/adocao/adocao.component.css */
+html[data-tema='escuro'] app-adocao { background: #121212 !important; }
+html[data-tema='escuro'] app-adocao .adocao-page { background: #121212 !important; }
+html[data-tema='escuro'] app-adocao .adocao-hero { background: #121212 !important; }
+html[data-tema='escuro'] app-adocao .adocao-badge { background: #1d1d1d !important; color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-content h1 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-content p { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-button { background: #a3a2e4 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-section { background: #363636 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-card { background: #121212 !important; }
+html[data-tema='escuro'] app-adocao .adocao-main-image-box { background: #292929 !important; }
+html[data-tema='escuro'] app-adocao .adocao-main-image[src=""], html[data-tema='escuro'] app-adocao .adocao-thumbs img[src=""], html[data-tema='escuro'] app-adocao .adocao-image-note img[src=""] { background: #292929 !important; }
+html[data-tema='escuro'] app-adocao .adocao-image-note { background: rgba(18, 18, 18, 0.92) !important; }
+html[data-tema='escuro'] app-adocao .adocao-image-note p { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-thumbs img { background: #292929 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-arrows button { border: 1px solid #d4d4d4 !important; background: #121212 !important; color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-arrows button:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-info h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-description { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-buttons a { background: #121212 !important; color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-profile-buttons a:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-adocao .adocao-steps-section { background: #121212 !important; }
+html[data-tema='escuro'] app-adocao .adocao-steps-section h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-adocao .adocao-step-card { background: #292929 !important; }
+html[data-tema='escuro'] app-adocao .adocao-step-image { background: #292929 !important; }
+html[data-tema='escuro'] app-adocao .adocao-step-badge { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-adocao .adocao-step-title { background: rgba(18, 18, 18, 0.92) !important; color: #eeeeee !important; }
+html[data-tema='escuro'] app-adocao .adocao-step-image[src=""] { background: #292929 !important; }
+
+/* pages/publico/cadastro/cadastro.component.css */
+html[data-tema='escuro'] app-cadastro { background: #12161c !important; }
+html[data-tema='escuro'] app-cadastro .btn-voltar { background: #121212 !important; border: 1px solid #20242c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-cadastro .cadastro-shell { background: #121212 !important; border: 1px solid #20242c !important; }
+html[data-tema='escuro'] app-cadastro .brand-panel { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-cadastro .brand-top p { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-cadastro .beneficio-icon { border: 1px solid rgba(18, 18, 18, 0.25) !important; }
+html[data-tema='escuro'] app-cadastro .brand-footer { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-cadastro .form-panel h2 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-cadastro .subtitle { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-cadastro .form-group label { color: #b8ccea !important; }
+html[data-tema='escuro'] app-cadastro .input-box { border: 1px solid #20242c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-cadastro .input-box:hover { border-color: #262e3d !important; }
+html[data-tema='escuro'] app-cadastro .input-icon { color: #a0aabc !important; }
+html[data-tema='escuro'] app-cadastro .input-box:focus-within .input-icon { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-cadastro .input-box input, html[data-tema='escuro'] app-cadastro .input-box select { color: #b8ccea !important; }
+html[data-tema='escuro'] app-cadastro .input-box input::placeholder { color: #a0aabc !important; }
+html[data-tema='escuro'] app-cadastro .select-box select.vazio { color: #a0aabc !important; }
+html[data-tema='escuro'] app-cadastro .select-arrow { color: #a0aabc !important; }
+html[data-tema='escuro'] app-cadastro .eye-btn { color: #a0aabc !important; }
+html[data-tema='escuro'] app-cadastro .eye-btn:hover { color: #a3b7e4 !important; background: #161c27 !important; }
+html[data-tema='escuro'] app-cadastro .strength-bar { background: #161c27 !important; }
+html[data-tema='escuro'] app-cadastro .password-strength.media p { color: #e4bfa3 !important; }
+html[data-tema='escuro'] app-cadastro .password-strength.forte p { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-cadastro .erro { color: #e2a19c !important; background: #21100f !important; border: 1px solid #3c1a18 !important; }
+html[data-tema='escuro'] app-cadastro .sucesso { color: #b1e8d3 !important; background: #1a2721 !important; border: 1px solid #324b3f !important; }
+html[data-tema='escuro'] app-cadastro .btn-submit { color: #b8ccea !important; }
+html[data-tema='escuro'] app-cadastro .spinner { border-top-color: #8dadde !important; }
+html[data-tema='escuro'] app-cadastro .login-link { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-cadastro .login-link a { color: #a3b7e4 !important; }
+
+/* pages/publico/contato/contato.component.css */
+html[data-tema='escuro'] app-contato { background: #13171d !important; }
+html[data-tema='escuro'] app-contato .contato-page { background: #13171d !important; }
+html[data-tema='escuro'] app-contato .contato-hero h1 { color: #becdec !important; }
+html[data-tema='escuro'] app-contato .contato-hero p { color: #b3bbc4 !important; }
+html[data-tema='escuro'] app-contato .info-card, html[data-tema='escuro'] app-contato .form-card { background: #121212 !important; border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-contato .info-card h2, html[data-tema='escuro'] app-contato .form-card h2 { color: #becdec !important; }
+html[data-tema='escuro'] app-contato .info-item { border-bottom: 1px solid #181c22 !important; }
+html[data-tema='escuro'] app-contato .info-item strong { color: #d7dee8 !important; }
+html[data-tema='escuro'] app-contato .info-item p { color: #aab3c2 !important; }
+html[data-tema='escuro'] app-contato .form-card label { color: #d7dee8 !important; }
+html[data-tema='escuro'] app-contato .form-card input, html[data-tema='escuro'] app-contato .form-card select, html[data-tema='escuro'] app-contato .form-card textarea { border: 1px solid #20242d !important; color: #d7dee8 !important; background: #0b0f1c !important; }
+html[data-tema='escuro'] app-contato .form-card input:focus, html[data-tema='escuro'] app-contato .form-card select:focus, html[data-tema='escuro'] app-contato .form-card textarea:focus { background: #121212 !important; }
+html[data-tema='escuro'] app-contato .form-card button { background: #aac5e6 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-contato .contato-location-left, html[data-tema='escuro'] app-contato .contato-location-right { border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-contato .contato-location-left { background-color: #20252b !important; }
+html[data-tema='escuro'] app-contato .contato-location-right { background-color: #20252b !important; }
+html[data-tema='escuro'] app-contato .contato-location-overlay { border: 1px solid rgba(18, 18, 18, 0.1) !important; }
+html[data-tema='escuro'] app-contato .contato-location-overlay h2 { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-contato .contato-location-overlay p { color: #e1e5ea !important; }
+html[data-tema='escuro'] app-contato .contato-map-overlay { background: rgba(18, 18, 18, 0.85) !important; }
+html[data-tema='escuro'] app-contato .contato-map-icon { background: #aac5e6 !important; }
+html[data-tema='escuro'] app-contato .contato-map-overlay h2 { color: #cbdbf0 !important; }
+html[data-tema='escuro'] app-contato .contato-map-overlay p { color: #bcc5d2 !important; }
+html[data-tema='escuro'] app-contato .contato-map-overlay:hover span { color: #a3abe4 !important; }
+html[data-tema='escuro'] app-contato .erro { background-color: #331b1d !important; border: 1px solid #3f2124 !important; }
+html[data-tema='escuro'] app-contato .contato-map-icon { background: #9dbce2 !important; }
+html[data-tema='escuro'] app-contato .contato-map-icon .material-icons { color: #e6e6e6 !important; }
+
+/* pages/publico/emergencia/emergencia.component.css */
+html[data-tema='escuro'] app-emergencia .emergencia-hero { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-content h1 { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-content p { color: #dbdbdb !important; }
+html[data-tema='escuro'] app-emergencia .btn-emergencia { background: #121212 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-emergencia .btn-emergencia:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-cuidados { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-cuidados-image img[src=""] { background: #303030 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-cuidados-content h2 { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-card { background: #121212 !important; border: 1px solid #2e2e2e !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-card:hover h3, html[data-tema='escuro'] app-emergencia .emergencia-card:hover p { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-card h3 { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-card p { color: #cdcdcd !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-section { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-section h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-img { background: #121212 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-img[src=""] { background: #121212 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text h3 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text p { color: #d2d2d2 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text span { color: #dbdbdb !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text h4 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text li { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text li::before { color: #a3abe4 !important; }
+html[data-tema='escuro'] app-emergencia .emergencia-final-text a { background: #e3e3e3 !important; color: #e6e6e6 !important; }
+
+/* pages/publico/esqueci-senha/esqueci-senha.component.css */
+html[data-tema='escuro'] app-esqueci-senha 500;600;700;800&display=swap');
+
+:host { background: #12161c !important; }
+html[data-tema='escuro'] app-esqueci-senha .esqueci-card { background: #121212 !important; border: 1px solid #1c202a !important; }
+html[data-tema='escuro'] app-esqueci-senha .esqueci-card h2 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-esqueci-senha .subtitle { color: #b6bbc4 !important; }
+html[data-tema='escuro'] app-esqueci-senha .form-group label { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-esqueci-senha .input-box { border: 1px solid #5e6578 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-esqueci-senha .input-box span { color: #a4aab6 !important; }
+html[data-tema='escuro'] app-esqueci-senha .input-box input { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-esqueci-senha .input-box input::placeholder { color: #929aa7 !important; }
+html[data-tema='escuro'] app-esqueci-senha .erro { background: #210f0f !important; border: 1px solid #3c1818 !important; }
+html[data-tema='escuro'] app-esqueci-senha .sucesso { color: #b4e9c8 !important; background: #112216 !important; border: 1px solid #22472f !important; }
+html[data-tema='escuro'] app-esqueci-senha .btn-submit { color: #b8ccea !important; }
+html[data-tema='escuro'] app-esqueci-senha .btn-submit:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-esqueci-senha .back-login { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-esqueci-senha .back-login:hover { color: #a3abe4 !important; }
+html[data-tema='escuro'] app-esqueci-senha .security-box { background: #171c22 !important; }
+html[data-tema='escuro'] app-esqueci-senha .security-icon { color: #9eabe3 !important; }
+html[data-tema='escuro'] app-esqueci-senha .security-box strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-esqueci-senha .security-box p { color: #b6bbc4 !important; }
+
+/* pages/publico/home-publico/home-usuario.component.css */
+html[data-tema='escuro'] app-home-usuario { background: #1b1714 !important; color: #bfc7d8 !important; }
+html[data-tema='escuro'] app-home-usuario .titulo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .subtitulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .selo { background: rgba(18, 18, 18, 0.14) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-home-usuario .selo-azul { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-home-usuario .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-home-usuario .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .btn-contorno-claro { color: #e6e6e6 !important; border: 1.5px solid rgba(18, 18, 18, 0.5) !important; }
+html[data-tema='escuro'] app-home-usuario .btn-contorno-claro:hover { background: rgba(18, 18, 18, 0.1) !important; }
+html[data-tema='escuro'] app-home-usuario .btn-contorno { background: #121212 !important; color: #a3b7e4 !important; border: 1.5px solid #20242c !important; }
+html[data-tema='escuro'] app-home-usuario .tags span { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-home-usuario .planos .titulo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-home-usuario .carregando { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-home-usuario .ciclo { background: rgba(18, 18, 18, 0.12) !important; }
+html[data-tema='escuro'] app-home-usuario .ciclo button { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-home-usuario .ciclo button.ativo { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .ciclo-off { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-card { background: #121212 !important; border: 1px solid #1e2129 !important; }
+html[data-tema='escuro'] app-home-usuario .faixa-nivel { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-nome h3 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-nome p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-preco { border-bottom: 1px solid #1e2129 !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-preco strong { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-preco.anual strong { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-preco small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-home-usuario .preco-de { color: #a0aabc !important; }
+html[data-tema='escuro'] app-home-usuario .preco-anual { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .economia { background: #1a2a23 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-home-usuario .nivel-beneficios .ico { stroke: #b1e8d3 !important; }
+html[data-tema='escuro'] app-home-usuario .b-texto { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .b-qtd { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .planos-pontos button { background: #161c27 !important; }
+html[data-tema='escuro'] app-home-usuario .planos-seta { background: #121212 !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .planos-seta:hover { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .faixa { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-home-usuario .home section.servicos { background: #161c27 !important; }
+html[data-tema='escuro'] app-home-usuario .adocao-card { background: #121212 !important; }
+html[data-tema='escuro'] app-home-usuario .adocao-intro strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .passo-num { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .passos strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .passos small { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .adocao-aviso { color: #a0aabc !important; }
+html[data-tema='escuro'] app-home-usuario .adocao-logo { background: #161c27 !important; }
+html[data-tema='escuro'] app-home-usuario .home section.sobre { background: #161c27 !important; }
+html[data-tema='escuro'] app-home-usuario .eyebrow { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-home-usuario .sobre-texto > p { color: #bfc7d8 !important; }
+html[data-tema='escuro'] app-home-usuario .numeros { border-top: 1px solid #262e3d !important; border-bottom: 1px solid #262e3d !important; }
+html[data-tema='escuro'] app-home-usuario .numeros div + div { border-left: 1px solid #262e3d !important; }
+html[data-tema='escuro'] app-home-usuario .numeros dt { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .numeros dd { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .sobre-selo { background: #121212 !important; }
+html[data-tema='escuro'] app-home-usuario .sobre-selo .ms { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .sobre-selo strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .sobre-selo small { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-home-usuario .valores { background: #121212 !important; }
+html[data-tema='escuro'] app-home-usuario .valor + .valor { border-left: 1px solid #20242c !important; }
+html[data-tema='escuro'] app-home-usuario .valor-icone { border: 1.5px solid #262e3d !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-home-usuario .valor h3 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-home-usuario .valor p { color: #b1bbcc !important; }
+@media (max-width: 620px) {
+html[data-tema='escuro'] app-home-usuario .valor + .valor { border-top: 1px solid #20242c !important; }
+}
+
+/* pages/publico/login/login.component.css */
+html[data-tema='escuro'] app-login { background: #12161c !important; }
+html[data-tema='escuro'] app-login .btn-voltar { background: #121212 !important; border: 1px solid #1c202a !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-login .login-shell { background: #121212 !important; border: 1px solid #1c202a !important; }
+html[data-tema='escuro'] app-login .brand-panel { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-login .brand-top p { color: #dfe2ec !important; }
+html[data-tema='escuro'] app-login .perfil-icon { border: 1px solid rgba(18, 18, 18, 0.25) !important; }
+html[data-tema='escuro'] app-login .perfis small { color: #dfe2ec !important; }
+html[data-tema='escuro'] app-login .brand-footer { color: #dfe2ec !important; }
+html[data-tema='escuro'] app-login .form-panel h2 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-login .subtitle { color: #b6bbc4 !important; }
+html[data-tema='escuro'] app-login .form-group label, html[data-tema='escuro'] app-login .label-row label { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-login .label-row a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-login .input-box { border: 1px solid #292d35 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-login .input-box:hover { border-color: #424b60 !important; }
+html[data-tema='escuro'] app-login .input-icon { color: #929aa7 !important; }
+html[data-tema='escuro'] app-login .input-box:focus-within .input-icon { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-login .input-box input { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-login .input-box input::placeholder { color: #929aa7 !important; }
+html[data-tema='escuro'] app-login .eye-btn { color: #a4aab6 !important; }
+html[data-tema='escuro'] app-login .eye-btn:hover { color: #a3b7e4 !important; background: #161c27 !important; }
+html[data-tema='escuro'] app-login .perfil-badge { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-login .remember { color: #b7bdca !important; }
+html[data-tema='escuro'] app-login .erro { color: #e2a19c !important; background-color: #21100f !important; border: 1px solid #3c1a18 !important; }
+html[data-tema='escuro'] app-login .btn-login { color: #b8ccea !important; }
+html[data-tema='escuro'] app-login .spinner { border-top-color: #8dadde !important; }
+html[data-tema='escuro'] app-login .divider { color: #929aa7 !important; }
+html[data-tema='escuro'] app-login .divider::before, html[data-tema='escuro'] app-login .divider::after { background: #1c202a !important; }
+html[data-tema='escuro'] app-login .register { color: #b6bbc4 !important; }
+html[data-tema='escuro'] app-login .register a { color: #a3b7e4 !important; }
+
+/* pages/publico/recuperar-senha.css */
+html[data-tema='escuro'] .passos li.atual .perfil-icon { color: #b8ccea !important; }
+html[data-tema='escuro'] .passos li.feito .perfil-icon { background: rgba(18, 18, 18, 0.12) !important; }
+html[data-tema='escuro'] .etapa { color: #a0aabc !important; }
+html[data-tema='escuro'] .sucesso { border: 1px solid #324b3f !important; background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] .codigo-input { border: 1px solid #292d35 !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] .codigo-input::placeholder { color: #e0e4eb !important; }
+html[data-tema='escuro'] .link-btn { color: #a3b7e4 !important; }
+html[data-tema='escuro'] .link-btn:disabled { color: #929aa7 !important; }
+html[data-tema='escuro'] .regras { color: #a0aabc !important; }
+html[data-tema='escuro'] .regras li.ok { color: #b1e8d3 !important; }
+
+/* pages/publico/reset-senha/reset-senha.component.css */
+html[data-tema='escuro'] app-reset-senha 500;600;700;800&display=swap');
+
+:host { background: #12161c !important; }
+html[data-tema='escuro'] app-reset-senha .reset-card { background: #121212 !important; border: 1px solid #1c202a !important; }
+html[data-tema='escuro'] app-reset-senha .reset-card h2 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-reset-senha .form-group label { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-reset-senha .input-box { border: 1px solid #5e6578 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-reset-senha .input-icon { color: #a4aab6 !important; }
+html[data-tema='escuro'] app-reset-senha .input-box input { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-reset-senha .input-box input::placeholder { color: #929aa7 !important; }
+html[data-tema='escuro'] app-reset-senha .eye-btn { color: #a4aab6 !important; }
+html[data-tema='escuro'] app-reset-senha .eye-btn:hover { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-reset-senha .erro { background: #210f0f !important; border: 1px solid #3c1818 !important; }
+html[data-tema='escuro'] app-reset-senha .sucesso { color: #b4e9c8 !important; background: #112216 !important; border: 1px solid #22472f !important; }
+html[data-tema='escuro'] app-reset-senha .btn-submit { color: #b8ccea !important; }
+html[data-tema='escuro'] app-reset-senha .btn-submit:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-reset-senha .back-login { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-reset-senha .back-login:hover { color: #9eabe3 !important; }
+html[data-tema='escuro'] app-reset-senha .security-box { background: #171c22 !important; }
+html[data-tema='escuro'] app-reset-senha .security-icon { color: #a3b7e4 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-reset-senha .security-box strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-reset-senha .security-box p { color: #b6bbc4 !important; }
+
+/* pages/publico/servicos/servicos.component.css */
+html[data-tema='escuro'] app-servicos { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-servicos .servicos-page { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-servicos .servicos-hero-text h1 { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos .servicos-hero-text p { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos .servicos-hero-button { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos .servicos-hero-button:hover { background: #8f97df !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-section { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-left h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-card { border: 1px solid #303030 !important; background: #121212 !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-card h3 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-card p { color: #e0e0e0 !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-right p { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-image { background: #292929 !important; }
+html[data-tema='escuro'] app-servicos .servicos-info-image[src=""] { background: #292929 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-section { background: #363636 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-box { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-preview { background: #212121 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-line { background: #a7a7a7 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-main-img[src=""] { background: #212121 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-preview::after { background: linear-gradient(to top, rgba(242, 242, 242, 0.55), transparent) !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-main-title { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-arrow { background: #121212 !important; color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-list h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-item { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-thumb { background: #212121 !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-info h3 { color: #eeeeee !important; }
+html[data-tema='escuro'] app-servicos .servicos-carousel-tags span { border: 1px solid #d4d4d4 !important; color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-section { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-arrows button { border: 1px solid #e3e3e3 !important; color: #eeeeee !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-arrows button:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-content h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-tags span { color: #b7bfe5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-content p { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-actions a { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-actions a:hover { background: #8b96dd !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-actions select { background: #121212 !important; color: #c9c9c9 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-main-img { background: #292929 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-thumbs img { background: #292929 !important; }
+html[data-tema='escuro'] app-servicos .servicos-tosa-main-img[src=""], html[data-tema='escuro'] app-servicos .servicos-tosa-thumbs img[src=""] { background: #292929 !important; }
+
+/* pages/publico/sobre-nos/sobre-nos.component.css */
+html[data-tema='escuro'] app-sobre-nos { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-page { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-content h1 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-content p { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-buttons a { border: 1px solid #d4d4d4 !important; background: #121212 !important; color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-buttons a:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-history-section { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-history-card { background: #121212 !important; border: 1px solid #303030 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-history-card h2 { color: #cbdbf0 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-history-card p { color: #cecece !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-card { background: #272727 !important; border: 1px solid #3c3c3c !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-card-blue { background: #94b4de !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-card h3 { color: #cbdbf0 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-card p { color: #dbdbdb !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-card-blue h3, html[data-tema='escuro'] app-sobre-nos .sobre-value-card-blue p { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-section { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-section h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-categories button { border: 1px solid #353535 !important; background: #121212 !important; color: #c9c9c9 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-categories button:hover { background: #e3e3e3 !important; border-color: #e3e3e3 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-card { background: #292929 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-image { background: #292929 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-image[src=""] { background: #292929 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-info { background: rgba(18, 18, 18, 0.78) !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-info h3 { color: #eeeeee !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-info p { color: #eeeeee !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-team-info button { background: #e3e3e3 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-values-section-final { background: #1c1c1c !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-values-section-final h2 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-final-card { background: #121212 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-final-card h3 { color: #e5e5e5 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-final-card p { color: #d2d2d2 !important; }
+html[data-tema='escuro'] app-sobre-nos .sobre-value-final-card:hover h3, html[data-tema='escuro'] app-sobre-nos .sobre-value-final-card:hover p { color: #e6e6e6 !important; }
+
+/* pages/usuario/agendamento/agendamento.component.css */
+html[data-tema='escuro'] app-agendamento { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .topo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .card { background: #121212 !important; }
+html[data-tema='escuro'] app-agendamento .carregando, html[data-tema='escuro'] app-agendamento .vazio { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-agendamento .btn-azul:not(:disabled):hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-agendamento .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .btn-contorno { background: #121212 !important; color: #a3b7e4 !important; border: 1.5px solid #262e3d !important; }
+html[data-tema='escuro'] app-agendamento .btn-texto { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .alerta.erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-agendamento .alerta.ok { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-agendamento .bloqueio-icone { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .bloqueio p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .etapa { border-bottom: 3px solid #20252c !important; color: #8997ac !important; }
+html[data-tema='escuro'] app-agendamento .etapa.atual, html[data-tema='escuro'] app-agendamento .etapa.feita { color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .etapa-num { background: #161c27 !important; }
+html[data-tema='escuro'] app-agendamento .etapa.atual .etapa-num, html[data-tema='escuro'] app-agendamento .etapa.feita .etapa-num { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-agendamento .pet { border: 2px solid #161c27 !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .pet.ativo { background: #12161c !important; }
+html[data-tema='escuro'] app-agendamento .pet-foto { background: #161c27 !important; }
+html[data-tema='escuro'] app-agendamento .selo-plano { background: color-mix(in srgb, var(--cor) 18%, #121212) !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .marca { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-agendamento .pet.sem-plano { background: #111419 !important; }
+html[data-tema='escuro'] app-agendamento .pet.sem-plano strong { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .sem { color: #8997ac !important; }
+html[data-tema='escuro'] app-agendamento .pet.sem-plano a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .resumo-plano { background: #12161c !important; }
+html[data-tema='escuro'] app-agendamento .resumo-plano .ponto { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-agendamento .resumo-plano a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .servico { border: 2px solid #161c27 !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .servico-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .servico:not(:disabled):hover { border-color: #262e3d !important; }
+html[data-tema='escuro'] app-agendamento .servico.ativo { background: #12161c !important; }
+html[data-tema='escuro'] app-agendamento .cota { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-agendamento .servico:disabled { background: #111419 !important; }
+html[data-tema='escuro'] app-agendamento .servico:disabled strong { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .servico[data-estado='esgotado'] .cota { color: #e3d19f !important; }
+html[data-tema='escuro'] app-agendamento .servico[data-estado='fora'] .cota { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .nota { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .nota .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .nota a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .data-linha label, html[data-tema='escuro'] app-agendamento .obs { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .rotulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .opcional { color: #8997ac !important; }
+html[data-tema='escuro'] app-agendamento input[type='date'], html[data-tema='escuro'] app-agendamento textarea { border: 1.5px solid #20242c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .horarios button { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-agendamento .horarios button.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-agendamento .horarios button:disabled { background: #181b1f !important; color: #7688a4 !important; border-color: #181b1f !important; }
+html[data-tema='escuro'] app-agendamento .aviso { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .ok-icone { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-agendamento .confirmacao > p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .resumo div { background: #12161c !important; }
+html[data-tema='escuro'] app-agendamento .resumo dt { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .acoes { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-agendamento .item + .item { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-agendamento .item-data { background: #161c27 !important; }
+html[data-tema='escuro'] app-agendamento .item-data small { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-agendamento .item-info small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-agendamento .status { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .status[data-status='em andamento'] { background: #352d14 !important; color: #eaddb8 !important; }
+html[data-tema='escuro'] app-agendamento .status[data-status='finalizado'] { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-agendamento .status[data-status='cancelado'] { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-agendamento .cancelar { color: #e29e9a !important; }
+html[data-tema='escuro'] app-agendamento .ver-pront { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-agendamento .item-pront { background: #12161c !important; }
+html[data-tema='escuro'] app-agendamento .ico-coroa { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+
+/* pages/usuario/cadastro-pet/cadastro-pet.component.css */
+html[data-tema='escuro'] app-cadastro-pet .cadastro-page { background: #191a1c !important; }
+html[data-tema='escuro'] app-cadastro-pet .page-title h1 { color: #becdec !important; }
+html[data-tema='escuro'] app-cadastro-pet .page-title p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-cadastro-pet .cadastro-card { background: #121212 !important; border: 1px solid #1e2026 !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-card, html[data-tema='escuro'] app-cadastro-pet .form-card { background: #121212 !important; border: 1px solid #1a1c23 !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-card h2 { color: #becdec !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-upload { background: #171b22 !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-upload img { border: 5px solid #121212 !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-placeholder { color: #6d7ea8 !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-upload span { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-cadastro-pet .photo-info { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-cadastro-pet .info-box { background: #15171e !important; border: 1px solid #1a1e27 !important; }
+html[data-tema='escuro'] app-cadastro-pet .info-box small { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-cadastro-pet .form-header h2 { color: #becdec !important; }
+html[data-tema='escuro'] app-cadastro-pet .field label { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-cadastro-pet .field input, html[data-tema='escuro'] app-cadastro-pet .field select { background: #181c22 !important; color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-cadastro-pet .field input:focus, html[data-tema='escuro'] app-cadastro-pet .field select:focus { background: #121212 !important; }
+html[data-tema='escuro'] app-cadastro-pet .field input::placeholder { color: #8a93a6 !important; }
+html[data-tema='escuro'] app-cadastro-pet .option-row button, html[data-tema='escuro'] app-cadastro-pet .color-row button { background: #181c22 !important; color: #c9d0db !important; }
+html[data-tema='escuro'] app-cadastro-pet .option-row button:hover, html[data-tema='escuro'] app-cadastro-pet .option-row button.active, html[data-tema='escuro'] app-cadastro-pet .color-row button:hover, html[data-tema='escuro'] app-cadastro-pet .color-row button.active { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-cadastro-pet .weight-field span { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-cadastro-pet .color-row button { background: #121212 !important; border: 1px solid #252628 !important; }
+html[data-tema='escuro'] app-cadastro-pet .color-row input { background: #121212 !important; border: 1px solid #252628 !important; }
+html[data-tema='escuro'] app-cadastro-pet .btn-confirmar { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-cadastro-pet .erro { background-color: #331b1d !important; border: 1px solid #3f2124 !important; }
+html[data-tema='escuro'] app-cadastro-pet .sucesso { color: #c5eece !important; background-color: #253629 !important; border: 1px solid #2e4232 !important; }
+
+/* pages/usuario/contato-usuario/contato-usuario.component.css */
+html[data-tema='escuro'] app-contato-usuario 500;600;700&display=swap');
+
+:host { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-contato-usuario .lead { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contato-usuario .canal { border: 1px solid #262e3d !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-contato-usuario .canal:hover { background: #121823 !important; }
+html[data-tema='escuro'] app-contato-usuario .canal svg { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contato-usuario .horario { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contato-usuario .painel { border: 1px solid #1e222c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-contato-usuario .sub { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contato-usuario .painel label { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contato-usuario .painel select, html[data-tema='escuro'] app-contato-usuario .painel textarea { border: 1px solid #262e3d !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-contato-usuario .contador { color: #8997ac !important; }
+html[data-tema='escuro'] app-contato-usuario .btn { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-contato-usuario .btn:hover:not(:disabled) { background: #8dadde !important; }
+html[data-tema='escuro'] app-contato-usuario .msg.ok { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-contato-usuario .msg.erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-contato-usuario .faq { border: 1px solid #1e222c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-contato-usuario .pergunta + .pergunta { border-top: 1px solid #151923 !important; }
+html[data-tema='escuro'] app-contato-usuario .pergunta button { color: #b8ccea !important; }
+html[data-tema='escuro'] app-contato-usuario .pergunta button svg { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contato-usuario .pergunta p { color: #b1bbcc !important; }
+
+/* pages/usuario/contratar-plano/contratar-plano.component.css */
+html[data-tema='escuro'] app-contratar-plano { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-contratar-plano .carregando { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .voltar { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .passos i { background: #20252c !important; }
+html[data-tema='escuro'] app-contratar-plano .card { background: #121212 !important; }
+html[data-tema='escuro'] app-contratar-plano .secao { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .secao-sub { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-contratar-plano .btn-azul:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-contratar-plano .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-contratar-plano .btn-contorno { background: #121212 !important; color: #a3b7e4 !important; border: 1.5px solid #262e3d !important; }
+html[data-tema='escuro'] app-contratar-plano .alerta.erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-contratar-plano .plano-escolhido small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .plano-escolhido p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-contratar-plano .radio { border: 2px solid #262e3d !important; }
+html[data-tema='escuro'] app-contratar-plano .pet, html[data-tema='escuro'] app-contratar-plano .metodo, html[data-tema='escuro'] app-contratar-plano .ciclo { border: 2px solid #161c27 !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-contratar-plano .pet.ativo, html[data-tema='escuro'] app-contratar-plano .metodo.ativo, html[data-tema='escuro'] app-contratar-plano .ciclo.ativo { background: #12161c !important; }
+html[data-tema='escuro'] app-contratar-plano .pet-foto { background: #161c27 !important; }
+html[data-tema='escuro'] app-contratar-plano .pet-info small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .inclusos .ms { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-contratar-plano .b-qtd { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .ciclo-topo { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .off { color: #b8ccea !important; }
+html[data-tema='escuro'] app-contratar-plano .ciclo-preco { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .ciclo-preco small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .termos { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .termos a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .caixa { border: 2px solid #262e3d !important; }
+html[data-tema='escuro'] app-contratar-plano .termos input:checked + .caixa { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-contratar-plano .metodo > .ms { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .metodo small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .campo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .campo input, html[data-tema='escuro'] app-contratar-plano .campo select { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-contratar-plano .select .ms { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .dica { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .bandeira { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .lembrar { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .alt-icone { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .alternativo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .alternativo small { color: #8997ac !important; }
+html[data-tema='escuro'] app-contratar-plano .resumo dt { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .total { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-contratar-plano .total strong { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-contratar-plano .seguro { color: #a0aabc !important; }
+html[data-tema='escuro'] app-contratar-plano .seguro .ms { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-contratar-plano .estado > p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-contratar-plano .girando { border: 5px solid #161c27 !important; }
+html[data-tema='escuro'] app-contratar-plano .ok-icone { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-contratar-plano .resumo-final div { background: #12161c !important; }
+html[data-tema='escuro'] app-contratar-plano .resumo-final dt { color: #a0aabc !important; }
+
+/* pages/usuario/contrato-plano/contrato-plano.component.css */
+html[data-tema='escuro'] app-contrato-plano .contrato-page { background: #191a1c !important; }
+html[data-tema='escuro'] app-contrato-plano .page-header h1 { color: #becdec !important; }
+html[data-tema='escuro'] app-contrato-plano .page-header p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-contrato-plano .contrato-card { background: #121212 !important; border: 1px solid #1e2026 !important; }
+html[data-tema='escuro'] app-contrato-plano .plano-info h2 { color: #becdec !important; }
+html[data-tema='escuro'] app-contrato-plano .contrato-texto { background: #14151c !important; }
+html[data-tema='escuro'] app-contrato-plano .contrato-texto h3 { color: #becdec !important; }
+html[data-tema='escuro'] app-contrato-plano .contrato-texto p { color: #c0c6cf !important; }
+html[data-tema='escuro'] app-contrato-plano .checkbox span { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-contrato-plano button { color: #e6e6e6 !important; }
+
+/* pages/usuario/header-usuario/header-usuario.component.css */
+html[data-tema='escuro'] app-header-usuario .header { background: #121212 !important; border-bottom: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-header-usuario .nav a, html[data-tema='escuro'] app-header-usuario .perfil-link { color: #eeeeee !important; }
+html[data-tema='escuro'] app-header-usuario .menu-mobile { background: #0d1021 !important; }
+html[data-tema='escuro'] app-header-usuario .menu-mobile:hover { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-header-usuario .perfil-card { background: #121212 !important; border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-header-usuario .perfil-card a { color: #eeeeee !important; }
+html[data-tema='escuro'] app-header-usuario .perfil-card a:hover { background: #0d1021 !important; }
+html[data-tema='escuro'] app-header-usuario .avatar { background: #0d1021 !important; }
+html[data-tema='escuro'] app-header-usuario .avatar:hover { background: #0f1427 !important; }
+html[data-tema='escuro'] app-header-usuario .avatar-card { background: #121212 !important; border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-header-usuario .avatar-card button { color: #eeeeee !important; }
+html[data-tema='escuro'] app-header-usuario .avatar-card button:hover { background: #0d1021 !important; }
+@media (max-width: 900px) {
+html[data-tema='escuro'] app-header-usuario .nav { background: #121212 !important; border: 1px solid #181c23 !important; }
+html[data-tema='escuro'] app-header-usuario .nav a:hover, html[data-tema='escuro'] app-header-usuario .perfil-link:hover { background: #0d1021 !important; }
+html[data-tema='escuro'] app-header-usuario .perfil-card { background: #12141a !important; }
+}
+html[data-tema='escuro'] app-header-usuario .avatar-card { background-color: #121212 !important; border: 1px solid #1b1c22 !important; }
+html[data-tema='escuro'] app-header-usuario .dropdown-header { color: #bfbfbf !important; }
+html[data-tema='escuro'] app-header-usuario .dropdown-divider { background: #252525 !important; }
+html[data-tema='escuro'] app-header-usuario .avatar-card a { color: #dbdbdb !important; }
+html[data-tema='escuro'] app-header-usuario .avatar-card a:hover { background-color: #0d1021 !important; }
+html[data-tema='escuro'] app-header-usuario .btn-dropdown-logout:hover { background-color: #200c0c !important; }
+html[data-tema='escuro'] app-header-usuario .dropdown-icon { color: #b7b7b7 !important; }
+
+/* pages/usuario/listar-cadastro-pet/listar-cadastro-pet.component.css */
+html[data-tema='escuro'] app-listar-cadastro-pet { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pets-topo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-azul:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-contorno { background: #121212 !important; color: #a3b7e4 !important; border: 1.5px solid #262e3d !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-texto { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .alerta.ok { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .alerta.erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .vazio { background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .vazio-icone { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .vazio p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pet-item { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pet-foto { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pet-item-info small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta.saida { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .alerta.saida { background: #352d14 !important; color: #eee3c6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .alerta.saida button { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta.sem { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta[data-nivel='bronze'] { background: #30241c !important; color: #e7c4ab !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta[data-nivel='prata'] { background: #1b1d22 !important; color: #bbc2cd !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta[data-nivel='ouro'] { background: #352d14 !important; color: #eaddb8 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etiqueta[data-nivel='diamante'] { background: #16262c !important; color: #a9d5e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pet-novo { border: 1.5px dashed #262e3d !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pet-novo:hover { background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pet-detalhe { background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .detalhe-nome p { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .info-grade div { background: #12161c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .info-grade dt { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-card { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-coroa { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-coroa[data-nivel='prata'] { background: #4a5566 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-texto small { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .vazio-plano { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .vazio-plano .plano-texto small { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .observacoes p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .detalhe-acoes { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-excluir { color: #e29e9a !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .janela-fundo { background: rgba(194, 207, 237, 0.55) !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .janela { background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .fechar { background: #12161c !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .foto-upload > .ms { border: 2px dashed #262e3d !important; background: #12161c !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .foto-upload small { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .foto-formatos { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .campos label, html[data-tema='escuro'] app-listar-cadastro-pet .campo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .campos input, html[data-tema='escuro'] app-listar-cadastro-pet .campos select, html[data-tema='escuro'] app-listar-cadastro-pet .campos textarea { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .select .ms { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .com-unidade span { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .porte { background: #12161c !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .porte strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .porte .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .unidade { background: #161c27 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .unidade button { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .unidade button.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etapas-texto { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .etapas-barras i { background: #20252c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .foto-vazia { background: #161c27 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .camera { border: 3px solid #121212 !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .rotulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .opcional { color: #8997ac !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .opcao { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .opcao:hover { border-color: #262e3d !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .opcao.ativa { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .sobre-topo { background: #12161c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .sobre-topo small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .chip { border: 1.5px solid #20242c !important; background: #121212 !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .chip.ativo { background: #161c27 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .chip.amarelo.ativo { background: #352d14 !important; color: #eaddb8 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .contador { color: #8997ac !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet textarea.invalido { background: #200c0c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-check { border: 1.5px solid #161c27 !important; background: #12161c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-check small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .caixa { border: 2px solid #262e3d !important; background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-check input:checked + .caixa { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .plano-check input:checked ~ span:last-child strong { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pata-botao { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .final > p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .girando { border: 5px solid #161c27 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .ok-icone { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .aviso-icone { background: #352d14 !important; color: #e3d19f !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .final-resumo div { background: #12161c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .final-resumo dt { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .motivo { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-mais { border: 1px solid #20242c !important; background: #121212 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .btn-mais:hover, html[data-tema='escuro'] app-listar-cadastro-pet .btn-mais.aberto { border-color: #262e3d !important; background: #12161c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .menu-pet-lista { border: 1px solid #20242c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .menu-pet-lista button { color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .menu-pet-lista button:hover { background: #12161c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .menu-icone.azul { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .menu-icone.roxo { background: #171125 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .menu-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pront-sub { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .linha-tempo::before { background: #20242c !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .lt-ponto { border: 3px solid #121212 !important; box-shadow: 0 0 0 1px #262e3d !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .lt-card { border: 1px solid #20242c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .lt-topo { border-bottom: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .lt-topo strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .lt-topo span { color: #a0aabc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pront-vazio-grande { background: #12161c !important; color: #b1bbcc !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pront-vazio-grande .ms { color: #8997ac !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .pront-vazio-grande strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-listar-cadastro-pet .ico-coroa { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+
+/* pages/usuario/meu-plano/meu-plano.component.css */
+html[data-tema='escuro'] app-meu-plano { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-meu-plano .topo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-meu-plano .carregando { color: #a0aabc !important; }
+html[data-tema='escuro'] app-meu-plano .alerta.erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-meu-plano .alerta.ok { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-meu-plano .orfao { background: #352d14 !important; color: #eee3c6 !important; }
+html[data-tema='escuro'] app-meu-plano .orfao .ms { color: #e3d19f !important; }
+html[data-tema='escuro'] app-meu-plano .orfao button { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-meu-plano .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-meu-plano .btn-azul:not(:disabled):hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-meu-plano .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-meu-plano .btn-claro { background: rgba(18, 18, 18, 0.12) !important; color: #e6e6e6 !important; border: 1.5px solid rgba(18, 18, 18, 0.35) !important; }
+html[data-tema='escuro'] app-meu-plano .vazio { background: #121212 !important; }
+html[data-tema='escuro'] app-meu-plano .vazio-icone { background: #161c27 !important; }
+html[data-tema='escuro'] app-meu-plano .vazio p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-meu-plano .rotulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-meu-plano .pet { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-meu-plano .pet-foto { background: #161c27 !important; }
+html[data-tema='escuro'] app-meu-plano .pet-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-meu-plano .card { background: #121212 !important; }
+html[data-tema='escuro'] app-meu-plano .cartao-plano { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-meu-plano .coroa svg { fill: #e6e6e6 !important; stroke: #e6e6e6 !important; }
+html[data-tema='escuro'] app-meu-plano .cp-nome small { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-meu-plano .selo-ativo { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-meu-plano .cp-preco { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-meu-plano .cp-preco strong { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-meu-plano .cp-linha { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-meu-plano .cp-dados div { background: rgba(18, 18, 18, 0.08) !important; }
+html[data-tema='escuro'] app-meu-plano .cp-dados dt { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-meu-plano .inclusos .ms { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-meu-plano .b-qtd { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-meu-plano .cp-periodo-topo { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-meu-plano .cp-barra { background: rgba(18, 18, 18, 0.15) !important; }
+html[data-tema='escuro'] app-meu-plano .selo-cancelado { background: #352d14 !important; color: #eaddb8 !important; }
+html[data-tema='escuro'] app-meu-plano .cp-cancelado { background: rgba(18, 18, 18, 0.08) !important; }
+html[data-tema='escuro'] app-meu-plano .cp-cancelado p { color: #dee3ed !important; }
+html[data-tema='escuro'] app-meu-plano .nota { color: #a0aabc !important; }
+html[data-tema='escuro'] app-meu-plano .ilimitado { color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-meu-plano .esgotado { color: #e29e9a !important; }
+html[data-tema='escuro'] app-meu-plano .barra { background: #161c27 !important; }
+html[data-tema='escuro'] app-meu-plano .sem-plano { background: #121212 !important; }
+html[data-tema='escuro'] app-meu-plano .sem-plano p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-meu-plano .escolher h2 { color: #e6e6e6 !important; }
+
+/* pages/usuario/minha-conta/minha-conta.component.css */
+html[data-tema='escuro'] app-minha-conta { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .sub { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .voltar { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .card { background: #121212 !important; }
+html[data-tema='escuro'] app-minha-conta .card-topo a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .avisos li + li { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-minha-conta .aviso { color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .aviso small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .aviso-icone { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .aviso-icone[data-tom='verde'] { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-minha-conta .aviso-icone[data-tom='amarelo'] { background: #352d14 !important; color: #e3d19f !important; }
+html[data-tema='escuro'] app-minha-conta .vazio { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .vazio-card .grande { color: #8997ac !important; }
+html[data-tema='escuro'] app-minha-conta .vazio-card p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .dados-topo small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .dados div { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-minha-conta .dados dt { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .nota { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .nota .ms { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .nota a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .btn-azul { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-minha-conta .btn-azul:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-minha-conta .btn-contorno { background: #121212 !important; color: #a3b7e4 !important; border: 1.5px solid #262e3d !important; }
+html[data-tema='escuro'] app-minha-conta .btn-texto { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .btn-perigo { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-minha-conta .alerta { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-minha-conta .cartao { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-minha-conta .cartao.principal { background: #8dadde !important; }
+html[data-tema='escuro'] app-minha-conta .selo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .cartao-base { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-minha-conta .cartao-acoes { border-top: 1px solid rgba(18, 18, 18, 0.15) !important; }
+html[data-tema='escuro'] app-minha-conta .cartao-acoes button { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-minha-conta .cartao-acoes .perigo { color: #f1dcda !important; }
+html[data-tema='escuro'] app-minha-conta .form label { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .form input:not([type='checkbox']) { border: 1.5px solid #20242c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .erro { color: #e29e9a !important; }
+html[data-tema='escuro'] app-minha-conta .toggle { border-top: 1px solid #161a21 !important; }
+html[data-tema='escuro'] app-minha-conta .toggle small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .toggle i { background: #262e3d !important; }
+html[data-tema='escuro'] app-minha-conta .toggle i::after { background: #121212 !important; }
+html[data-tema='escuro'] app-minha-conta .linha-acao small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .circulo { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .zona { color: #e29e9a !important; }
+html[data-tema='escuro'] app-minha-conta .perigo-card .circulo { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-minha-conta .abas { background: #161c27 !important; }
+html[data-tema='escuro'] app-minha-conta .abas button { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .abas button.ativa { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .texto-legal p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .atualizado { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .form-dados label { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .form-dados input { border: 1.5px solid #262e3d !important; background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .form-dados .travado input { background: #12161c !important; color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .btn-texto { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .msg.ok { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-minha-conta .msg.erro { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-minha-conta .avatar { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-minha-conta .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .cabeca { border-bottom: 1px solid #1e222c !important; }
+html[data-tema='escuro'] app-minha-conta .sobre { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .cabeca-email { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .resumo { border: 1px solid #1e222c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-minha-conta .resumo > div + div { border-left: 1px solid #1e222c !important; }
+html[data-tema='escuro'] app-minha-conta .r-rotulo { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .resumo a, html[data-tema='escuro'] app-minha-conta .painel-topo a { color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-minha-conta .painel { border: 1px solid #1e222c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-minha-conta .painel-topo { border-bottom: 1px solid #151923 !important; }
+html[data-tema='escuro'] app-minha-conta .painel-vazio { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .pets-lista li + li { border-top: 1px solid #151923 !important; }
+html[data-tema='escuro'] app-minha-conta .pets-lista a { color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .pets-lista a:hover { background: #11131a !important; }
+html[data-tema='escuro'] app-minha-conta .pet-av { background: #151920 !important; }
+html[data-tema='escuro'] app-minha-conta .pet-txt small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .pet-plano { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .seta { color: #808fab !important; }
+html[data-tema='escuro'] app-minha-conta .info div + div { border-top: 1px solid #151923 !important; }
+html[data-tema='escuro'] app-minha-conta .info dt { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .config { border: 1px solid #1e222c !important; background: #121212 !important; }
+html[data-tema='escuro'] app-minha-conta .config > * { border-top: 1px solid #151923 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-minha-conta .config > *:nth-child(odd) { border-right: 1px solid #151923 !important; }
+html[data-tema='escuro'] app-minha-conta .config > *:hover { background: #11131a !important; }
+html[data-tema='escuro'] app-minha-conta .config > * > .ms:first-child { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-minha-conta .config small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .config .sair, html[data-tema='escuro'] app-minha-conta .config .sair > .ms:first-child { color: #e29e9a !important; }
+@media (max-width: 620px) {
+html[data-tema='escuro'] app-minha-conta .resumo > div + div { border-top: 1px solid #1e222c !important; }
+html[data-tema='escuro'] app-minha-conta .config > *:nth-child(2) { border-top: 1px solid #151923 !important; }
+}
+html[data-tema='escuro'] app-minha-conta .status-conta small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-minha-conta .circulo.verde { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-minha-conta .lista-seg .linha-acao + .linha-acao { border-top: 1px solid #151923 !important; }
+html[data-tema='escuro'] app-minha-conta .tag-sessao { background: #1a2721 !important; color: #b1e8d3 !important; }
+html[data-tema='escuro'] app-minha-conta .dicas { color: #b1bbcc !important; }
+
+/* pages/usuario/pagamento-plano/pagamento-plano.component.css */
+html[data-tema='escuro'] app-pagamento-plano .pagamento-page { background: #202021 !important; }
+html[data-tema='escuro'] app-pagamento-plano .page-header h1 { color: #becdec !important; }
+html[data-tema='escuro'] app-pagamento-plano .page-header p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-pagamento-plano .payment-card { background: #121212 !important; }
+html[data-tema='escuro'] app-pagamento-plano .section-title span { background: #0e1325 !important; }
+html[data-tema='escuro'] app-pagamento-plano .section-title h2 { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-pagamento-plano .form-box { background: #151920 !important; }
+html[data-tema='escuro'] app-pagamento-plano .field label { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-pagamento-plano .field input { background: #121212 !important; color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-pagamento-plano .cards-row { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-pagamento-plano .cards-row small { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-pagamento-plano .summary-box { background: #0e1325 !important; }
+html[data-tema='escuro'] app-pagamento-plano .summary-box h3 { color: #becdec !important; }
+html[data-tema='escuro'] app-pagamento-plano .summary-box p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-pagamento-plano .secure-note { background: #151920 !important; color: #b0b5bd !important; }
+html[data-tema='escuro'] app-pagamento-plano .confirm-btn { color: #e6e6e6 !important; }
+
+/* pages/usuario/plano-sucesso/plano-sucesso.component.css */
+html[data-tema='escuro'] app-plano-sucesso .success-page { background: #191a1c !important; }
+html[data-tema='escuro'] app-plano-sucesso .page-header h1 { color: #becdec !important; }
+html[data-tema='escuro'] app-plano-sucesso .page-header p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-plano-sucesso .success-card { background: #121212 !important; }
+html[data-tema='escuro'] app-plano-sucesso .success-icon { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-sucesso .success-card h2 { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-plano-sucesso .success-description { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-plano-sucesso .plan-info { background: #0b0f1d !important; border: 1px solid #171a23 !important; }
+html[data-tema='escuro'] app-plano-sucesso .plan-top h3 { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-plano-sucesso .plan-top small { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-plano-sucesso .benefits div { background: #121212 !important; color: #c9d0db !important; border: 1px solid #171a23 !important; }
+html[data-tema='escuro'] app-plano-sucesso .tutor-card { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-sucesso .tutor-card button { background: rgba(18, 18, 18, 0.18) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-sucesso .consultation-box { background: #0b0f1d !important; border: 1px solid #171a23 !important; }
+html[data-tema='escuro'] app-plano-sucesso .consultation-box strong { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-plano-sucesso .consultation-box p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-plano-sucesso .consultation-box button { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-sucesso .profile-btn { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-plano-sucesso .change-btn { color: #b0b5bd !important; }
+
+/* pages/usuario/planos-pet/planos-pet.component.css */
+html[data-tema='escuro'] app-planos-pet .planos-page { background: #191a1c !important; }
+html[data-tema='escuro'] app-planos-pet .page-header h1 { color: #becdec !important; }
+html[data-tema='escuro'] app-planos-pet .page-header p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card { background: #121212 !important; border: 1px solid #1e2026 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-top small { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card:hover .plano-top span, html[data-tema='escuro'] app-planos-pet .plano-card:hover h2, html[data-tema='escuro'] app-planos-pet .plano-card:hover .price, html[data-tema='escuro'] app-planos-pet .plano-card:hover li { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card h2 { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-planos-pet .price { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card li { color: #c0c6cf !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card li::before { background: #0e1325 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card:hover li::before { background: rgba(18, 18, 18, 0.2) !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card button { background: #171b22 !important; }
+html[data-tema='escuro'] app-planos-pet .plano-card:hover button { background: #121212 !important; }
+html[data-tema='escuro'] app-planos-pet .info-section { background: #121212 !important; border: 1px solid #1e2026 !important; }
+html[data-tema='escuro'] app-planos-pet .editorial span { color: #e1c696 !important; }
+html[data-tema='escuro'] app-planos-pet .editorial h2 { color: #dfe5f1 !important; }
+html[data-tema='escuro'] app-planos-pet .editorial p { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-planos-pet .mini-cards div { background: #14151c !important; }
+html[data-tema='escuro'] app-planos-pet .mini-cards strong { color: #becdec !important; }
+html[data-tema='escuro'] app-planos-pet .mini-cards small { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-planos-pet .modal-card { background: #121212 !important; }
+html[data-tema='escuro'] app-planos-pet .modal-close { background: #171a1f !important; color: #becdec !important; }
+html[data-tema='escuro'] app-planos-pet .modal-tag { background: #0e1325 !important; }
+html[data-tema='escuro'] app-planos-pet .modal-card h2 { color: #becdec !important; }
+html[data-tema='escuro'] app-planos-pet .modal-description { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-planos-pet .modal-price { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-pet .modal-benefits div { background: #14151c !important; }
+html[data-tema='escuro'] app-planos-pet .modal-benefits span { background: #0e1325 !important; }
+html[data-tema='escuro'] app-planos-pet .modal-benefits p { color: #c9d0db !important; }
+html[data-tema='escuro'] app-planos-pet .modal-action { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-planos-pet .escolha-pet strong { color: #afbfe8 !important; }
+html[data-tema='escuro'] app-planos-pet .escolha-pet-lista button { border: 1px solid #232730 !important; background: #121212 !important; color: #afbfe8 !important; }
+html[data-tema='escuro'] app-planos-pet .escolha-pet-lista button small { color: #b0b5bd !important; }
+html[data-tema='escuro'] app-planos-pet .escolha-pet-lista button.ativo { background: #0e1225 !important; }
+
+/* pages/usuario/servicos-plano/servicos-plano.component.css */
+html[data-tema='escuro'] app-servicos-plano 500;600;700;800&display=swap');
+
+:host { background: #12161c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-plano .topo p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-servicos-plano .carregando, html[data-tema='escuro'] app-servicos-plano .nada { color: #a0aabc !important; }
+html[data-tema='escuro'] app-servicos-plano .btn-amarelo { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-plano .vazio { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos-plano .vazio-icone { background: #161c27 !important; }
+html[data-tema='escuro'] app-servicos-plano .vazio p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-servicos-plano .pet { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-plano .pet-foto { background: #161c27 !important; }
+html[data-tema='escuro'] app-servicos-plano .pet-texto small { color: #a0aabc !important; }
+html[data-tema='escuro'] app-servicos-plano .pet-texto small.com-plano { color: #e3d0a0 !important; }
+html[data-tema='escuro'] app-servicos-plano .busca { border: 1.5px solid #161c27 !important; background: #121212 !important; color: #a0aabc !important; }
+html[data-tema='escuro'] app-servicos-plano .busca input { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-plano .aviso { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos-plano .upgrade { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-plano .aviso p, html[data-tema='escuro'] app-servicos-plano .upgrade p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-servicos-plano .upgrade p { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-servicos-plano .coroa { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-plano .coroa svg { fill: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-plano .card { background: #8dadde center / cover no-repeat !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-servicos-plano .card.sem-foto { background-image: linear-gradient(135deg, #21479B, #8dadde) !important; }
+html[data-tema='escuro'] app-servicos-plano .card-icone { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-servicos-plano .cadeado { background: rgba(141, 173, 222, 0.85) !important; }
+html[data-tema='escuro'] app-servicos-plano .card-info { background: linear-gradient(transparent, rgba(141, 173, 222, 0.96) 55%) !important; }
+html[data-tema='escuro'] app-servicos-plano .card-info small { color: #e0e4eb !important; }
+html[data-tema='escuro'] app-servicos-plano .selo { background: rgba(18, 18, 18, 0.16) !important; }
+html[data-tema='escuro'] app-servicos-plano .selo-bloq { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-plano .agendar { color: #b8ccea !important; }
+html[data-tema='escuro'] app-servicos-plano .passos li { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos-plano .passos span { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-servicos-plano .passos small { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-servicos-plano .janela { background: #121212 !important; }
+html[data-tema='escuro'] app-servicos-plano .janela-icone { background: #161c27 !important; color: #a8b9e6 !important; }
+html[data-tema='escuro'] app-servicos-plano .janela p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-servicos-plano .btn-texto { color: #b1bbcc !important; }
+
+/* components/confirmar-sair/confirmar-sair.component.ts */
+html[data-tema='escuro'] app-confirmar-sair .card { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-confirmar-sair .icone { background: #161c27 !important; color: #a3b7e4 !important; }
+html[data-tema='escuro'] app-confirmar-sair p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-confirmar-sair .sair { background: #8dadde !important; color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-confirmar-sair .ficar { background: #151920 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-confirmar-sair .ficar:hover:not(:disabled) { background: #161c27 !important; }
+
+/* components/excluir-pet/excluir-pet.component.ts */
+html[data-tema='escuro'] app-excluir-pet .janela { background: #121212 !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-excluir-pet .icone { background: #261313 !important; color: #e29e9a !important; }
+html[data-tema='escuro'] app-excluir-pet p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-excluir-pet p strong { color: #b8ccea !important; }
+html[data-tema='escuro'] app-excluir-pet .periodo { border: 1px solid #1e222c !important; }
+html[data-tema='escuro'] app-excluir-pet .periodo div + div { border-left: 1px solid #1e222c !important; }
+html[data-tema='escuro'] app-excluir-pet .periodo span { color: #a0aabc !important; }
+html[data-tema='escuro'] app-excluir-pet .perigo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-excluir-pet .claro { background: #151920 !important; color: #b8ccea !important; }
+
+/* components/icone-pet/icone-pet.component.ts */
+html[data-tema='escuro'] app-icone-pet { color: #a3b7e4 !important; }
+
+/* components/preferencias/preferencias.component.ts */
+html[data-tema='escuro'] app-preferencias .abrir { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-preferencias .abrir:hover { background: #8dadde !important; }
+html[data-tema='escuro'] app-preferencias .painel { background: #121212 !important; color: #d8ddf0 !important; }
+html[data-tema='escuro'] app-preferencias h2 { color: #cdd0f0 !important; }
+html[data-tema='escuro'] app-preferencias .fechar { background: #171b22 !important; color: #b8bed0 !important; }
+html[data-tema='escuro'] app-preferencias legend { color: #b8bed0 !important; }
+html[data-tema='escuro'] app-preferencias .opcoes button { border: 1px solid #272b35 !important; background: #121212 !important; color: #d8ddf0 !important; }
+html[data-tema='escuro'] app-preferencias .opcoes button.ativo { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-preferencias .restaurar { border: 1px solid #272b35 !important; background: #12161c !important; color: #a3b7e4 !important; }
+
+/* components/prontuario-documento/prontuario-documento.component.ts */
+html[data-tema='escuro'] app-prontuario-documento .folha { background: #121212 !important; color: #cfd7e9 !important; }
+html[data-tema='escuro'] app-prontuario-documento .titulo-doc h3 { color: #b8ccea !important; }
+html[data-tema='escuro'] app-prontuario-documento .titulo-doc p { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-prontuario-documento .identificacao { border: 1px solid #20242c !important; background: #20242c !important; }
+html[data-tema='escuro'] app-prontuario-documento .identificacao div { background: #10151b !important; }
+html[data-tema='escuro'] app-prontuario-documento .identificacao small, html[data-tema='escuro'] app-prontuario-documento .campo small, html[data-tema='escuro'] app-prontuario-documento .sinais th { color: #a0aabc !important; }
+html[data-tema='escuro'] app-prontuario-documento .identificacao strong { color: #cdd0f0 !important; }
+html[data-tema='escuro'] app-prontuario-documento .identificacao span { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-prontuario-documento .ocorrencia { background: #0f1220 !important; }
+html[data-tema='escuro'] app-prontuario-documento .ocorrencia span { color: #abb0bd !important; }
+html[data-tema='escuro'] app-prontuario-documento .sinais th { border-bottom: 1px solid #20242c !important; }
+html[data-tema='escuro'] app-prontuario-documento .sinais td { color: #cdd0f0 !important; }
+html[data-tema='escuro'] app-prontuario-documento .secao h4 { border-bottom: 1px solid #20242c !important; color: #b8ccea !important; }
+html[data-tema='escuro'] app-prontuario-documento .secao h4 span { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-prontuario-documento .receita span { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-prontuario-documento .adendo { background: #130c1f !important; }
+html[data-tema='escuro'] app-prontuario-documento .adendo small { color: #abb0bd !important; }
+html[data-tema='escuro'] app-prontuario-documento .assinatura { color: #b1bbcc !important; }
+html[data-tema='escuro'] app-prontuario-documento .linha-assinatura { border-top: 1px solid #b2bedc !important; }
+html[data-tema='escuro'] app-prontuario-documento .linha-assinatura strong { color: #cdd0f0 !important; }
+html[data-tema='escuro'] app-prontuario-documento .hash { color: #969eb2 !important; }
+html[data-tema='escuro'] app-prontuario-documento .rascunho { color: #e3c99f !important; }
+
+/* components/prontuario-resumo/prontuario-resumo.component.ts */
+html[data-tema='escuro'] app-prontuario-resumo .card { background: linear-gradient(180deg, #121212 0%, #0b0f1c 100%) !important; color: var(--ink, #d8ddf0) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .ocorrencia, html[data-tema='escuro'] app-prontuario-resumo .adendo { background: #0d1023 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .adendo { background: #150f21 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .ocorrencia[data-tipo='reagendada'] { background: #150f21 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .ocorrencia[data-tipo='cancelada'] { background: #221111 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .oc-tag { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .oc-meta { color: var(--ink-soft, #adb3c3) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .topo h4 { color: var(--navy-950, #cdd0f0) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .meta { color: var(--ink-soft, #adb3c3) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .selo.ok { background: #1a2a23 !important; color: #b7ead4 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .selo.rascunho { background: #302815 !important; color: #ead7b6 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .chips li { background: #13161f !important; }
+html[data-tema='escuro'] app-prontuario-resumo .chips small { color: var(--ink-mute, #abb0bd) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .chips strong { color: var(--navy-950, #cdd0f0) !important; }
+html[data-tema='escuro'] app-prontuario-resumo dl div { border-bottom: 1px solid #171b22 !important; }
+html[data-tema='escuro'] app-prontuario-resumo dt { color: var(--ink-mute, #abb0bd) !important; }
+html[data-tema='escuro'] app-prontuario-resumo dd { color: var(--ink, #d8ddf0) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .secao { background: #12141b !important; }
+html[data-tema='escuro'] app-prontuario-resumo .secao h5 { color: var(--navy-800, #a3abe4) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .letra { color: #e6e6e6 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .secao dl div { border-bottom-color: #1c1f26 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .presc th { color: var(--ink-mute, #abb0bd) !important; }
+html[data-tema='escuro'] app-prontuario-resumo .presc td { background: #121212 !important; border-top: 1px solid #1c1f26 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .assinatura { background: #15231b !important; color: #c3e0d2 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .hash { color: #b3c5bc !important; }
+html[data-tema='escuro'] app-prontuario-resumo .nota-adendo { color: #ad9cd8 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .ver-mais { background: #0e1225 !important; color: #a3abe4 !important; }
+html[data-tema='escuro'] app-prontuario-resumo .ver-mais:hover { background: #12162f !important; }
+
+/* styles.css */
+html[data-tema='escuro'], html[data-tema='escuro'] { background-color: #1b1b1b !important; color: #e6e6e6 !important; }

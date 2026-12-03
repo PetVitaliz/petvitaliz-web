@@ -6,51 +6,51 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
       </div>
       <div>
-        <h1>Planos de assinatura</h1>
-        <p>Os planos que os tutores veem no site e no app.</p>
+        <h1>{{ 'Planos de assinatura' | t }}</h1>
+        <p>{{ 'Os planos que os tutores veem no site e no app.' | t }}</p>
       </div>
     </div>
 
     <div class="header-actions">
       <!-- Mensal / Anual (igual ao mobile) -->
-      <div class="ciclo" role="group" aria-label="Ciclo de cobrança">
-        <button type="button" [class.ativo]="ciclo === 'mensal'" (click)="ciclo = 'mensal'">Mensal</button>
+      <div class="ciclo" role="group" [attr.aria-label]="'Ciclo de cobrança' | t">
+        <button type="button" [class.ativo]="ciclo === 'mensal'" (click)="ciclo = 'mensal'">{{ 'Mensal' | t }}</button>
         <button type="button" [class.ativo]="ciclo === 'anual'" (click)="ciclo = 'anual'">
-          Anual
-          <span class="selo-off">até {{ maiorEconomia }}% off</span>
+          {{ 'Anual' | t }}
+          <span class="selo-off">{{ 'até' | t }} {{ (maiorEconomia) | t }}{{ '% off' | t }}</span>
         </button>
       </div>
 
       <button type="button" class="btn btn-ghost btn-cancelar-assinaturas" (click)="confirmandoCancelamento = true" [disabled]="cancelandoAssinaturas">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
-        {{ cancelandoAssinaturas ? 'Cancelando...' : 'Cancelar planos contratados' }}
+        {{ (cancelandoAssinaturas ? 'Cancelando...' : 'Cancelar planos contratados') | t }}
       </button>
 
       <button type="button" class="btn btn-primary" (click)="novoPlano()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        Novo plano
+        {{ 'Novo plano' | t }}
       </button>
     </div>
   </header>
 
   <div class="alert aviso aviso-pagina" *ngIf="avisoPagina" [class.alert-ok]="avisoPagina.tipo === 'ok'" [class.alert-erro]="avisoPagina.tipo === 'erro'">
-    <span>{{ avisoPagina.texto }}</span>
-    <button type="button" class="link-action" (click)="avisoPagina = null">Fechar</button>
+    <span>{{ (avisoPagina.texto) | t }}</span>
+    <button type="button" class="link-action" (click)="avisoPagina = null">{{ 'Fechar' | t }}</button>
   </div>
 
   <div class="alert alert-erro aviso" *ngIf="erroCarregar">
-    {{ erroCarregar }}
-    <button type="button" class="link-action" (click)="carregarPlanos()">Tentar novamente</button>
+    {{ (erroCarregar) | t }}
+    <button type="button" class="link-action" (click)="carregarPlanos()">{{ 'Tentar novamente' | t }}</button>
   </div>
 
   <!-- Faltam níveis do app -->
   <div class="alert alert-info aviso faltando" *ngIf="!carregando && !erroCarregar && niveisFaltando.length > 0">
     <span>
-      Faltam no sistema os planos do app:
-      <strong *ngFor="let n of niveisFaltando; let ultimo = last">{{ n.nome.replace('Plano ', '') }}{{ ultimo ? '' : ', ' }}</strong>.
+      {{ 'Faltam no sistema os planos do app:' | t }}
+      <strong *ngFor="let n of niveisFaltando; let ultimo = last">{{ (n.nome.replace('Plano ', '')) | t }}{{ (ultimo ? '' : ', ') | t }}</strong>.
     </span>
     <button type="button" class="btn btn-soft btn-sm" (click)="cadastrarPlanosDoApp()" [disabled]="cadastrandoPadroes">
-      {{ cadastrandoPadroes ? 'Cadastrando...' : 'Cadastrar planos do app' }}
+      {{ (cadastrandoPadroes ? 'Cadastrando...' : 'Cadastrar planos do app') | t }}
     </button>
   </div>
 
@@ -61,9 +61,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
       </span>
       <div>
-        <span>Planos ativos</span>
-        <strong>{{ carregando ? '–' : planos.length }}</strong>
-        <small>{{ 4 - niveisFaltando.length }} de 4 níveis do app</small>
+        <span>{{ 'Planos ativos' | t }}</span>
+        <strong>{{ (carregando ? '–' : planos.length) | t }}</strong>
+        <small>{{ (4 - niveisFaltando.length) | t }} {{ 'de 4 níveis do app' | t }}</small>
       </div>
     </div>
 
@@ -72,9 +72,9 @@
         <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       </span>
       <div>
-        <span>Assinantes</span>
-        <strong>{{ carregandoAssinantes ? '–' : assinantes.length }}</strong>
-        <small>{{ apiTemPlanoDoCliente ? 'pets com plano ativo' : 'aguardando dados da API' }}</small>
+        <span>{{ 'Assinantes' | t }}</span>
+        <strong>{{ (carregandoAssinantes ? '–' : assinantes.length) | t }}</strong>
+        <small>{{ (apiTemPlanoDoCliente ? 'pets com plano ativo' : 'aguardando dados da API') | t }}</small>
       </div>
     </div>
 
@@ -83,9 +83,9 @@
         <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
       </span>
       <div>
-        <span>Receita mensal estimada</span>
-        <strong>{{ moeda(receitaMensalEstimada) }}</strong>
-        <small>assinantes × preço mensal</small>
+        <span>{{ 'Receita mensal estimada' | t }}</span>
+        <strong>{{ (moeda(receitaMensalEstimada)) | t }}</strong>
+        <small>{{ 'assinantes × preço mensal' | t }}</small>
       </div>
     </div>
   </section>
@@ -93,7 +93,7 @@
   <!-- CARDS DOS PLANOS -->
   <div class="loading-state" *ngIf="carregando">
     <div class="loader"></div>
-    <span>Carregando planos...</span>
+    <span>{{ 'Carregando planos...' | t }}</span>
   </div>
 
   <section class="niveis" *ngIf="!carregando">
@@ -101,48 +101,48 @@
       [class.destaque]="p.nivel === 'ouro'"
       [style.--cor-nivel]="corDo(p.nivel)">
 
-      <span class="faixa" *ngIf="p.nivel === 'ouro'">Mais escolhido</span>
+      <span class="faixa" *ngIf="p.nivel === 'ouro'">{{ 'Mais escolhido' | t }}</span>
 
       <div class="nivel-topo">
         <span class="coroa" [style.background]="corDo(p.nivel)">
           <svg viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
         </span>
         <div class="nivel-nome">
-          <h2>{{ nomeCurto(p) }}</h2>
-          <p>{{ p.resumo }}</p>
+          <h2>{{ (nomeCurto(p)) | t }}</h2>
+          <p>{{ (p.resumo) | t }}</p>
         </div>
       </div>
 
       <div class="nivel-preco" [class.anual]="ciclo === 'anual'">
-        <span class="preco-de" *ngIf="ciclo === 'anual' && economia(p) > 0">{{ moeda(p.mensal) }}</span>
-        <strong>{{ moeda(precoPorMes(p)) }}</strong><small>/mês</small>
+        <span class="preco-de" *ngIf="ciclo === 'anual' && economia(p) > 0">{{ (moeda(p.mensal)) | t }}</span>
+        <strong>{{ (moeda(precoPorMes(p))) | t }}</strong><small>{{ '/mês' | t }}</small>
         <div class="preco-anual" *ngIf="ciclo === 'anual'">
-          {{ moeda(totalAnual(p)) }}/ano
-          <span class="economia" *ngIf="economia(p) > 0">economia de {{ economia(p) }}%</span>
+          {{ (moeda(totalAnual(p))) | t }}{{ '/ano' | t }}
+          <span class="economia" *ngIf="economia(p) > 0">economia de {{ (economia(p)) | t }}%</span>
         </div>
         <div class="preco-anual" *ngIf="ciclo === 'mensal'">
-          ou {{ moeda(p.anual) }}/mês no anual
+          ou {{ (moeda(p.anual)) | t }}{{ '/mês no anual' | t }}
         </div>
       </div>
 
       <ul class="nivel-beneficios">
         <li *ngFor="let b of p.beneficios">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-          <span class="b-texto">{{ b.texto }}</span>
-          <span class="b-qtd">{{ b.quantidade }}</span>
+          <span class="b-texto">{{ (b.texto) | t }}</span>
+          <span class="b-qtd">{{ (b.quantidade) | t }}</span>
         </li>
       </ul>
 
       <div class="nivel-rodape">
         <span class="assinantes-nivel">
           <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>
-          {{ assinantesDo(p) }} {{ assinantesDo(p) === 1 ? 'assinante' : 'assinantes' }}
+          {{ (assinantesDo(p)) | t }} {{ (assinantesDo(p) === 1 ? 'assinante' : 'assinantes') | t }}
         </span>
         <div class="acoes">
-          <button type="button" class="icon-btn" title="Editar" (click)="editar(p)">
+          <button type="button" class="icon-btn" [attr.title]="'Editar' | t" (click)="editar(p)">
             <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           </button>
-          <button type="button" class="icon-btn icon-btn-danger" title="Excluir" (click)="excluir(p)">
+          <button type="button" class="icon-btn icon-btn-danger" [attr.title]="'Excluir' | t" (click)="excluir(p)">
             <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
           </button>
         </div>
@@ -154,8 +154,8 @@
       <span class="novo-icone">
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
       </span>
-      <strong>Adicionar plano</strong>
-      <small>Bronze, Prata, Ouro, Diamante ou personalizado</small>
+      <strong>{{ 'Adicionar plano' | t }}</strong>
+      <small>{{ 'Bronze, Prata, Ouro, Diamante ou personalizado' | t }}</small>
     </button>
   </section>
 
@@ -163,76 +163,74 @@
   <article class="panel panel-flush assinantes">
     <div class="panel-head">
       <div>
-        <h3>Quem contratou</h3>
-        <p>Pets com plano ativo</p>
+        <h3>{{ 'Quem contratou' | t }}</h3>
+        <p>{{ 'Pets com plano ativo' | t }}</p>
       </div>
       <label class="search search-sm">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input maxlength="60" type="text" placeholder="Buscar pet ou tutor" [(ngModel)]="buscaAssinante">
+        <input maxlength="60" type="text" [placeholder]="'Buscar pet ou tutor' | t" [(ngModel)]="buscaAssinante">
       </label>
     </div>
 
     <div class="chips chips-assinantes">
       <button type="button" class="chip" [class.ativo]="filtroAssinantes === 'todos'" (click)="filtroAssinantes = 'todos'">
-        Todos <span class="chip-count">{{ assinantes.length }}</span>
+        {{ 'Todos' | t }} <span class="chip-count">{{ (assinantes.length) | t }}</span>
       </button>
       <ng-container *ngFor="let p of planos">
         <button type="button" class="chip" *ngIf="p.id_produto"
           [class.ativo]="filtroAssinantes === p.id_produto" (click)="filtroAssinantes = p.id_produto ?? 'todos'">
           <i class="ponto" [style.background]="corDo(p.nivel)"></i>
-          {{ nomeCurto(p) }}
-          <span class="chip-count">{{ assinantesDo(p) }}</span>
+          {{ (nomeCurto(p)) | t }}
+          <span class="chip-count">{{ (assinantesDo(p)) | t }}</span>
         </button>
       </ng-container>
     </div>
 
     <div class="loading-state" *ngIf="carregandoAssinantes">
       <div class="loader"></div>
-      <span>Carregando assinantes...</span>
+      <span>{{ 'Carregando assinantes...' | t }}</span>
     </div>
 
     <ng-container *ngIf="!carregandoAssinantes">
       <div class="alert alert-info aviso-api" *ngIf="!apiTemPlanoDoCliente">
-        A API de clientes ainda não informa qual plano cada pet contratou. Assim que o backend
-        passar a enviar o campo <code>plano</code> em <code>/adm/listar/clientes</code>,
-        os assinantes aparecem aqui automaticamente.
+        {{ 'A API de clientes ainda não informa qual plano cada pet contratou. Assim que o backend passar a enviar o campo' | t }} <code>plano</code> em <code>{{ '/adm/listar/clientes' | t }}</code>{{ ', os assinantes aparecem aqui automaticamente.' | t }}
       </div>
 
       <div class="table-wrap" *ngIf="apiTemPlanoDoCliente">
         <table class="tbl">
           <thead>
             <tr>
-              <th>Pet</th>
-              <th>Tutor</th>
-              <th>Telefone</th>
-              <th>Plano</th>
-              <th>Status</th>
+              <th>{{ 'Pet' | t }}</th>
+              <th>{{ 'Tutor' | t }}</th>
+              <th>{{ 'Telefone' | t }}</th>
+              <th>{{ 'Plano' | t }}</th>
+              <th>{{ 'Status' | t }}</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let a of assinantesFiltrados">
-              <td class="cell-strong">{{ a.pet }}</td>
-              <td>{{ a.tutor }}</td>
-              <td class="cell-muted">{{ a.telefone }}</td>
+              <td class="cell-strong">{{ (a.pet) | t }}</td>
+              <td>{{ (a.tutor) | t }}</td>
+              <td class="cell-muted">{{ (a.telefone) | t }}</td>
               <td>
                 <ng-container *ngIf="planoDoAssinante(a) as pa; else semPlanoCadastrado">
                   <span class="selo-nivel">
                     <i class="ponto" [style.background]="corDo(pa.nivel)"></i>
-                    {{ nomeCurto(pa) }}
+                    {{ (nomeCurto(pa)) | t }}
                   </span>
                 </ng-container>
                 <ng-template #semPlanoCadastrado>
-                  <span class="selo-nivel">{{ a.planoTexto }}</span>
+                  <span class="selo-nivel">{{ (a.planoTexto) | t }}</span>
                 </ng-template>
               </td>
               <td>
                 <span class="pill" [class.pill-ok]="a.status === 'Ativo'" [class.pill-muted]="a.status !== 'Ativo'">
-                  <i></i>{{ a.status }}
+                  <i></i>{{ (a.status) | t }}
                 </span>
               </td>
             </tr>
             <tr *ngIf="assinantesFiltrados.length === 0">
-              <td colspan="5" class="empty">Nenhum assinante encontrado.</td>
+              <td colspan="5" class="empty">{{ 'Nenhum assinante encontrado.' | t }}</td>
             </tr>
           </tbody>
         </table>
@@ -251,91 +249,91 @@
           <svg viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
         </span>
         <div>
-          <h2>{{ modoEdicao ? 'Editar plano' : 'Novo plano' }}</h2>
-          <p>Os valores aparecem para os tutores no site e no app.</p>
+          <h2>{{ (modoEdicao ? 'Editar plano' : 'Novo plano') | t }}</h2>
+          <p>{{ 'Os valores aparecem para os tutores no site e no app.' | t }}</p>
         </div>
       </div>
-      <button type="button" class="icon-btn" (click)="fecharModal()" [disabled]="salvando" aria-label="Fechar">
+      <button type="button" class="icon-btn" (click)="fecharModal()" [disabled]="salvando" [attr.aria-label]="'Fechar' | t">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="modal-body">
-      <div class="alert alert-erro aviso" *ngIf="mensagemErro">{{ mensagemErro }}</div>
-      <div class="alert alert-ok aviso" *ngIf="mensagemSucesso">{{ mensagemSucesso }}</div>
+      <div class="alert alert-erro aviso" *ngIf="mensagemErro">{{ (mensagemErro) | t }}</div>
+      <div class="alert alert-ok aviso" *ngIf="mensagemSucesso">{{ (mensagemSucesso) | t }}</div>
 
       <div class="campo">
-        <label>Nível</label>
+        <label>{{ 'Nível' | t }}</label>
         <div class="seletor-nivel">
           <button type="button" *ngFor="let n of niveis"
             [class.ativo]="form.nivel === n.id" [style.--cor-nivel]="n.cor"
             [disabled]="salvando" (click)="trocarNivelDoForm(n.id)">
             <i class="ponto" [style.background]="n.cor"></i>
-            {{ n.nome.replace('Plano ', '') }}
+            {{ (n.nome.replace('Plano ', '')) | t }}
           </button>
           <button type="button"
             [class.ativo]="form.nivel === 'personalizado'" [style.--cor-nivel]="corDo('personalizado')"
             [disabled]="salvando" (click)="trocarNivelDoForm('personalizado')">
             <i class="ponto" [style.background]="corDo('personalizado')"></i>
-            Personalizado
+            {{ 'Personalizado' | t }}
           </button>
         </div>
-        <small *ngIf="!modoEdicao && form.nivel !== 'personalizado'">Já vem preenchido com os valores do app. Ajuste o que quiser.</small>
+        <small *ngIf="!modoEdicao && form.nivel !== 'personalizado'">{{ 'Já vem preenchido com os valores do app. Ajuste o que quiser.' | t }}</small>
       </div>
 
       <div class="form-grid form-espaco">
         <div class="campo span-2">
-          <label>Nome do plano</label>
-          <input maxlength="40" type="text" [(ngModel)]="form.nome" placeholder="Ex: Plano Ouro" [disabled]="salvando">
+          <label>{{ 'Nome do plano' | t }}</label>
+          <input maxlength="40" type="text" [(ngModel)]="form.nome" [placeholder]="'Ex: Plano Ouro' | t" [disabled]="salvando">
         </div>
 
         <div class="campo">
-          <label>Preço mensal (R$/mês)</label>
+          <label>{{ 'Preço mensal (R$/mês)' | t }}</label>
           <input appSoNumeros [maxDigitos]="7" type="number" min="0" step="0.01" [(ngModel)]="form.mensal" [disabled]="salvando">
         </div>
 
         <div class="campo">
-          <label>Preço no plano anual (R$/mês)</label>
+          <label>{{ 'Preço no plano anual (R$/mês)' | t }}</label>
           <input appSoNumeros [maxDigitos]="7" type="number" min="0" step="0.01" [(ngModel)]="form.anual" [disabled]="salvando">
           <small *ngIf="form.mensal && form.anual">
-            {{ moeda(form.anual * 12) }}/ano · economia de {{ economia(form) }}%
+            {{ (moeda(form.anual * 12)) | t }}{{ '/ano · economia de' | t }} {{ (economia(form)) | t }}%
           </small>
         </div>
 
         <div class="campo span-2">
-          <label>Resumo</label>
-          <input maxlength="120" type="text" [(ngModel)]="form.resumo" placeholder="Ex: + exames e consultas ilimitadas" [disabled]="salvando">
+          <label>{{ 'Resumo' | t }}</label>
+          <input maxlength="120" type="text" [(ngModel)]="form.resumo" [placeholder]="'Ex: + exames e consultas ilimitadas' | t" [disabled]="salvando">
         </div>
       </div>
 
       <div class="beneficios-form">
         <div class="beneficios-topo">
-          <span class="campo-label">Benefícios</span>
+          <span class="campo-label">{{ 'Benefícios' | t }}</span>
           <button type="button" class="link-action" *ngIf="form.nivel !== 'personalizado'"
             (click)="restaurarPadraoDoApp()" [disabled]="salvando">
-            Usar padrão do app
+            {{ 'Usar padrão do app' | t }}
           </button>
         </div>
 
         <div class="beneficio-linha" *ngFor="let b of form.beneficios; let i = index">
-          <input maxlength="60" type="text" [(ngModel)]="b.texto" placeholder="Benefício (ex: Banho e Tosa)" [disabled]="salvando">
-          <input maxlength="15" type="text" class="qtd" [(ngModel)]="b.quantidade" placeholder="2x/mês" [disabled]="salvando">
-          <button type="button" class="icon-btn icon-btn-danger" title="Remover" (click)="removerBeneficio(i)" [disabled]="salvando">
+          <input maxlength="60" type="text" [(ngModel)]="b.texto" [placeholder]="'Benefício (ex: Banho e Tosa)' | t" [disabled]="salvando">
+          <input maxlength="15" type="text" class="qtd" [(ngModel)]="b.quantidade" [placeholder]="'2x/mês' | t" [disabled]="salvando">
+          <button type="button" class="icon-btn icon-btn-danger" [attr.title]="'Remover' | t" (click)="removerBeneficio(i)" [disabled]="salvando">
             <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
 
         <button type="button" class="btn btn-soft btn-sm" (click)="adicionarBeneficio()" [disabled]="salvando">
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          Adicionar benefício
+          {{ 'Adicionar benefício' | t }}
         </button>
       </div>
     </div>
 
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="fecharModal()" [disabled]="salvando">Cancelar</button>
+      <button type="button" class="btn btn-ghost" (click)="fecharModal()" [disabled]="salvando">{{ 'Cancelar' | t }}</button>
       <button type="button" class="btn btn-primary" (click)="salvar()" [disabled]="salvando">
-        {{ salvando ? 'Salvando...' : 'Salvar plano' }}
+        {{ (salvando ? 'Salvando...' : 'Salvar plano') | t }}
       </button>
     </div>
   </div>
@@ -348,12 +346,12 @@
       <div class="modal-icon">
         <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
       </div>
-      <h2>Excluir {{ planoParaExcluir.nome }}?</h2>
-      <p>O plano deixa de aparecer para os tutores.</p>
+      <h2>{{ 'Excluir' | t }} {{ (planoParaExcluir.nome) | t }}?</h2>
+      <p>{{ 'O plano deixa de aparecer para os tutores.' | t }}</p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="planoParaExcluir = null">Cancelar</button>
-      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">Excluir</button>
+      <button type="button" class="btn btn-ghost" (click)="planoParaExcluir = null">{{ 'Cancelar' | t }}</button>
+      <button type="button" class="btn btn-danger" (click)="confirmarExclusao()">{{ 'Excluir' | t }}</button>
     </div>
   </div>
 </div>
@@ -364,12 +362,12 @@
       <div class="modal-icon">
         <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
       </div>
-      <h2>Cancelar todos os planos contratados?</h2>
-      <p>Todos os tutores ficam sem plano e precisam assinar de novo. Os planos continuam cadastrados. Essa ação não pode ser desfeita.</p>
+      <h2>{{ 'Cancelar todos os planos contratados?' | t }}</h2>
+      <p>{{ 'Todos os tutores ficam sem plano e precisam assinar de novo. Os planos continuam cadastrados. Essa ação não pode ser desfeita.' | t }}</p>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" (click)="confirmandoCancelamento = false">Voltar</button>
-      <button type="button" class="btn btn-danger" (click)="cancelarTodasAssinaturas()">Cancelar todos</button>
+      <button type="button" class="btn btn-ghost" (click)="confirmandoCancelamento = false">{{ 'Voltar' | t }}</button>
+      <button type="button" class="btn btn-danger" (click)="cancelarTodasAssinaturas()">{{ 'Cancelar todos' | t }}</button>
     </div>
   </div>
 </div>

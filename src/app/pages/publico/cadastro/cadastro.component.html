@@ -2,7 +2,7 @@
 
   <a routerLink="/" class="btn-voltar">
     <span class="ms">arrow_back</span>
-    Voltar para a home
+    {{ 'Voltar para a home' | t }}
   </a>
 
   <div class="cadastro-shell">
@@ -14,33 +14,33 @@
       <span class="deco deco-2"></span>
 
       <div class="brand-top">
-        <a routerLink="/" class="brand-logo" aria-label="PetVitaliz, ir para a home"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
-        <h1>Comece a cuidar do seu pet com a gente</h1>
-        <p>Crie sua conta de tutor em menos de um minuto.</p>
+        <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
+        <h1>{{ 'Comece a cuidar do seu pet com a gente' | t }}</h1>
+        <p>{{ 'Crie sua conta de tutor em menos de um minuto.' | t }}</p>
       </div>
 
       <ul class="beneficios">
 
         <li>
           <span class="beneficio-icon ms">calendar_month</span>
-          Agende consultas online
+          {{ 'Agende consultas online' | t }}
         </li>
 
         <li>
           <span class="beneficio-icon ms">description</span>
-          Histórico de saúde do pet
+          {{ 'Histórico de saúde do pet' | t }}
         </li>
 
         <li>
           <span class="beneficio-icon ms">verified_user</span>
-          Planos de saúde para pets
+          {{ 'Planos de saúde para pets' | t }}
         </li>
 
       </ul>
 
       <p class="brand-footer">
         <span class="ms">lock</span>
-        Seus dados ficam protegidos
+        {{ 'Seus dados ficam protegidos' | t }}
       </p>
 
     </aside>
@@ -48,32 +48,32 @@
     <!-- Formulário -->
     <div class="form-panel">
 
-      <h2>Criar sua conta</h2>
-      <p class="subtitle">Preencha seus dados para começar.</p>
+      <h2>{{ 'Criar sua conta' | t }}</h2>
+      <p class="subtitle">{{ 'Preencha seus dados para começar.' | t }}</p>
 
       <form class="cadastro-form" (ngSubmit)="cadastrar()">
 
         <div class="form-grid">
 
           <div class="form-group">
-            <label for="nome">Nome</label>
+            <label for="nome">{{ 'Nome' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">person</span>
-              <input maxlength="50" type="text" id="nome" name="nome" placeholder="João" autocomplete="given-name"
+              <input maxlength="50" type="text" id="nome" name="nome" [placeholder]="'João' | t" autocomplete="given-name"
                 appSoLetras [(ngModel)]="nome" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="sobrenome">Sobrenome</label>
+            <label for="sobrenome">{{ 'Sobrenome' | t }}</label>
             <div class="input-box">
-              <input maxlength="50" type="text" id="sobrenome" name="sobrenome" placeholder="Silva" autocomplete="family-name"
+              <input maxlength="50" type="text" id="sobrenome" name="sobrenome" [placeholder]="'Silva' | t" autocomplete="family-name"
                 appSoLetras [(ngModel)]="sobrenome" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="cpf">CPF</label>
+            <label for="cpf">{{ 'CPF' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">badge</span>
               <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric"
@@ -82,16 +82,16 @@
           </div>
 
           <div class="form-group">
-            <label for="nascimento">Data de nascimento</label>
+            <label for="nascimento">{{ 'Data de nascimento' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">calendar_today</span>
-              <input type="text" id="nascimento" name="nascimento" placeholder="dd/mm/aaaa" maxlength="10"
+              <input type="text" id="nascimento" name="nascimento" [placeholder]="'dd/mm/aaaa' | t" maxlength="10"
                 inputmode="numeric" autocomplete="off" [(ngModel)]="nascimento" appDataMask="date" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="telefone">Telefone</label>
+            <label for="telefone">{{ 'Telefone' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">call</span>
               <input type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15"
@@ -100,20 +100,20 @@
           </div>
 
           <div class="form-group">
-            <label for="genero">Gênero</label>
+            <label for="genero">{{ 'Gênero' | t }}</label>
             <div class="input-box select-box">
               <select id="genero" name="genero" [(ngModel)]="genero" [class.vazio]="!genero">
-                <option value="" disabled>Selecione</option>
-                <option value="Feminino">Feminino</option>
-                <option value="Masculino">Masculino</option>
-                <option value="Prefiro não informar">Prefiro não informar</option>
+                <option value="" disabled>{{ 'Selecione' | t }}</option>
+                <option value="Feminino">{{ 'Feminino' | t }}</option>
+                <option value="Masculino">{{ 'Masculino' | t }}</option>
+                <option value="Prefiro não informar">{{ 'Prefiro não informar' | t }}</option>
               </select>
               <span class="ms select-arrow">expand_more</span>
             </div>
           </div>
 
           <div class="form-group full">
-            <label for="email">E-mail</label>
+            <label for="email">{{ 'E-mail' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">mail</span>
               <input maxlength="100" type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email"
@@ -122,20 +122,20 @@
           </div>
 
           <div class="form-group full">
-            <label for="senha">Senha</label>
+            <label for="senha">{{ 'Senha' | t }}</label>
             <div class="input-box">
               <span class="ms input-icon">lock</span>
               <input maxlength="64" [type]="senhaVisivel ? 'text' : 'password'" id="senha" name="senha"
-                placeholder="Crie uma senha" autocomplete="new-password" [(ngModel)]="senha" />
+                [placeholder]="'Crie uma senha' | t" autocomplete="new-password" [(ngModel)]="senha" />
               <button type="button" class="eye-btn" (click)="alternarSenha()"
                 [attr.aria-label]="senhaVisivel ? 'Ocultar senha' : 'Mostrar senha'">
-                <span class="ms">{{ senhaVisivel ? 'visibility_off' : 'visibility' }}</span>
+                <span class="ms">{{ (senhaVisivel ? 'visibility_off' : 'visibility') | t }}</span>
               </button>
             </div>
 
             <div class="password-strength" *ngIf="senha" [ngClass]="forcaSenha">
               <div class="strength-bar"><span></span></div>
-              <p>{{ textoForcaSenha }}</p>
+              <p>{{ (textoForcaSenha) | t }}</p>
             </div>
           </div>
 
@@ -143,31 +143,31 @@
 
         <p class="erro" *ngIf="erro">
           <span class="ms">error</span>
-          {{ erro }}
+          {{ (erro) | t }}
         </p>
 
         <p class="sucesso" *ngIf="sucesso">
           <span class="ms">check_circle</span>
-          {{ sucesso }}
+          {{ (sucesso) | t }}
         </p>
 
         <button type="submit" class="btn-submit" [disabled]="salvando">
 
           <ng-container *ngIf="!salvando">
-            Criar conta
+            {{ 'Criar conta' | t }}
             <span class="ms">arrow_forward</span>
           </ng-container>
 
           <ng-container *ngIf="salvando">
             <span class="spinner"></span>
-            Criando conta…
+            {{ 'Criando conta…' | t }}
           </ng-container>
 
         </button>
 
         <p class="login-link">
-          Já tem uma conta?
-          <a routerLink="/login">Entrar</a>
+          {{ 'Já tem uma conta?' | t }}
+          <a routerLink="/login">{{ 'Entrar' | t }}</a>
         </p>
 
       </form>
