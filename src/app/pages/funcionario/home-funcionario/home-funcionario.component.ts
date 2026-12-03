@@ -18,6 +18,7 @@ export interface ConsultaHome {
   tipo: string;
   observacoes: string;
   expirado: boolean
+  foto?: string
 }
 
 @Component({
@@ -108,6 +109,7 @@ export class HomeFuncionarioComponent implements OnInit {
               id_consulta: c.id_consulta,
               id_pet: c.id_pet,
               pet: c.pet?.nome || 'Paciente',
+              foto: c.pet?.foto_url || '',
               tutor: c.pet?.usuario ? `${c.pet.usuario.nome} ${c.pet.usuario.sobrenome || ''}`.trim() : 'Não informado',
               horario: c.hora_inicio,
               motivo: this.especialidade === 'Veterinário' ? 'Consulta Geral' : 'Estética / Banho',

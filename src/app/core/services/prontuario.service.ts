@@ -251,6 +251,9 @@ export class ProntuarioService {
     };
   }
 
+  /** Mantido por compatibilidade com quem chamava a versão da API. Os dados ficam no navegador por enquanto. */
+  recarregar(): void {}
+
   obter(idConsulta: number | null | undefined): RegistroAtendimento | null {
     if (idConsulta == null) {
       return null;

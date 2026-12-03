@@ -114,7 +114,7 @@
               (click)="selecionarConsulta(consulta)">
             <span class="hora">{{ (consulta.horario) | t }}</span>
 
-            <span class="avatar avatar-pet">{{ (inicialPet(consulta)) | t }}</span>
+            <span class="avatar avatar-pet"><img *ngIf="consulta?.foto" class="foto-pet" [src]="consulta?.foto" alt="" loading="lazy"><ng-container *ngIf="!consulta?.foto">{{ inicialPet(consulta) }}</ng-container></span>
 
             <div class="lista-info">
               <strong>{{ (consulta.pet) | t }}</strong>
@@ -163,7 +163,7 @@
         </div>
 
         <div class="proximo" *ngIf="proximaConsulta as prox; else semProximo">
-          <span class="avatar avatar-lg">{{ (inicialPet(prox)) | t }}</span>
+          <span class="avatar avatar-lg"><img *ngIf="prox?.foto" class="foto-pet" [src]="prox?.foto" alt="" loading="lazy"><ng-container *ngIf="!prox?.foto">{{ inicialPet(prox) }}</ng-container></span>
           <div class="proximo-info">
             <strong>{{ (prox.pet) | t }}</strong>
             <span>{{ (prox.horario) | t }} · {{ (prox.motivo) | t }}</span>
@@ -221,7 +221,7 @@
     <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa" *ngIf="consultaSelecionada">
-          <span class="avatar">{{ (inicialPet(consultaSelecionada)) | t }}</span>
+          <span class="avatar"><img *ngIf="consultaSelecionada?.foto" class="foto-pet" [src]="consultaSelecionada?.foto" alt="" loading="lazy"><ng-container *ngIf="!consultaSelecionada?.foto">{{ inicialPet(consultaSelecionada) }}</ng-container></span>
           <div>
             <h2>{{ 'Ficha de atendimento' | t }}</h2>
             <p>{{ (consultaSelecionada.pet) | t }} · {{ (consultaSelecionada.horario) | t }}</p>

@@ -155,7 +155,7 @@
 
                 <td>
                   <div class="pessoa">
-                    <div class="avatar">{{ (c.pet.charAt(0)) | t }}</div>
+                    <div class="avatar"><img *ngIf="c.foto" class="foto-pet" [src]="c.foto" alt="" loading="lazy"><ng-container *ngIf="!c.foto">{{ c.pet.charAt(0) }}</ng-container></div>
                     <div>
                       <strong>{{ (c.pet) | t }}</strong>
                       <small>{{ 'Tutor:' | t }} {{ (c.tutor) | t }}</small>

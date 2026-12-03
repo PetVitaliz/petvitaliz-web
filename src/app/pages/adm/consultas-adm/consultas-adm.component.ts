@@ -18,6 +18,7 @@ interface ConsultaAdm {
   tipo: string;
   dataObj: Date;
   passouDoTempo: boolean; 
+  foto: string;
 }
 
 @Component({
@@ -99,6 +100,7 @@ export class ConsultasAdmComponent implements OnInit {
               hora: c.hora_inicio,
               hora_fim: c.hora_fim,
               pet: c.pet?.nome || 'Paciente',
+              foto: c.pet?.foto_url || '',
               tutor: c.pet?.usuario ? `${c.pet.usuario.nome} ${c.pet.usuario.sobrenome || ''}`.trim() : 'Não informado',
               vet: nomeVet,
               motivo: c.observacoes || 'Consulta Clínica',
@@ -123,6 +125,7 @@ export class ConsultasAdmComponent implements OnInit {
     let statusBanco = 'em_espera';
     if (statusDestino === 'Em andamento') statusBanco = 'em_andamento';
     if (statusDestino === 'Finalizada') statusBanco = 'finalizado';
+    if (statusDestino === 'Cancelada') statusBanco = 'cancelado';
 
     this.http.put(`${environment.apiUrl}/adm/consultas/atualizar/${consulta.id_consulta}`, { novoStatus: statusBanco }, { withCredentials: true })
       .subscribe({

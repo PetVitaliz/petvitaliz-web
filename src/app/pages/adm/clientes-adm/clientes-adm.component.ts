@@ -18,6 +18,7 @@ interface ClienteAdm {
   status: 'Ativo' | 'Em tratamento' | 'Inativo';
   especie: 'Cão' | 'Gato';
   observacoes?: string;
+  foto_url?: string;
 }
 
 interface ConsultaAdm {

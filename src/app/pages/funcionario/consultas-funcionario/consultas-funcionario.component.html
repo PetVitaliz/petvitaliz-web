@@ -143,7 +143,7 @@
 
             <td>
               <div class="pessoa">
-                <div class="avatar avatar-pet" [title]="c.especie"><app-icone-pet [especie]="c.especie"></app-icone-pet></div>
+                <div class="avatar avatar-pet" [title]="c.especie"><app-icone-pet [especie]="c.especie" [foto]="c.foto"></app-icone-pet></div>
                 <div>
                   <strong>{{ (c.pet) | t }}</strong>
                   <small>{{ (c.especie) | t }} · {{ (c.idade) | t }}</small>
@@ -216,7 +216,7 @@
     <div class="modal modal-lg" [class.modal-soap]="ehAbaSoap()" role="dialog" aria-modal="true" aria-labelledby="titulo-prontuario" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa">
-          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaDoProntuario.especie"></app-icone-pet></span>
+          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaDoProntuario.especie" [foto]="consultaDoProntuario.foto"></app-icone-pet></span>
           <div>
             <h2 id="titulo-prontuario">{{ (consultaDoProntuario.pet) | t }}</h2>
             <p>{{ (resumoPet(consultaDoProntuario)) | t }}</p>
@@ -661,7 +661,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-reagendar" (click)="$event.stopPropagation()">
       <div class="modal-head">
         <div class="pessoa">
-          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaParaReagendar.especie"></app-icone-pet></span>
+          <span class="avatar avatar-pet"><app-icone-pet [especie]="consultaParaReagendar.especie" [foto]="consultaParaReagendar.foto"></app-icone-pet></span>
           <div>
             <h2 id="titulo-reagendar">{{ 'Reagendar ·' | t }} {{ (consultaParaReagendar.pet) | t }}</h2>
             <p>{{ 'Hoje marcada para' | t }} {{ (quandoMarcada(consultaParaReagendar)) | t }} · {{ (consultaParaReagendar.motivo) | t }}</p>
