@@ -25,6 +25,15 @@ export class LoginComponent {
   lembrar = false;
   senhaVisivel = false;
   carregando = false;
+  videoPronto = false;
+
+  // Garante o vídeo mudo (o navegador só deixa tocar sozinho sem som)
+  aoCarregarVideo(evento: Event): void {
+    const video = evento.target as HTMLVideoElement;
+    video.muted = true;
+    video.play().catch(() => {});
+    this.videoPronto = true;
+  }
 
   constructor(private router: Router, private http: HttpClient) {}
 

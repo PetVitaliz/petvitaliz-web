@@ -28,6 +28,13 @@ export class EsqueciSenhaComponent implements OnDestroy {
 
   constructor(private router: Router, private http: HttpClient) {}
 
+  // Garante o vídeo mudo (o navegador só deixa tocar sozinho sem som)
+  aoCarregarVideo(evento: Event): void {
+    const video = evento.target as HTMLVideoElement;
+    video.muted = true;
+    video.play().catch(() => {});
+  }
+
   ngOnDestroy(): void {
     clearInterval(this.timer);
   }

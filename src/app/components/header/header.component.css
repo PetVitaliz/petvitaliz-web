@@ -837,3 +837,283 @@
 }
 
 .ico-pata { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: #21479B; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* =====================================================================
+   CELULAR / TABLET (estilo Petlove)
+   Linha 1: ☰  logo  (conta)   ·   Linha 2: busca   ·   Linha 3: CEP
+   O menu ☰ abre em tela cheia (.gaveta)
+   ===================================================================== */
+
+.gaveta,
+.gaveta-fechar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header {
+    background: #21479B;
+  }
+
+  .header-top {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    grid-template-areas:
+      'menu logo conta'
+      'busca busca busca'
+      'cep cep cep';
+    align-items: center;
+    gap: 10px 8px;
+    padding: 10px 16px 4px;
+    border-bottom: none;
+  }
+
+  .menu-mobile {
+    grid-area: menu;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .menu-mobile .ms {
+    font-size: 30px;
+  }
+
+  .logo {
+    grid-area: logo;
+    justify-content: center;
+  }
+
+  /* logo branca sobre o azul (no tema escuro o tema troca pela versão escura) */
+  .logo img {
+    width: 150px;
+    content: url('/assets/img/logo-escuro-branco.png');
+  }
+
+  /* no celular a conta fica só dentro do menu ☰ (o lado direito fica livre, logo continua centralizada) */
+  .conta {
+    display: none;
+  }
+
+  .conta-btn {
+    background: transparent;
+  }
+
+  .conta-avatar {
+    background: #ffffff;
+    color: #21479B;
+  }
+
+  /* Busca branca ocupando a largura toda */
+  .busca {
+    grid-area: busca;
+    order: 0;
+    height: 48px;
+    background: #ffffff;
+    border: none;
+    border-radius: 6px;
+  }
+
+  .busca:focus-within {
+    box-shadow: 0 0 0 3px rgba(254, 202, 62, 0.6);
+  }
+
+  .busca-btn .ms {
+    font-size: 26px;
+  }
+
+  /* CEP: linha com o pin e o texto, abaixo da busca */
+  .cep {
+    grid-area: cep;
+    margin-left: 0;
+  }
+
+  .cep-btn {
+    width: auto;
+    height: 44px;
+    padding: 0;
+    gap: 10px;
+    color: #ffffff;
+    background: transparent;
+  }
+
+  .cep-btn:hover,
+  .cep-btn[aria-expanded='true'] {
+    background: transparent;
+  }
+
+  .cep-btn > .ms {
+    font-size: 26px;
+    color: #ffffff;
+  }
+
+  .cep-texto {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .cep-texto small {
+    font-size: 14px;
+    color: #C9D6EE;
+  }
+
+  .cep-texto strong {
+    max-width: 60vw;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .cep-pop {
+    left: 0;
+    right: auto;
+    width: min(360px, calc(100vw - 32px));
+  }
+
+  /* A barra de categorias antiga não aparece no celular */
+  .menu-area,
+  .menu-area.open {
+    display: none;
+  }
+
+  /* ---------- Menu em tela cheia ---------- */
+
+  .gaveta {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 0 120px;
+    background: #F7F8FB;
+    animation: gaveta-entrar 0.2s ease-out;
+  }
+
+  @keyframes gaveta-entrar {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .gaveta-ola {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px 20px;
+    background: #ffffff;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 6px 18px rgba(24, 59, 114, 0.08);
+  }
+
+  .gaveta-ola div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .gaveta-ola strong {
+    font-size: 20px;
+    font-weight: 700;
+    color: #183B72;
+  }
+
+  .gaveta-ola small {
+    font-size: 14px;
+    color: #71809A;
+  }
+
+  .gaveta-ola a {
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #21479B;
+    text-decoration: none;
+  }
+
+  .gaveta-titulo {
+    margin: 32px 24px 8px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #183B72;
+  }
+
+  .gaveta-lista {
+    margin: 0;
+    padding: 0 12px;
+    list-style: none;
+  }
+
+  .gaveta-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: #21479B;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .gaveta-item:active,
+  .gaveta-item:hover {
+    background: #E8EEFA;
+  }
+
+  .gaveta-ico {
+    font-size: 26px;
+  }
+
+  .gaveta-texto {
+    flex: 1;
+  }
+
+  .gaveta-seta {
+    font-size: 28px;
+  }
+
+  .gaveta-sair {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 24px 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #B3261E;
+    cursor: pointer;
+  }
+
+  /* Botão redondo de fechar, no canto de baixo */
+  .gaveta-fechar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: 20px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    border: none;
+    border-radius: 50%;
+    background: #21479B;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(24, 59, 114, 0.3);
+    cursor: pointer;
+  }
+
+  .gaveta-fechar .ms {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaveta { animation: none; }
+}

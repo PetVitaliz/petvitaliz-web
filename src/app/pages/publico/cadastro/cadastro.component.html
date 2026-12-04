@@ -1,47 +1,25 @@
 <section class="cadastro-page">
 
-  <a routerLink="/" class="btn-voltar">
-    <span class="ms">arrow_back</span>
-    {{ 'Voltar para a home' | t }}
-  </a>
 
   <div class="cadastro-shell">
 
     <!-- Painel da marca (some em telas menores) -->
-    <aside class="brand-panel">
+    <aside class="brand-panel painel-video">
 
-      <span class="deco deco-1"></span>
-      <span class="deco deco-2"></span>
+      <!-- Vídeo do painel: toca sem som, em loop (some com "reduzir movimento") -->
+      <video class="video-fundo" autoplay loop playsinline preload="auto"
+        poster="assets/video/cadastro-capa.jpg" [muted]="true" aria-hidden="true" tabindex="-1"
+        (canplay)="aoCarregarVideo($event)">
+        <source src="assets/video/cadastro.mp4" type="video/mp4" />
+      </video>
+      <span class="video-veu" aria-hidden="true"></span>
 
       <div class="brand-top">
         <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
-        <h1>{{ 'Comece a cuidar do seu pet com a gente' | t }}</h1>
-        <p>{{ 'Crie sua conta de tutor em menos de um minuto.' | t }}</p>
+        <h1>{{ 'Psiu…' | t }} <span class="destaque">{{ 'vem fazer parte da família!' | t }}</span></h1>
       </div>
 
-      <ul class="beneficios">
 
-        <li>
-          <span class="beneficio-icon ms">calendar_month</span>
-          {{ 'Agende consultas online' | t }}
-        </li>
-
-        <li>
-          <span class="beneficio-icon ms">description</span>
-          {{ 'Histórico de saúde do pet' | t }}
-        </li>
-
-        <li>
-          <span class="beneficio-icon ms">verified_user</span>
-          {{ 'Planos de saúde para pets' | t }}
-        </li>
-
-      </ul>
-
-      <p class="brand-footer">
-        <span class="ms">lock</span>
-        {{ 'Seus dados ficam protegidos' | t }}
-      </p>
 
     </aside>
 

@@ -57,74 +57,123 @@
   transition: opacity 0.4s ease;
 }
 
-.slide[aria-hidden='true'] {
-  opacity: 0.55;
+/* Igual à Petlove: banners colados; os vizinhos ficam em 80%, meio transparentes e desfocados.
+   O carrossel desliza primeiro e, meio segundo depois, o banner do centro cresce e fica nítido. */
+.trilho {
+  /* encolhidos a 80% os vizinhos se afastariam; puxa-os para ficarem a 20px do banner central */
+  --espaco: calc(var(--largura) * -0.1 + 20px);
+  gap: 0;
 }
 
-/* ---------- Card ---------- */
+.slide + .slide {
+  margin-left: var(--espaco);
+}
+
+.slide {
+  transform: scale(0.8);
+  transform-origin: center;
+  opacity: 0.5;
+  filter: blur(2px);
+  transition:
+    filter 0.5s ease-in-out 0.1s,
+    opacity 0.5s ease-in-out 0.1s,
+    transform 0.6s ease-in-out 0.5s;
+}
+
+.slide:not([aria-hidden='true']) {
+  transform: scale(1);
+  opacity: 1;
+  filter: none;
+}
+
+/* enquanto arrasta com o dedo, nada cresce nem encolhe */
+.trilho.arrastando .slide {
+  transition: none;
+}
+
+/* ---------- Card: fundo em dois tons, mensagem grande, pet no meio, pílulas à direita ---------- */
 
 .card {
-  --fundo: #183B72;
+  --esq: #183B72;          /* metade esquerda */
+  --dir: #122E5A;          /* metade direita */
   --texto: #ffffff;
   --suave: #C9D6EE;
   --destaque: #FECA3E;
-  --circulo: #ffffff;
+  --pilula: #E8EEFA;
+  --pilula-texto: #183B72;
+  --pilula-sombra: #8FA6D1;
   --botao: #FECA3E;
   --botao-texto: #183B72;
+  --botao-sombra: #C99A12;
+  --circulo: #21479B;
+  --brilho: #FECA3E;
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  min-height: 440px;
+  grid-template-columns: 1.15fr 0.9fr 1fr;
+  grid-template-areas: 'texto foto lado';
+  align-items: center;
+  min-height: 420px;
   border-radius: 18px;
   overflow: hidden;
-  background: var(--fundo);
   color: var(--texto);
+  background: linear-gradient(90deg, var(--esq) 0 52%, var(--dir) 52% 100%);
 }
 
-.card[data-tema='amarelo'] {
-  --fundo: #FECA3E;
-  --texto: #183B72;
-  --suave: #183B72;
-  --destaque: #183C98;
-  --circulo: #ffffff;
-  --botao: #183B72;
-  --botao-texto: #ffffff;
+.card[data-tema='azul'] {
+  --esq: #21479B;
+  --dir: #183B72;
+  --circulo: #2F5BB8;
 }
 
 .card[data-tema='verde'] {
-  --fundo: #7BB9B2;
+  --esq: #2F7F76;
+  --dir: #236359;
+  --pilula: #E3F1EF;
+  --pilula-texto: #1F5A53;
+  --pilula-sombra: #8CC3BC;
+  --circulo: #3A9488;
+}
+
+.card[data-tema='amarelo'] {
+  --esq: #FECA3E;
+  --dir: #F4B618;
   --texto: #183B72;
   --suave: #183B72;
-  --destaque: #ffffff;
-  --circulo: #E8EEFA;
+  --destaque: #183B72;
+  --pilula: #ffffff;
+  --pilula-texto: #183B72;
+  --pilula-sombra: #D99E08;
   --botao: #183B72;
   --botao-texto: #ffffff;
+  --botao-sombra: #0C2247;
+  --circulo: #FFDD7A;
+  --brilho: #ffffff;
 }
 
-.card[data-tema='claro'] {
-  --fundo: #21479B;
-  --texto: #ffffff;
-  --suave: #C9D6EE;
-  --destaque: #FECA3E;
-  --circulo: #ffffff;
-  --botao: #FECA3E;
-  --botao-texto: #183B72;
+/* no amarelo, a segunda linha ganha um "marca-texto" branco */
+.card[data-tema='amarelo'] .destaque {
+  width: fit-content;
+  padding: 0 0.18em 0.04em;
+  border-radius: 0.18em;
+  background: #ffffff;
 }
+
+/* ---------- Esquerda ---------- */
 
 .texto {
+  grid-area: texto;
   position: relative;
-  z-index: 1;
-  padding: 44px 0 44px clamp(40px, 5vw, 80px);
+  z-index: 2;
+  padding: 40px 0 40px clamp(36px, 5vw, 80px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
 }
 
 .etiqueta {
-  margin: 0 0 10px;
-  font-size: 17px;
+  margin: 0 0 14px;
+  font-size: 18px;
   color: var(--suave);
 }
 
@@ -136,15 +185,15 @@
 }
 
 h2 {
-  margin: 0 0 18px;
+  margin: 0 0 28px;
   font-family: 'Fraunces', serif;
   font-weight: 900;
   font-variation-settings: 'SOFT' 100;
-  font-size: clamp(30px, 3.8vw, 58px);
-  line-height: 1.02;
+  font-size: clamp(38px, 4.4vw, 70px);
+  line-height: 1;
 }
 
-h2 span {
+h2 .linha {
   display: block;
 }
 
@@ -152,118 +201,961 @@ h2 span {
   color: var(--destaque);
 }
 
-.checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 22px;
-  padding: 0;
-  list-style: none;
-}
-
-.checks li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.checks .ms {
-  font-size: 18px;
-  color: var(--destaque);
-}
-
+/* botão em pílula com "sombra 3D" */
 .botao {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 48px;
-  padding: 0 22px;
+  height: 52px;
+  padding: 0 28px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--botao);
   color: var(--botao-texto);
+  box-shadow: 0 5px 0 var(--botao-sombra);
   font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .botao:hover {
-  transform: translateY(-2px);
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--botao-sombra);
 }
 
 .botao .ms {
-  font-size: 18px;
+  font-size: 20px;
 }
 
-.nota {
-  margin: 12px 0 0;
-  font-size: 12px;
-  color: var(--suave);
-}
-
-/* ---------- Foto ---------- */
+/* ---------- Meio: pet apoiado na base ---------- */
 
 .foto {
+  grid-area: foto;
   position: relative;
+  z-index: 1;
+  align-self: stretch;
 }
 
-/* Círculo centralizado na área da foto */
 .circulo {
   position: absolute;
-  left: calc(50% + var(--ajuste, 0px));
-  top: 55%;
-  height: 106%;
+  left: 50%;
+  bottom: -18%;
+  width: 100%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   border-radius: 50%;
   background: var(--circulo);
 }
 
-/* Pet centralizado sobre o círculo, apoiado na base do banner */
+/* --mover: ajuste por banner (moverFoto) quando o pet encosta nas pílulas */
 .foto img {
   position: absolute;
-  left: 50%;
-  bottom: 0;
+  left: calc(50% + var(--mover, 0px));
+  /* afunda um pouco: as patas são arredondadas e só a ponta encostava na borda */
+  bottom: -16px;
   transform: translateX(-50%);
-  height: 94%;
-  max-width: 100%;
+  width: 125%;
+  height: 92%;
+  max-width: none;
   object-fit: contain;
   object-position: center bottom;
   pointer-events: none;
+  /* brilho claro em volta do pet (como o halo da foto dos gatos) */
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
 }
 
-/* Foto encostada na direita (corte reto na borda) e maior que o círculo */
-.foto.direita {
-  container-type: size;
+/* ---------- Direita: lista de benefícios (um formato por banner) ---------- */
+
+.lado {
+  grid-area: lado;
+  position: relative;
+  z-index: 2;
+  padding: 32px clamp(28px, 4vw, 64px) 32px 12px;
 }
 
-.foto.direita img {
-  left: auto;
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-texto strong {
+  font-weight: 800;
+}
+
+.item-icone .ms {
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* 1) checks: cartão branco com sombra 3D, checks amarelos e selo no topo */
+.lista[data-estilo='checks'] {
+  position: relative;
+  padding: 18px 24px 8px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #183B72;
+  box-shadow: 0 6px 0 #8FA6D1;
+}
+
+.lista[data-estilo='checks']::before {
+  content: 'incluso no plano';
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--destaque);
+  color: #183B72;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lista[data-estilo='checks'] li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1.5px dashed #D5DEEE;
+}
+
+.lista[data-estilo='checks'] li:last-child {
+  border-bottom: none;
+}
+
+.lista[data-estilo='checks'] .item-icone {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--destaque);
+  color: #183B72;
+}
+
+.lista[data-estilo='checks'] .item-icone .ms {
+  font-size: 28px;
+  font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 24;
+}
+
+.lista[data-estilo='checks'] .item-texto {
+  font-size: 18px;
+  line-height: 1.25;
+  color: #52627D;
+}
+
+.lista[data-estilo='checks'] .item-texto strong {
+  display: block;
+  color: #183B72;
+}
+
+/* 2) números: números grandes, sem caixas, separados por linhas finas */
+.lista[data-estilo='numeros'] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.lista[data-estilo='numeros'] li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.lista[data-estilo='numeros'] li + li {
+  border-left: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+
+.item-numero {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--destaque);
+}
+
+.lista[data-estilo='numeros'] .item-texto {
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--texto);
+}
+
+.lista[data-estilo='numeros'] .item-texto strong {
+  display: block;
+  font-weight: 500;
+  color: var(--suave);
+}
+
+.lista[data-estilo='numeros'] .item-texto {
+  font-weight: 800;
+}
+
+/* 3) etiquetas: em zigue-zague, levemente inclinadas */
+.lista[data-estilo='etiquetas'] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lista[data-estilo='etiquetas'] li {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 12px 22px 12px 12px;
+  border-radius: 999px;
+  background: var(--pilula);
+  color: var(--pilula-texto);
+  box-shadow: 0 5px 0 var(--pilula-sombra);
+  font-size: 18px;
+}
+
+.lista[data-estilo='etiquetas'] li:nth-child(1) { transform: rotate(-3deg); }
+.lista[data-estilo='etiquetas'] li:nth-child(2) { align-self: flex-end; transform: rotate(2.5deg); }
+.lista[data-estilo='etiquetas'] li:nth-child(3) { margin-left: 18px; transform: rotate(-1.5deg); }
+
+.lista[data-estilo='etiquetas'] .item-icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--esq);
+  color: #ffffff;
+}
+
+.lista[data-estilo='etiquetas'] .item-icone .ms {
+  font-size: 22px;
+}
+
+/* 4) pílulas: largas, com ícone à esquerda */
+.lista[data-estilo='pilulas'] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lista[data-estilo='pilulas'] li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px 12px 12px;
+  border-radius: 18px;
+  background: var(--pilula);
+  color: var(--pilula-texto);
+  box-shadow: 0 5px 0 var(--pilula-sombra);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.lista[data-estilo='pilulas'] .item-icone {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--esq);
+  color: var(--texto);
+}
+
+.lista[data-estilo='pilulas'] .item-icone .ms {
+  font-size: 24px;
+}
+
+.nota {
+  margin: 18px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  color: var(--suave);
+  opacity: 0.85;
+}
+
+/* ---------- Enfeites ---------- */
+
+/* estrelinha de 4 pontas feita com CSS */
+.brilho {
+  position: absolute;
+  z-index: 1;
+  width: 22px;
+  aspect-ratio: 1;
+  background: var(--brilho);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  pointer-events: none;
+}
+
+.brilho-1 { top: 14%; left: 47%; }
+.brilho-2 { top: 70%; left: 4%; width: 14px; }
+.brilho-3 { top: 10%; right: 6%; width: 16px; }
+
+/* curva decorativa no canto */
+.curva {
+  position: absolute;
+  right: -60px;
+  bottom: -80px;
+  z-index: 0;
+  width: 240px;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px transparent, 0 0 0 28px rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.card[data-tema='amarelo'] .curva {
+  border-color: rgba(24, 59, 114, 0.18);
+  box-shadow: 0 0 0 26px transparent, 0 0 0 28px rgba(24, 59, 114, 0.12);
+}
+
+/* ---------- Animação: quando o banner fica ativo, as coisas entram ---------- */
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pet-subir {
+  from { opacity: 0; transform: translate(-50%, 40px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes pular {
+  0% { opacity: 0; transform: scale(0.7); }
+  70% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0); }
+  50% { opacity: 0.35; transform: scale(0.6) rotate(45deg); }
+}
+
+.card.ativo .etiqueta { animation: subir 0.5s ease-out both; }
+.card.ativo h2 .linha:first-child { animation: subir 0.55s 0.08s ease-out both; }
+.card.ativo h2 .linha.destaque { animation: subir 0.55s 0.2s ease-out both; }
+.card.ativo .botao { animation: subir 0.5s 0.35s ease-out both; }
+.card.ativo .foto img { animation: pet-subir 0.7s 0.15s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.card.ativo .lista li { animation: pular 0.45s ease-out both; }
+.card.ativo .lista li:nth-child(1) { animation-delay: 0.45s; }
+.card.ativo .lista li:nth-child(2) { animation-delay: 0.6s; }
+.card.ativo .lista li:nth-child(3) { animation-delay: 0.75s; }
+.card.ativo .nota { animation: subir 0.5s 0.9s ease-out both; }
+.brilho { animation: piscar 2.4s ease-in-out infinite; }
+.brilho-2 { animation-delay: 0.8s; }
+.brilho-3 { animation-delay: 1.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card *, .brilho { animation: none !important; }
+}
+
+/* ---------- Banner dos 4 planos ---------- */
+
+/* cor do plano atual, animável (o brilho do fundo troca de cor suavemente) */
+@property --plano {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #B87333;
+}
+
+.card-planos {
+  --esq: #183B72;
+  --dir: #102A52;
+  --texto: #ffffff;
+  --suave: #C9D6EE;
+  --destaque: #FECA3E;
+  --botao: #FECA3E;
+  --botao-texto: #183B72;
+  --botao-sombra: #C99A12;
+  --brilho: #FECA3E;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-areas: 'texto pilha';
+  padding-top: 34px;
+  /* fundo único, sem a divisão em dois tons */
+  background: var(--esq);
+}
+
+/* faixa com texto correndo no topo */
+.faixa {
+  position: absolute;
+  top: 0;
+  left: 0;
   right: 0;
-  transform: none;
+  z-index: 3;
+  height: 34px;
+  overflow: hidden;
+  background: #FFF3CF;
+  color: #183B72;
+}
+
+.faixa-trilho {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: max-content;
   height: 100%;
+  padding-left: 18px;
+  font-size: 15px;
+  white-space: nowrap;
+  animation: correr 22s linear infinite;
 }
 
-/* círculo menor, atrás do centro do pet (largura do pet = 0,74 x altura) */
-.foto.direita .circulo {
-  left: auto;
-  right: 37cqh;
-  top: 58%;
-  height: 76%;
-  transform: translate(50%, -50%);
+.faixa-trilho strong {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
 }
 
-/* Fotos com o lado esquerdo cortado somem suavemente nesse lado */
-.foto img.suave {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28%);
-  mask-image: linear-gradient(to right, transparent 0, #000 28%);
+.faixa-trilho .ms {
+  font-size: 18px;
+  color: #E3A912;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes correr {
+  to { transform: translateX(-50%); }
+}
+
+/* abas dos planos: acendem junto com o cartão da frente */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -8px 0 24px;
+}
+
+.aba {
+  height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--suave);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.aba.on {
+  border-color: var(--cor);
+  background: var(--cor);
+  color: #10233F;
+  transform: translateY(-2px);
+}
+
+/* pilha de cartões: o da frente em destaque, os outros aparecem atrás */
+.pilha {
+  grid-area: pilha;
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
+  /* todos os cartões ocupam a mesma célula, empilhados */
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  padding-top: 48px;
+  justify-items: center;
+  padding: 28px clamp(28px, 4vw, 64px) 18px 24px;
+}
+
+/* um cartão por vez, no estilo "tabela de preços"; troca com transição suave */
+.plano {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 22px;
+  border-top: 6px solid var(--cor);
+  background: #ffffff;
+  color: #183B72;
+  box-shadow: 0 22px 50px rgba(5, 18, 40, 0.38);
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.plano.frente {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.plano-topo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #EEF1F7;
+}
+
+.plano-medalha {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--cor);
+  color: #ffffff;
+}
+
+.plano-medalha .ms {
+  font-size: 28px;
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.plano-nome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.plano-nome small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A96AD;
+}
+
+.plano-nome strong {
+  margin-top: 5px;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 100;
+  font-size: 30px;
+  color: #183B72;
+}
+
+.plano-contagem {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F2F5FA;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B7A94;
+}
+
+/* os 6 serviços sempre no mesmo lugar: inclusos coloridos, os outros apagados */
+.plano-grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 14px 22px 8px;
+  list-style: none;
+}
+
+.plano-grade li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  transition: opacity 0.3s ease;
+}
+
+.plano-icone {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--cor) 18%, #ffffff);
+  color: color-mix(in srgb, var(--cor) 70%, #10233F);
+}
+
+.plano-icone .ms {
+  font-size: 21px;
+}
+
+.plano-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.plano-info strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #183B72;
+}
+
+.plano-info small {
+  font-size: 12.5px;
+  color: #6B7A94;
+}
+
+.plano-info small.ilimitado {
+  font-weight: 800;
+  color: color-mix(in srgb, var(--cor) 65%, #10233F);
+}
+
+.plano-grade li.fora {
+  opacity: 0.4;
+}
+
+.plano-grade li.fora .plano-icone {
+  background: #F2F5FA;
+  color: #A5AFC2;
+}
+
+.plano-grade li.fora strong {
+  color: #8A96AD;
+  text-decoration: line-through;
+}
+
+/* barrinha de progresso: em qual dos 4 planos estamos */
+.plano-progresso {
+  display: flex;
+  gap: 6px;
+  padding: 6px 22px 18px;
+}
+
+.plano-progresso span {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #E6EBF3;
+  transition: background 0.4s ease;
+}
+
+.plano-progresso span.on {
+  background: var(--cor);
+}
+
+/* ---------- Cena: brilho na cor do plano + pets + cartão inclinado ---------- */
+
+.card-planos {
+  transition: --plano 0.8s ease;
+}
+
+.cena-brilho {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 42% 58%, color-mix(in srgb, var(--plano) 70%, transparent) 0, transparent 58%),
+    radial-gradient(circle at 85% 100%, color-mix(in srgb, var(--plano) 35%, transparent) 0, transparent 50%);
+  pointer-events: none;
+}
+
+.card-planos .pilha {
+  justify-items: start;
+  padding-right: clamp(150px, 14vw, 220px);
+}
+
+/* cartões e gato giram juntos, como uma peça só */
+.plano-area {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 380px;
+  transform: rotate(-2.5deg);
+}
+
+.plano-area .plano {
+  position: relative;
+  z-index: 3;
+}
+
+/* fundo branco fixo atrás dos cartões: na troca, o corte do gato nunca aparece */
+.plano-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 22px 50px rgba(5, 18, 40, 0.38);
+}
+
+/* o corte reto do lado esquerdo do gato fica escondido atrás da borda direita do cartão */
+.gato-espiando {
+  position: absolute;
+  left: calc(100% - 28px);
+  top: 4%;
+  z-index: 1;
+  height: 84%;
+  width: auto;
+  transform: rotate(4deg);
+  transform-origin: left center;
+  filter: drop-shadow(6px 10px 14px rgba(5, 18, 40, 0.35));
+  pointer-events: none;
+}
+
+
+@keyframes pet-subir-direita {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-planos .nota {
+  grid-row: 2;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.card-planos.ativo .abas { animation: subir 0.5s 0.3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faixa-trilho { animation: none; }
+  .plano { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .card-planos {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'texto pilha';
+    background: var(--esq);
+  }
+}
+
+@media (max-width: 620px) {
+  .card-planos {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'texto' 'pilha';
+    background: var(--esq);
+  }
+
+  .abas { margin: -4px 0 16px; }
+  .aba { height: 30px; padding: 0 11px; font-size: 12.5px; }
+  .pilha { padding: 8px 22px 26px; }
+  .plano-nome strong { font-size: 24px; }
+  .plano-grade { gap: 0 10px; padding: 10px 16px 6px; }
+  .plano-icone { width: 30px; height: 30px; }
+  .plano-info strong { font-size: 13px; }
+  .card-planos .nota { display: none; }
+  .gato-espiando { display: none; }
+  .plano-area { transform: none; }
+  .cena-brilho { width: 100%; top: auto; height: 55%; }
+  .card-planos .pilha { padding-right: 22px; justify-items: center; }
+}
+
+/* ---------- Banner clássico (creme, varal, selo, painel de checks) ---------- */
+
+.card-classico {
+  grid-template-columns: 1.15fr 0.95fr 0.95fr;
+  grid-template-areas: 'texto foto painel';
+  background: #F4F0E8;
+  color: #183B72;
+}
+
+.card-classico .etiqueta {
+  margin-bottom: 18px;
+  font-size: 19px;
+  color: #183B72;
+}
+
+.card-classico .etiqueta strong {
+  color: #183B72;
+}
+
+.coracao {
+  margin-left: 2px;
+  font-size: 0.7em;
+  vertical-align: super;
+  color: #E2384D;
+}
+
+.card-classico h2 {
+  margin-bottom: 26px;
+  font-size: clamp(44px, 5.4vw, 86px);
+  line-height: 0.92;
+  color: #183B72;
+}
+
+.card-classico .destaque {
+  position: relative;
+  color: #2F7F76;
+}
+
+/* palavrinha no selo, encaixada no canto da segunda linha (como o "em") */
+.card-classico .selo {
+  position: absolute;
+  top: -0.26em;
+  left: -0.42em;
+  padding: 0.06em 0.32em 0.1em;
+  border: 2px solid #183B72;
+  border-radius: 999px;
+  background: #F4F0E8;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 0.3em;
+  line-height: 1;
+  color: #183B72;
+}
+
+.card-classico .botao {
+  --botao: #183B72;
+  --botao-texto: #ffffff;
+  --botao-sombra: #0C2247;
+}
+
+/* círculo atrás do pet, em verde-água claro */
+.card-classico .circulo {
+  bottom: -16%;
+  width: 96%;
+  background: #CFE7E3;
+}
+
+.foto.sem-brilho img {
+  filter: none;
+}
+
+.card-classico .foto img {
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
+
+.painel-checks {
+  grid-area: painel;
+  position: relative;
+  z-index: 2;
+  margin: 34px clamp(40px, 6vw, 96px) 34px 0;
+  padding: 26px 26px 22px;
+  border-radius: 22px;
+  background: #183B72;
+  color: #ffffff;
+}
+
+.painel-checks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painel-checks li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.45);
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.painel-checks li:first-child { padding-top: 0; }
+.painel-checks li:last-child { border-bottom: none; }
+
+.painel-checks strong {
+  display: block;
+  font-weight: 800;
+}
+
+.bola {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #4DB6A9;
+  border: 2px solid #ffffff;
+  color: #183B72;
+}
+
+.bola .ms {
+  font-size: 30px;
+  font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 24;
+}
+
+.letrinha {
+  margin: 14px 0 0;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* varal de enfeites no canto de cima e presente no canto de baixo */
+.varal {
+  position: absolute;
+  top: -4px;
+  left: -10px;
+  z-index: 1;
+  width: 210px;
+  pointer-events: none;
+}
+
+.enfeite {
+  transform-origin: center top;
+  transform-box: fill-box;
+}
+
+.card-classico.ativo .enfeite { animation: balancar 3s ease-in-out infinite; }
+.card-classico.ativo .e2 { animation-delay: 0.4s; }
+.card-classico.ativo .e3 { animation-delay: 0.8s; }
+.card-classico.ativo .e4 { animation-delay: 1.2s; }
+
+@keyframes balancar {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.presente {
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  z-index: 3;
+  width: 110px;
+  pointer-events: none;
+}
+
+.card-classico.ativo .painel-checks { animation: subir 0.55s 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-classico .enfeite { animation: none !important; }
+}
+
+@media (max-width: 1180px) {
+  .painel-checks li { font-size: 16px; }
+  .bola { width: 40px; height: 40px; }
+  .bola .ms { font-size: 24px; }
+}
+
+@media (max-width: 900px) {
+  .card-classico {
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-areas: 'texto foto' 'painel foto';
+  }
+
+  .painel-checks { margin: 0 0 28px 32px; }
+  .presente { width: 80px; }
+  .varal { width: 150px; }
+}
+
+@media (max-width: 620px) {
+  .card-classico {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'texto' 'painel' 'foto';
+  }
+
+  .card-classico h2 { font-size: 44px; }
+  .card-classico .texto { padding-top: 60px; }
+  .painel-checks { margin: 0 16px; padding: 16px 18px; }
+  .painel-checks li { font-size: 14px; padding: 9px 0; }
+  .bola { width: 32px; height: 32px; }
+  .bola .ms { font-size: 20px; }
+  .letrinha { display: none; }
+  .presente { width: 64px; }
 }
 
 /* ---------- Setas e pontos ---------- */
@@ -319,48 +1211,219 @@ h2 span {
 
 @media (prefers-reduced-motion: reduce) {
   .trilho { transition: none; }
+  .slide { transition: none; }
 }
 
 /* ---------- Responsivo ---------- */
 
+@media (max-width: 1180px) {
+  .lista .item-texto, .lista[data-estilo] li { font-size: 15px; }
+}
+
+/* Tablet: texto e pílulas à esquerda, pet à direita */
 @media (max-width: 900px) {
-  .trilho { --espaco: 12px; }
   .seta-esq { left: calc(var(--margem-site) - 20px); }
   .seta-dir { right: calc(var(--margem-site) - 20px); }
   .seta { width: 42px; height: 42px; margin-top: -21px; }
 
-  .texto { padding: 28px 0 28px 32px; }
-  .checks li { font-size: 12px; padding: 4px 10px; }
-  .card { min-height: 340px; }
+  .card {
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-areas:
+      'texto foto'
+      'lado foto';
+    min-height: 0;
+    background: var(--esq);
+  }
+
+  .texto { padding: 32px 0 12px 32px; }
+  .lado { padding: 0 0 28px 32px; }
+  .curva { display: none; }
 }
 
-/* Celular: foto em cima do texto */
+/* Celular: mensagem, pílulas e o pet embaixo, apoiado na borda */
 @media (max-width: 620px) {
-  .carrossel { padding-top: 14px; }
-  .trilho { --espaco: 10px; }
+  .carrossel { padding-top: 18px; }
+  .trilho { --largura: calc(100% - 56px); }
   .slide { padding: 8px; border-radius: 22px; }
   .seta { display: none; }
 
   .card {
     grid-template-columns: 1fr;
-    height: auto;
+    grid-template-areas:
+      'texto'
+      'lado'
+      'foto';
     border-radius: 16px;
   }
 
-  .foto {
-    order: -1;
-    height: 220px;
-  }
+  .texto { padding: 24px 20px 14px; }
+  .etiqueta { font-size: 14px; margin-bottom: 8px; }
+  h2 { font-size: 38px; margin-bottom: 18px; }
+  .botao { width: 100%; justify-content: center; height: 48px; }
 
-  .circulo { height: 112%; top: 58%; }
-
-  .texto {
-    padding: 14px 18px 18px;
-  }
-
-  .etiqueta { font-size: 14px; }
-  h2 { font-size: 28px; margin-bottom: 12px; }
-  .checks { margin-bottom: 14px; }
+  .lado { padding: 4px 20px 0; }
+  .lista[data-estilo] li { font-size: 14px; }
+  .lista .item-texto { font-size: 14px; }
+  .lista[data-estilo='checks'] li { padding: 10px 0; }
+  .lista[data-estilo='checks'] .item-icone { width: 34px; height: 34px; }
+  .item-numero { font-size: 42px; }
+  .lista[data-estilo='etiquetas'] li, .lista[data-estilo='pilulas'] li { padding-top: 8px; padding-bottom: 8px; }
   .nota { display: none; }
-  .botao { width: 100%; justify-content: center; }
+
+  .foto { height: 200px; margin-top: 14px; }
+  .foto img { left: 50%; bottom: -8px; width: 100%; height: 100%; }
+  .circulo { width: min(260px, 86%); bottom: -42%; }
+  .brilho-1 { top: 4%; left: auto; right: 8%; }
+}
+
+/* =====================================================================
+   CARROSSEL IGUAL AO DA PETLOVE
+   - banner central com largura fixa; vizinhos nas laterais em 80%, apagados e desfocados
+   - sem moldura em volta, só cantos arredondados
+   - deslize suave; nada se mexe dentro do banner na entrada (evita a sensação de travar)
+   ===================================================================== */
+
+.trilho {
+  transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+  will-change: transform, opacity;
+}
+
+/* sem animações de entrada dentro do banner */
+.card.ativo .etiqueta,
+.card.ativo h2 .linha,
+.card.ativo .botao,
+.card.ativo .foto img,
+.card.ativo .lista li,
+.card.ativo .nota,
+.card.ativo .abas,
+.card.ativo .painel-checks,
+.card.ativo h2 .linha:first-child,
+.card.ativo h2 .linha.destaque,
+.card.ativo .lista li:nth-child(n) {
+  animation: none !important;
+}
+
+/* troca dos planos sem os textos se misturarem: o que sai some rápido, o novo entra depois */
+.plano {
+  transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+.plano.frente {
+  transition: opacity 0.35s ease 0.2s, transform 0.45s ease 0.2s;
+}
+
+/* o banner creme mantém as próprias cores no tema escuro */
+.card-classico {
+  --texto: #183B72;
+  --destaque: #2F7F76;
+  --suave: #183B72;
+}
+
+
+/* salto invisível da cópia para o banner real (carrossel sem fim) */
+.trilho.sem-transicao,
+.trilho.sem-transicao .slide {
+  transition: none !important;
+}
+
+/* =====================================================================
+   BANNERS EM IMAGEM (Canva/Figma): computador 1080x430 · celular 720x760
+   Se o banner tem imagem para o tamanho de tela atual, ela substitui o banner em código.
+   ===================================================================== */
+.banner-imagem {
+  display: none;
+  flex: 1;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+
+.banner-imagem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+@media (min-width: 621px) {
+  .slide.img-pc > .banner-imagem { display: block; }
+  .slide.img-pc > .card { display: none; }
+}
+
+@media (max-width: 620px) {
+  .slide.img-cel > .banner-imagem { display: block; }
+  .slide.img-cel > .card { display: none; }
+}
+
+/* =====================================================================
+   CELULAR: banner dos planos em coluna, no mesmo tamanho dos banners em imagem (1220x1289)
+   Tudo em cqw (porcentagem da largura do banner), então escala junto.
+   ===================================================================== */
+@media (max-width: 620px) {
+  .card-planos {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    aspect-ratio: 1220 / 1289;
+    min-height: 0;
+    padding: 10cqw 4cqw 0;
+    overflow: hidden;
+    text-align: center;
+  }
+  .card-planos .texto,
+  .card-planos .pilha { display: contents; }
+
+  .card-planos .faixa { height: 5.6cqw; }
+  .card-planos .faixa-trilho { font-size: 2.6cqw; gap: 3cqw; padding-left: 3cqw; }
+  .card-planos .faixa-trilho .ms { font-size: 3cqw; }
+
+  .card-planos .etiqueta { order: 1; margin: 0 0 1cqw; font-size: 3.1cqw; }
+  .card-planos h2 { order: 2; margin: 0 0 2.2cqw; font-size: 9.6cqw; line-height: 0.98; }
+  .card-planos .abas { order: 3; justify-content: center; flex-wrap: nowrap; gap: 1.4cqw; margin: 0 0 4cqw; }
+  .card-planos .aba { height: 5.8cqw; padding: 0 2.6cqw; border-width: 1px; font-size: 2.5cqw; }
+
+  .card-planos .plano-area {
+    order: 4;
+    position: relative;
+    z-index: 2;
+    width: 49cqw;
+    max-width: none;
+    margin: 0 12cqw 4.5cqw 0;
+    grid-template-columns: minmax(0, 1fr);
+    transform: rotate(-2.5deg);
+    text-align: left;
+  }
+  .card-planos .plano-area .plano { min-width: 0; max-width: none; border-radius: 3.6cqw; border-top-width: 1cqw; }
+  .card-planos .plano-area::before { border-radius: 3.6cqw; }
+  .card-planos .gato-espiando { display: block; left: calc(100% - 3cqw); top: 2%; height: 92%; }
+  .card-planos .plano-topo { gap: 2cqw; padding: 2.6cqw 3cqw 2cqw; }
+  .card-planos .plano-medalha { width: 7.4cqw; height: 7.4cqw; border-radius: 2cqw; }
+  .card-planos .plano-medalha .ms { font-size: 4.4cqw; }
+  .card-planos .plano-nome small { font-size: 2.1cqw; }
+  .card-planos .plano-nome strong { font-size: 4.6cqw; }
+  .card-planos .plano-contagem { padding: 0.6cqw 1.6cqw; font-size: 2.1cqw; }
+  .card-planos .plano-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2cqw; padding: 1.6cqw 3cqw 0.6cqw; }
+  .card-planos .plano-grade li { gap: 1.4cqw; padding: 1.4cqw 0; }
+  .card-planos .plano-icone { width: 5.2cqw; height: 5.2cqw; border-radius: 1.4cqw; }
+  .card-planos .plano-icone .ms { font-size: 3.2cqw; }
+  .card-planos .plano-info strong { font-size: 2.3cqw; }
+  .card-planos .plano-info small { font-size: 2.1cqw; }
+  .card-planos .plano-progresso { gap: 1.2cqw; padding: 1.4cqw 3cqw 3cqw; }
+  .card-planos .plano-progresso span { height: 0.8cqw; }
+
+  .card-planos .botao { order: 5; position: relative; z-index: 2; width: auto; height: 10.4cqw; padding: 0 6cqw; font-size: 3.4cqw; border-radius: 99px; }
+  .card-planos .botao .ms { font-size: 3.6cqw; }
+  .card-planos .nota { order: 6; display: block; position: relative; z-index: 2; margin: 2cqw 0 0; max-width: none; font-size: 2.1cqw; text-align: center; }
+
+  .card-planos .brilho { display: none; }
+  .card-planos .cena-brilho { top: 40%; left: 0; width: 100%; height: 55%; }
 }

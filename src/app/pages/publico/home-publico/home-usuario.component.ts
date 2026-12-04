@@ -60,6 +60,30 @@ export class HomeUsuarioComponent implements OnInit, OnDestroy {
     'Prioridade no agendamento'
   ];
 
+  // ---------- Atalhos do topo (só aparecem no celular) ----------
+  atalhosCards = [
+    { icone: 'health_and_safety', cor: 'azul', titulo: 'Conheça os planos PetVitaliz', texto: 'Consultas, vacinas e teleorientação para o seu pet', acao: 'planos' },
+    { icone: 'calendar_add_on', cor: 'amarelo', titulo: 'Agende uma consulta', texto: 'Escolha o dia e o horário pelo site', acao: 'agendar' },
+    { icone: 'volunteer_activism', cor: 'verde', titulo: 'Adote um amigo', texto: 'Cães e gatos esperando por um lar', acao: 'adocao' }
+  ];
+
+  atalhosChips = [
+    { icone: 'health_and_safety', texto: 'Plano de saúde', acao: 'planos' },
+    { icone: 'medical_services', texto: 'Serviços', acao: 'servicos' },
+    { icone: 'calendar_add_on', texto: 'Agendar consulta', acao: 'agendar' },
+    { icone: 'volunteer_activism', texto: 'Adoção', acao: 'adocao' },
+    { icone: 'info', texto: 'Sobre nós', acao: 'sobre' },
+    { icone: 'support_agent', texto: 'Contato', acao: 'contato' }
+  ];
+
+  abrirAtalho(acao: string): void {
+    if (acao === 'agendar') {
+      this.irParaAgendamento();
+    } else {
+      this.irParaSecao(acao);
+    }
+  }
+
   // ---------- Adoção (indicação da ONG Amigo não se compra) ----------
   linkAdocao = 'https://www.amigonaosecompra.com.br/quero-adotar?available=true';
 

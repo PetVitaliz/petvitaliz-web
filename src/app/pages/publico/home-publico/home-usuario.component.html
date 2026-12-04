@@ -1,5 +1,31 @@
 <main class="home">
 
+  <!-- ================= ATALHOS (só no celular, estilo Petlove) ================= -->
+  <section class="atalhos" [attr.aria-label]="'Atalhos' | t">
+
+    <div class="atalhos-cards">
+      @for (a of atalhosCards; track a.titulo) {
+        <button type="button" class="atalho-card" [attr.data-cor]="a.cor" (click)="abrirAtalho(a.acao)">
+          <span class="ms atalho-ico">{{ a.icone }}</span>
+          <span class="atalho-texto">
+            <strong>{{ a.titulo | t }}</strong>
+            <small>{{ a.texto | t }}</small>
+          </span>
+          <span class="atalho-acao"><span class="ms">arrow_forward</span></span>
+        </button>
+      }
+    </div>
+
+    <nav class="atalhos-chips" [attr.aria-label]="'Categorias' | t">
+      @for (c of atalhosChips; track c.texto) {
+        <button type="button" class="chip" (click)="abrirAtalho(c.acao)">
+          <span class="ms">{{ c.icone }}</span>{{ c.texto | t }}
+        </button>
+      }
+    </nav>
+
+  </section>
+
   <!-- ================= BANNERS ================= -->
   <app-banner-carrossel (acao)="aoClicarBanner($event)"></app-banner-carrossel>
 

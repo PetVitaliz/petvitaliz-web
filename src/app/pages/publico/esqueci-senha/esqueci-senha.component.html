@@ -8,35 +8,20 @@
   <div class="login-shell">
 
     <!-- Painel da marca (some no celular) -->
-    <aside class="brand-panel">
-      <span class="deco deco-1"></span>
-      <span class="deco deco-2"></span>
+    <aside class="brand-panel painel-leve">
+      <!-- Vídeo do painel: toca sem som, em loop (some com "reduzir movimento") -->
+      <video class="video-fundo" autoplay loop playsinline preload="auto"
+        poster="assets/video/esqueci-senha-capa.jpg" [muted]="true" aria-hidden="true" tabindex="-1"
+        (canplay)="aoCarregarVideo($event)">
+        <source src="assets/video/esqueci-senha.mp4" type="video/mp4" />
+      </video>
+      <span class="video-veu" aria-hidden="true"></span>
 
       <div class="brand-top">
         <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
-        <h1>{{ 'Recupere seu acesso em poucos passos' | t }}</h1>
-        <p>{{ 'Enviamos um código para o seu e-mail e você cria uma nova senha.' | t }}</p>
+        <h1>{{ 'Relaxa…' | t }} <span class="destaque">{{ 'a gente recupera sua senha.' | t }}</span></h1>
       </div>
 
-      <ol class="perfis passos">
-        <li [class.atual]="!enviouCodigo" [class.feito]="enviouCodigo">
-          <span class="perfil-icon"><span class="ms" *ngIf="enviouCodigo">check</span><span class="passo-num" *ngIf="!enviouCodigo">1</span></span>
-          <div><strong>{{ 'Seu e-mail' | t }}</strong><small>{{ 'O mesmo do cadastro' | t }}</small></div>
-        </li>
-        <li [class.atual]="enviouCodigo">
-          <span class="perfil-icon"><span class="passo-num">2</span></span>
-          <div><strong>{{ 'Código de verificação' | t }}</strong><small>{{ '6 dígitos enviados por e-mail' | t }}</small></div>
-        </li>
-        <li>
-          <span class="perfil-icon"><span class="passo-num">3</span></span>
-          <div><strong>{{ 'Nova senha' | t }}</strong><small>{{ 'E pronto, é só entrar' | t }}</small></div>
-        </li>
-      </ol>
-
-      <p class="brand-footer">
-        <span class="ms">verified_user</span>
-        {{ 'Ambiente seguro e dados protegidos' | t }}
-      </p>
     </aside>
 
     <!-- Formulário -->
