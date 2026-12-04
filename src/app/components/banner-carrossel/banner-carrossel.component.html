@@ -3,49 +3,221 @@
 
   <div class="janela">
 
-    <div class="trilho" #trilho [class.arrastando]="arrastando"
-      [style.--i]="atual" [style.--drag]="deslocamento + 'px'"
+    <div class="trilho" #trilho [class.arrastando]="arrastando" [class.sem-transicao]="semTransicao"
+      [style.--i]="posicao" [style.--drag]="deslocamento + 'px'"
       (pointerdown)="comecarArraste($event, trilho)" (pointermove)="moverArraste($event)"
       (pointerup)="terminarArraste()" (pointercancel)="terminarArraste()" (pointerleave)="terminarArraste()">
 
-      @for (b of banners; track b.titulo; let i = $index) {
-        <article class="slide" [attr.aria-hidden]="i !== atual" role="group"
-          [attr.aria-label]="'Banner ' + (i + 1) + ' de ' + banners.length" (click)="clicarSlide(i)">
+      <!-- lista com cópias nas pontas (último antes do primeiro e primeiro depois do último): carrossel sem fim -->
+      @for (s of slides; track s.k) {
+        <article class="slide" [attr.aria-hidden]="s.k !== posicao" role="group"
+          [class.img-pc]="!!s.b.imagemComputador" [class.img-cel]="!!s.b.imagemCelular"
+          [attr.aria-label]="'Banner ' + (s.i + 1) + ' de ' + banners.length" (click)="clicarSlide(s.k)">
 
-          <div class="card" [attr.data-tema]="b.tema">
+          <!-- Banner pronto em imagem (computador e/ou celular). Sem imagem, vale o banner em código abaixo. -->
+          @if (s.b.imagemComputador || s.b.imagemCelular) {
+            <button type="button" class="banner-imagem" [tabindex]="s.k === posicao ? 0 : -1"
+              [attr.aria-label]="(s.b.titulo + ' ' + s.b.destaque) | t"
+              (click)="$event.stopPropagation(); clicar(s.b, s.i)">
+              <picture>
+                @if (s.b.imagemCelular) {
+                  <source media="(max-width: 620px)" [attr.srcset]="s.b.imagemCelular" />
+                }
+                <img [src]="s.b.imagemComputador || s.b.imagemCelular" alt="" draggable="false" />
+              </picture>
+            </button>
+          }
+
+          @if (s.b.tipo === 'planos') {
+          <!-- Banner dos planos: faixa correndo, abas e pilha de cartões trocando sozinha -->
+          <div class="card card-planos" [class.ativo]="s.i === atual" [style.--plano]="planos[planoAtual].cor">
+
+            <div class="faixa" aria-hidden="true">
+              <div class="faixa-trilho">
+                @for (r of [1, 2]; track r) {
+                  <span>{{ 'planos de saúde' | t }} <strong>petvitaliz</strong></span>
+                  <span class="ms">pets</span>
+                  <span>{{ 'emergência 24h em todos os planos' | t }}</span>
+                  <span class="ms">pets</span>
+                  <span>{{ 'cada pet com o seu plano' | t }}</span>
+                  <span class="ms">pets</span>
+                }
+              </div>
+            </div>
+
+            <span class="brilho brilho-1" aria-hidden="true"></span>
+            <span class="brilho brilho-2" aria-hidden="true"></span>
 
             <div class="texto">
-              <p class="etiqueta">{{ (b.etiqueta) | t }} <strong>petvitaliz</strong></p>
+              <p class="etiqueta">{{ (s.b.etiqueta) | t }} <strong>petvitaliz</strong></p>
               <h2>
-                <span>{{ (b.titulo) | t }}</span>
-                <span class="destaque">{{ (b.destaque) | t }}</span>
+                <span class="linha">{{ (s.b.titulo) | t }}</span>
+                <span class="linha destaque">{{ (s.b.destaque) | t }}</span>
               </h2>
 
-              <ul class="checks">
-                @for (c of b.checks; track c) {
-                  <li><span class="ms">check</span>{{ (c) | t }}</li>
+              <div class="abas" role="tablist" [attr.aria-label]="'Planos' | t">
+                @for (p of planos; track p.id; let k = $index) {
+                  <button type="button" role="tab" class="aba" [class.on]="k === planoAtual" [style.--cor]="p.cor"
+                    [attr.aria-selected]="k === planoAtual" [tabindex]="s.k === posicao ? 0 : -1"
+                    (click)="$event.stopPropagation(); escolherPlano(k)">{{ p.nome }}</button>
                 }
-              </ul>
+              </div>
 
-              <button type="button" class="botao" [tabindex]="i === atual ? 0 : -1"
-                (click)="$event.stopPropagation(); clicar(b, i)">
-                {{ (b.botao) | t }}
+              <button type="button" class="botao" [tabindex]="s.k === posicao ? 0 : -1"
+                (click)="$event.stopPropagation(); clicar(s.b, s.i)">
+                {{ (s.b.botao) | t }}
                 <span class="ms">arrow_forward</span>
               </button>
+            </div>
 
-              @if (b.nota) {
-                <p class="nota">{{ (b.nota) | t }}</p>
+            <!-- brilho na cor do plano atrás do cartão e pets apresentando -->
+            <span class="cena-brilho" aria-hidden="true"></span>
+
+            <div class="pilha" aria-live="polite">
+              <!-- cartões + gato espiando por trás da borda direita do cartão -->
+              <div class="plano-area">
+              <img class="gato-espiando" src="assets/img/banners/banner-gato-espiando.webp" alt="" draggable="false" />
+              @for (p of planos; track p.id; let k = $index) {
+                <article class="plano" [class.frente]="k === planoAtual" [style.--cor]="p.cor"
+                  [attr.aria-hidden]="k !== planoAtual">
+                  <header class="plano-topo">
+                    <span class="plano-medalha"><span class="ms">crown</span></span>
+                    <span class="plano-nome"><small>{{ 'Plano' | t }}</small><strong>{{ p.nome }}</strong></span>
+                    <span class="plano-contagem">{{ k + 1 }}/{{ planos.length }}</span>
+                  </header>
+                  <ul class="plano-grade">
+                    @for (it of p.itens; track it.nome) {
+                      <li [class.fora]="!it.incluso">
+                        <span class="plano-icone"><span class="ms">{{ it.icone }}</span></span>
+                        <span class="plano-info">
+                          <strong>{{ (it.nome) | t }}</strong>
+                          <small [class.ilimitado]="it.cota === 'ilimitado'">{{ (it.cota) | t }}</small>
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                  <div class="plano-progresso" aria-hidden="true">
+                    @for (q of planos; track q.id; let n = $index) {
+                      <span [class.on]="n <= k"></span>
+                    }
+                  </div>
+                </article>
+              }
+              </div>
+              @if (s.b.nota) {
+                <p class="nota">{{ (s.b.nota) | t }}</p>
               }
             </div>
 
-            <div class="foto" [class.direita]="b.encostarDireita" [style.--ajuste]="(b.ajusteCirculo || 0) + 'px'">
+          </div>
+          } @else if (s.b.tipo === 'classico') {
+          <!-- Banner clássico: creme, varal de enfeites, título com selo, pet no meio e painel de checks -->
+          <div class="card card-classico" [class.ativo]="s.i === atual">
+
+            <svg class="varal" viewBox="0 0 220 80" aria-hidden="true">
+              <path d="M-10 6 Q 55 30 110 14 T 230 8" fill="none" stroke="#183B72" stroke-width="2" />
+              <g class="enfeite e1"><rect x="14" y="16" width="8" height="7" rx="2" fill="#183B72"/><circle cx="18" cy="38" r="16" fill="#183B72"/><path d="M8 32 q10 -6 20 0" stroke="#3E5F9E" stroke-width="2" fill="none"/></g>
+              <g class="enfeite e2"><rect x="61" y="22" width="8" height="7" rx="2" fill="#183B72"/><circle cx="65" cy="45" r="17" fill="#4DB6A9" stroke="#183B72" stroke-width="2"/><path d="M54 39 q11 -6 22 0" stroke="#7FD0C5" stroke-width="2" fill="none"/></g>
+              <g class="enfeite e3"><rect x="111" y="17" width="8" height="7" rx="2" fill="#183B72"/><circle cx="115" cy="39" r="16" fill="#183B72"/><path d="M105 33 q10 -6 20 0" stroke="#3E5F9E" stroke-width="2" fill="none"/></g>
+              <g class="enfeite e4"><rect x="160" y="12" width="8" height="7" rx="2" fill="#183B72"/><circle cx="164" cy="33" r="15" fill="#4DB6A9" stroke="#183B72" stroke-width="2"/><path d="M154 28 q10 -6 20 0" stroke="#7FD0C5" stroke-width="2" fill="none"/></g>
+            </svg>
+
+            <svg class="presente" viewBox="0 0 120 130" aria-hidden="true">
+              <path d="M60 34 C 40 6, 10 10, 22 30 C 28 40, 50 36, 60 34 Z M60 34 C 80 6, 110 10, 98 30 C 92 40, 70 36, 60 34 Z" fill="#183B72"/>
+              <rect x="8" y="34" width="104" height="22" rx="3" fill="#4DB6A9" stroke="#183B72" stroke-width="2"/>
+              <rect x="16" y="56" width="88" height="74" fill="#4DB6A9" stroke="#183B72" stroke-width="2"/>
+              <rect x="52" y="34" width="16" height="96" fill="#183B72"/>
+            </svg>
+
+            <div class="texto">
+              <p class="etiqueta">{{ (s.b.etiqueta) | t }} <strong>petvitaliz<span class="coracao">♥</span></strong></p>
+              <h2>
+                <span class="linha">{{ (s.b.titulo) | t }}</span>
+                <span class="linha destaque">
+                  @if (s.b.selo) {
+                    <span class="selo">{{ (s.b.selo) | t }}</span>
+                  }
+                  {{ (s.b.destaque) | t }}
+                </span>
+              </h2>
+              <button type="button" class="botao" [tabindex]="s.k === posicao ? 0 : -1"
+                (click)="$event.stopPropagation(); clicar(s.b, s.i)">
+                {{ (s.b.botao) | t }}
+                <span class="ms">arrow_forward</span>
+              </button>
+            </div>
+
+            <div class="foto">
               <span class="circulo"></span>
-              <img [class.suave]="b.suavizarEsquerda" [src]="b.imagem" [alt]="b.titulo + ' ' + b.destaque"
-                draggable="false" />
+              <img [src]="s.b.imagem" [alt]="s.b.titulo + ' ' + s.b.destaque" draggable="false" />
+            </div>
+
+            <div class="painel-checks">
+              <ul>
+                @for (item of s.b.beneficios; track item.texto) {
+                  <li>
+                    <span class="bola"><span class="ms">check</span></span>
+                    <span>{{ (item.texto) | t }} <strong>{{ (item.negrito) | t }}</strong></span>
+                  </li>
+                }
+              </ul>
+              @if (s.b.nota) {
+                <p class="letrinha">{{ (s.b.nota) | t }}</p>
+              }
+            </div>
+
+          </div>
+          } @else {
+          <div class="card" [attr.data-tema]="s.b.tema" [class.ativo]="s.i === atual">
+
+            <!-- enfeites: estrelinhas que piscam e curvas -->
+            <span class="brilho brilho-1" aria-hidden="true"></span>
+            <span class="brilho brilho-2" aria-hidden="true"></span>
+            <span class="brilho brilho-3" aria-hidden="true"></span>
+            <span class="curva" aria-hidden="true"></span>
+
+            <!-- esquerda: mensagem principal -->
+            <div class="texto">
+              <p class="etiqueta">{{ (s.b.etiqueta) | t }} <strong>petvitaliz</strong></p>
+              <h2>
+                <span class="linha">{{ (s.b.titulo) | t }}</span>
+                <span class="linha destaque">{{ (s.b.destaque) | t }}</span>
+              </h2>
+              <button type="button" class="botao" [tabindex]="s.k === posicao ? 0 : -1"
+                (click)="$event.stopPropagation(); clicar(s.b, s.i)">
+                {{ (s.b.botao) | t }}
+                <span class="ms">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- meio: o pet, entrando de baixo -->
+            <div class="foto" [class.sem-brilho]="s.b.semBrilho" [style.--mover]="(s.b.moverFoto || 0) + 'px'">
+              <span class="circulo"></span>
+              <img [src]="s.b.imagem" [alt]="s.b.titulo + ' ' + s.b.destaque" draggable="false" />
+            </div>
+
+            <!-- direita: benefícios em pílulas -->
+            <div class="lado">
+              <ul class="lista" [attr.data-estilo]="s.b.estilo">
+                @for (item of s.b.beneficios; track item.texto) {
+                  <li>
+                    @if (item.numero) {
+                      <span class="item-numero">{{ item.numero }}</span>
+                    } @else {
+                      <span class="item-icone"><span class="ms">{{ s.b.estilo === 'checks' ? 'check' : item.icone }}</span></span>
+                    }
+                    <span class="item-texto">{{ (item.texto) | t }} <strong>{{ (item.negrito) | t }}</strong></span>
+                  </li>
+                }
+              </ul>
+              @if (s.b.nota) {
+                <p class="nota">{{ (s.b.nota) | t }}</p>
+              }
             </div>
 
           </div>
 
+          }
         </article>
       }
 

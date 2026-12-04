@@ -14,9 +14,12 @@
 
     @if (menorAnual) {
       <div class="estrela" role="img" [attr.aria-label]="'Plano anual a partir de R$ ' + menorAnual + ' por mês'">
-        <span>{{ 'Plano' | t }}<br />anual</span>
-        <small>{{ 'a partir de R$' | t }}</small>
-        <strong>{{ (menorAnualReais) | t }}<sup>,{{ (menorAnualCentavos) | t }}</sup><em>{{ '/mês' | t }}</em></strong>
+        <div class="estrela-forma">
+          <span class="estrela-titulo">{{ 'Plano anual' | t }}</span>
+          <small>{{ 'a partir de' | t }}</small>
+          <strong class="estrela-preco"><sup>R$</sup>{{ (menorAnualReais) | t }}<sup>,{{ (menorAnualCentavos) | t }}</sup></strong>
+          <em>{{ 'por mês' | t }}</em>
+        </div>
       </div>
     }
   </div>

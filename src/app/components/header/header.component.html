@@ -18,7 +18,7 @@
             <small>{{ 'Atendimento para' | t }}</small>
             <strong>{{ (cepInfo.cidade) | t }} - {{ (cepInfo.uf) | t }}</strong>
           } @else {
-            <strong>{{ 'Informar CEP' | t }}</strong>
+            <strong>{{ 'Informe seu CEP' | t }}</strong>
           }
         </span>
       </button>
@@ -133,14 +133,62 @@
       </a>
     }
 
-    <button class="menu-mobile" type="button" (click)="toggleMenu()"
+    <button class="menu-mobile" type="button" (click)="toggleMenu()" aria-controls="menu-celular"
       [attr.aria-label]="menuAberto ? 'Fechar menu' : 'Abrir menu'" [attr.aria-expanded]="menuAberto">
       <span class="ms">{{ (menuAberto ? 'close' : 'menu') | t }}</span>
     </button>
 
   </div>
 
-  <!-- Barra de categorias (no celular vira o menu aberto) -->
+  <!-- Menu do celular: tela cheia, com saudação e seções (estilo Petlove) -->
+  @if (menuAberto) {
+    <div class="gaveta" id="menu-celular" role="dialog" aria-modal="true" [attr.aria-label]="'Menu' | t">
+
+      <div class="gaveta-ola">
+        @if (logado) {
+          <div>
+            <strong>{{ 'Olá,' | t }} {{ primeiroNome }}</strong>
+            <small>{{ 'Que bom ter você por aqui' | t }}</small>
+          </div>
+          <a routerLink="/user/conta" (click)="fecharMenu()">{{ 'Minha conta' | t }}</a>
+        } @else {
+          <div>
+            <strong>{{ 'Olá, tutor' | t }}</strong>
+            <small>{{ 'Já possui conta ou quer se cadastrar?' | t }}</small>
+          </div>
+          <a routerLink="/login" (click)="fecharMenu()">{{ 'Entrar' | t }}</a>
+        }
+      </div>
+
+      @for (secao of secoesMenu; track secao.titulo) {
+        <h3 class="gaveta-titulo">{{ secao.titulo | t }}</h3>
+        <ul class="gaveta-lista">
+          @for (item of secao.itens; track item.texto) {
+            <li>
+              <a class="gaveta-item" [href]="item.rota || '/#' + item.secao" (click)="abrirItemMenu($event, item)">
+                <span class="ms gaveta-ico">{{ item.icone }}</span>
+                <span class="gaveta-texto">{{ item.texto | t }}</span>
+                <span class="ms gaveta-seta">chevron_right</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (logado) {
+        <button type="button" class="gaveta-sair" (click)="fecharMenu(); sair()">
+          <span class="ms">logout</span>{{ 'Sair da conta' | t }}
+        </button>
+      }
+
+    </div>
+
+    <button type="button" class="gaveta-fechar" (click)="fecharMenu()" [attr.aria-label]="'Fechar menu' | t">
+      <span class="ms">close</span>
+    </button>
+  }
+
+  <!-- Barra de categorias (só no computador; no celular o menu é a gaveta acima) -->
   <div class="menu-area" [class.open]="menuAberto">
 
     <nav class="catbar" [attr.aria-label]="'Navegação principal' | t">

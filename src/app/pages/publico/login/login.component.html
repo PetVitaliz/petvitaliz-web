@@ -1,59 +1,28 @@
 <section class="login-page">
 
-  <a routerLink="/" class="btn-voltar">
-    <span class="ms">arrow_back</span>
-    {{ 'Voltar para a home' | t }}
-  </a>
+
 
   <div class="login-shell">
 
     <!-- Painel da marca (some no celular) -->
-    <aside class="brand-panel">
+    <aside class="brand-panel painel-leve">
 
-      <span class="deco deco-1"></span>
-      <span class="deco deco-2"></span>
+      <!-- Vídeo do painel: toca sem som, em loop (some com "reduzir movimento") -->
+      <video class="video-fundo" [class.pronto]="videoPronto" autoplay loop playsinline preload="auto"
+        poster="assets/video/login-capa.jpg" [muted]="true" aria-hidden="true" tabindex="-1"
+        (canplay)="aoCarregarVideo($event)">
+        <source src="assets/video/login.mp4" type="video/mp4" />
+      </video>
+      <span class="video-veu" aria-hidden="true"></span>
 
       <div class="brand-top">
         <a routerLink="/" class="brand-logo" [attr.aria-label]="'PetVitaliz, ir para a home' | t"><img src="assets/img/logo-footer.png" alt="PetVitaliz" /></a>
 
-        <h1>{{ 'Clínica de referência, todo o cuidado com o seu pet' | t }}</h1>
-
-        <p>{{ 'Tutores, equipe e administração conectados no mesmo lugar.' | t }}</p>
+        <h1>{{ 'Olha quem veio' | t }} <span class="destaque">{{ 'correndo te receber!' | t }}</span></h1>
 
       </div>
 
-      <ul class="perfis">
 
-        <li>
-          <span class="perfil-icon ms">person</span>
-          <div>
-            <strong>{{ 'Tutores' | t }}</strong>
-            <small>{{ 'Consultas, pets e plano' | t }}</small>
-          </div>
-        </li>
-
-        <li>
-          <span class="perfil-icon ms">stethoscope</span>
-          <div>
-            <strong>{{ 'Equipe' | t }}</strong>
-            <small>{{ 'Agenda e atendimentos' | t }}</small>
-          </div>
-        </li>
-
-        <li>
-          <span class="perfil-icon ms">bar_chart</span>
-          <div>
-            <strong>{{ 'Administração' | t }}</strong>
-            <small>{{ 'Gestão da clínica' | t }}</small>
-          </div>
-        </li>
-
-      </ul>
-
-      <p class="brand-footer">
-        <span class="ms">verified_user</span>
-        {{ 'Ambiente seguro e dados protegidos' | t }}
-      </p>
 
     </aside>
 

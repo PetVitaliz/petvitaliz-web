@@ -1,6 +1,6 @@
 import { TPipe } from '../../core/i18n/t.pipe';
 import { SairService } from '../../core/services/sair.service';
-import { Component, ElementRef, HostListener, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostBinding, HostListener, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -19,6 +19,18 @@ type CepInfo = {
   bairro: string;
   cidade: string;
   uf: string;
+};
+
+type ItemMenu = {
+  icone: string;
+  texto: string;
+  rota?: string;     // página do site
+  secao?: string;    // seção da home (planos, servicos...)
+};
+
+type SecaoMenu = {
+  titulo: string;
+  itens: ItemMenu[];
 };
 
 type SugestaoExibida = Sugestao & {
@@ -66,6 +78,86 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ];
 
   menuAberto = false;
+
+  // Menu do celular (tela cheia): seções com ícone e seta, como no app
+  private readonly secoesMenuPublico: SecaoMenu[] = [
+    {
+      titulo: 'Plano de saúde',
+      itens: [
+        { icone: 'health_and_safety', texto: 'Conhecer os planos', secao: 'planos' },
+        { icone: 'assignment_turned_in', texto: 'Contratar plano de saúde', rota: '/cadastro' },
+        { icone: 'workspace_premium', texto: 'Meu plano de saúde', rota: '/login' }
+      ]
+    },
+    {
+      titulo: 'Serviços',
+      itens: [
+        { icone: 'stethoscope', texto: 'Consultas', secao: 'servicos' },
+        { icone: 'vaccines', texto: 'Vacinação', secao: 'servicos' },
+        { icone: 'shower', texto: 'Higiene', secao: 'servicos' },
+        { icone: 'home_health', texto: 'Hospedagem e creche', secao: 'servicos' },
+        { icone: 'calendar_add_on', texto: 'Agendar consulta', rota: '/login' }
+      ]
+    },
+    {
+      titulo: 'PetVitaliz',
+      itens: [
+        { icone: 'home', texto: 'Início', secao: 'topo' },
+        { icone: 'volunteer_activism', texto: 'Adoção', secao: 'adocao' },
+        { icone: 'info', texto: 'Sobre nós', secao: 'sobre' },
+        { icone: 'support_agent', texto: 'Contato', secao: 'contato' }
+      ]
+    }
+  ];
+
+  private readonly secoesMenuLogado: SecaoMenu[] = [
+    {
+      titulo: 'Cuidados do pet',
+      itens: [
+        { icone: 'home', texto: 'Início', rota: '/user/home' },
+        { icone: 'pets', texto: 'Meus pets', rota: '/user/listar/pet' },
+        { icone: 'calendar_month', texto: 'Consultas', rota: '/user/agendamento' },
+        { icone: 'workspace_premium', texto: 'Meu plano', rota: '/user/meu-plano' },
+        { icone: 'medical_services', texto: 'Serviços', rota: '/user/servicos' }
+      ]
+    },
+    {
+      titulo: 'Minha conta',
+      itens: [
+        { icone: 'person', texto: 'Dados pessoais', rota: '/user/conta/dados' },
+        { icone: 'credit_card', texto: 'Formas de pagamento', rota: '/user/conta/pagamento' },
+        { icone: 'notifications', texto: 'Notificações', rota: '/user/conta/notificacoes' },
+        { icone: 'shield', texto: 'Segurança', rota: '/user/conta/seguranca' }
+      ]
+    },
+    {
+      titulo: 'Ajuda',
+      itens: [
+        { icone: 'support_agent', texto: 'Ajuda e suporte', rota: '/user/contato' },
+        { icone: 'description', texto: 'Termos e privacidade', rota: '/user/conta/termos' }
+      ]
+    }
+  ];
+
+  get secoesMenu(): SecaoMenu[] {
+    return this.logado ? this.secoesMenuLogado : this.secoesMenuPublico;
+  }
+
+  // Com o menu aberto o header passa por cima dos botões flutuantes (robô, acessibilidade)
+  @HostBinding('style.zIndex')
+  get camadaHeader(): number | null {
+    return this.menuAberto ? 2147483000 : null;
+  }
+
+  abrirItemMenu(evento: Event, item: ItemMenu): void {
+    evento.preventDefault();
+    if (item.secao) {
+      this.irPara(null, item.secao);
+      return;
+    }
+    this.fecharMenu();
+    this.router.navigate([item.rota]);
+  }
   submenuAberto: 'servicos' | 'planos' | null = null;
 
   servicos = [
@@ -349,6 +441,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   aoApertarEsc(): void {
     this.cepAberto = false;
     this.contaAberta = false;
+    if (this.menuAberto) {
+      this.fecharMenu();
+    }
   }
 
   // ---------- Conta do cliente ----------
@@ -425,6 +520,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
+    this.travarRolagem(false);
   }
 
   private estaNaHome(): boolean {
@@ -479,6 +575,20 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (!this.menuAberto) {
       this.submenuAberto = null;
     }
+    this.travarRolagem(this.menuAberto);
+  }
+
+  // Menu em tela cheia: a página de trás não rola enquanto ele está aberto
+  private travarRolagem(travar: boolean): void {
+    document.body.style.overflow = travar && window.innerWidth <= 900 ? 'hidden' : '';
+  }
+
+  // Se a tela crescer (ex.: celular deitado/tablet), o menu de tela cheia fecha
+  @HostListener('window:resize')
+  aoRedimensionar(): void {
+    if (this.menuAberto && window.innerWidth > 900) {
+      this.fecharMenu();
+    }
   }
 
   // No celular abre/fecha a seção; no computador o menu abre ao passar o mouse
@@ -489,6 +599,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   fecharMenu(): void {
     this.menuAberto = false;
     this.submenuAberto = null;
+    this.travarRolagem(false);
     // tira o foco do link clicado para o menu suspenso fechar no computador
     (document.activeElement as HTMLElement | null)?.blur();
   }

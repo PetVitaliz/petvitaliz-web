@@ -864,3 +864,345 @@ section:not(.planos) {
     width: 100%;
   }
 }
+
+/* =====================================================================
+   ATALHOS DO TOPO (só no celular/tablet, estilo Petlove)
+   Cards que deslizam para o lado + chips de categoria
+   ===================================================================== */
+
+.atalhos {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .home section.atalhos {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 16px 0 4px;
+    scroll-margin-top: 0;
+  }
+
+  .atalhos-cards,
+  .atalhos-chips {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 16px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .atalhos-cards::-webkit-scrollbar,
+  .atalhos-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Card ocupa quase a tela toda e deixa o próximo aparecendo */
+  .atalho-card {
+    --fundo: #E8EEFA;
+    --titulo: #21479B;
+    --ico: #21479B;
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 104px;
+    padding: 16px;
+    border: none;
+    border-radius: 18px;
+    background: var(--fundo);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .atalho-card[data-cor='amarelo'] {
+    --fundo: #FFF3CF;
+    --titulo: #183B72;
+    --ico: #C98A00;
+  }
+
+  .atalho-card[data-cor='verde'] {
+    --fundo: #DDF0EE;
+    --titulo: #183B72;
+    --ico: #3E8C83;
+  }
+
+  .atalho-ico {
+    flex-shrink: 0;
+    font-size: 40px;
+    color: var(--ico);
+  }
+
+  .atalho-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .atalho-texto strong {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--titulo);
+  }
+
+  .atalho-texto small {
+    font-size: 14px;
+    line-height: 1.35;
+    color: #52627D;
+  }
+
+  .atalho-acao {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--titulo);
+  }
+
+  /* Chips de categoria */
+  .atalhos-chips {
+    margin-top: 14px;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 20px;
+    border: 1px solid #E1E6F0;
+    border-radius: 12px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #52627D;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .chip .ms {
+    font-size: 24px;
+    color: #21479B;
+  }
+}
+
+/* =====================================================================
+   CARROSSEL DOS PLANOS: o do meio grande e em evidência,
+   os das laterais menores, apagados e desfocados até chegarem ao meio
+   ===================================================================== */
+
+.nivel-card {
+  transform: scale(0.86);
+  opacity: 0.4;
+  filter: blur(1.5px) saturate(0.7);
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.nivel-card.ativo {
+  z-index: 2;
+  transform: scale(1.12);
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 0 0 3px var(--cor-nivel),
+    0 0 44px color-mix(in srgb, var(--cor-nivel) 45%, transparent),
+    0 26px 50px rgba(5, 15, 45, 0.45);
+}
+
+/* passando o mouse num plano de fora, ele aparece um pouco mais */
+.nivel-card:not(.ativo):hover {
+  opacity: 0.65;
+  filter: blur(0.5px) saturate(0.85);
+}
+
+/* fora do meio, nenhum plano fica circulado (nem o "Mais escolhido") */
+.nivel-card.destaque:not(.ativo) {
+  box-shadow: 0 4px 16px rgba(20, 26, 74, 0.1);
+}
+
+/* espaço extra em cima e embaixo para o plano maior não ser cortado */
+.planos-janela {
+  padding: 64px 0 52px;
+}
+
+@media (max-width: 620px) {
+  .nivel-card { transform: scale(0.9); }
+  .nivel-card.ativo { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nivel-card { transition: none; }
+}
+
+/* todos os cartões com a mesma altura; o botão fica sempre no pé do cartão */
+.niveis {
+  align-items: stretch;
+}
+
+.nivel-card .nivel-botao {
+  margin-top: auto;
+}
+
+/* cara de carrossel: janela larga, cartões seguintes aparecendo pela metade e sumindo nas pontas */
+.planos-carrossel {
+  --gap: 28px;
+}
+
+.planos-janela {
+  max-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+/* ocupa a tela de ponta a ponta (fora das margens da seção) */
+.planos-carrossel {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0;
+}
+
+/* setas por cima do degradê das pontas, perto dos cartões do meio */
+.planos-seta {
+  z-index: 3;
+}
+
+.planos-seta.esq { left: calc(50% - var(--w) * 1.5 - var(--gap) - 64px); }
+.planos-seta.dir { right: calc(50% - var(--w) * 1.5 - var(--gap) - 64px); }
+
+@media (max-width: 1100px) {
+  .planos-seta.esq { left: 12px; }
+  .planos-seta.dir { right: 12px; }
+}
+
+/* evita barra de rolagem lateral por causa do carrossel de ponta a ponta */
+.home section.planos {
+  overflow-x: clip;
+}
+
+/* ---------- refinamento: laterais sólidas e discretas, fileira contínua ---------- */
+.planos-carrossel {
+  --gap: 20px;
+}
+
+.nivel-card {
+  transform: scale(0.9);
+  opacity: 1;
+  filter: brightness(0.82) saturate(0.75);
+}
+
+.nivel-card.ativo {
+  transform: scale(1.06);
+  filter: none;
+}
+
+.nivel-card:not(.ativo):hover {
+  opacity: 1;
+  filter: brightness(0.92) saturate(0.9);
+}
+
+.planos-janela {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+/* setas nas pontas da tela, em cima do degradê (não cobrem os cartões) */
+.planos-seta.esq { left: 24px; }
+.planos-seta.dir { right: 24px; }
+.planos-seta { box-shadow: 0 6px 18px rgba(5, 15, 45, 0.3); }
+
+/* ---------- só o plano do meio e um de cada lado; os outros ficam escondidos ---------- */
+.planos-carrossel {
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 72px;
+}
+
+.planos-janela {
+  max-width: calc(3 * var(--w) + 2 * var(--gap) + 48px);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.nivel-card {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+/* vizinhos do plano do meio (esquerda e direita) */
+.nivel-card.ativo + .nivel-card,
+.nivel-card:has(+ .nivel-card.ativo) {
+  opacity: 1;
+  transform: scale(0.9);
+  pointer-events: auto;
+}
+
+.nivel-card.ativo {
+  opacity: 1;
+  transform: scale(1.06);
+  pointer-events: auto;
+}
+
+/* troca: um cresce enquanto o outro diminui, juntos e no mesmo ritmo */
+.nivel-card {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.5s ease,
+    filter 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.planos-seta.esq { left: 0; }
+.planos-seta.dir { right: 0; }
+
+/* planos das laterais bem mais discretos */
+.nivel-card.ativo + .nivel-card,
+.nivel-card:has(+ .nivel-card.ativo) {
+  opacity: 0.45;
+  transform: scale(0.86);
+  filter: brightness(0.75) saturate(0.6);
+}
+
+.nivel-card.ativo + .nivel-card:hover,
+.nivel-card:has(+ .nivel-card.ativo):hover {
+  opacity: 0.7;
+}
+
+/* ---------- planos no celular: cartão do meio quase na largura da tela, vizinhos espiando nas bordas ---------- */
+@media (max-width: 860px) {
+  .planos-carrossel {
+    --w: min(78vw, 340px);
+    --gap: 12px;
+    padding: 0;
+  }
+
+  .planos-janela {
+    max-width: none;
+    padding: 28px 0 24px;
+  }
+
+  .nivel-card.ativo { transform: scale(1); }
+
+  .nivel-card.ativo + .nivel-card,
+  .nivel-card:has(+ .nivel-card.ativo) {
+    transform: scale(0.92);
+  }
+}

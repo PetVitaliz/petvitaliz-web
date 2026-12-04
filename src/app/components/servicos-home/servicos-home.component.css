@@ -73,47 +73,90 @@ button {
   color: #183B72;
 }
 
-/* selo em forma de estrela */
+/* selo em forma de estrela: maior, regular, com anel tracejado e sombra */
 .estrela {
   flex-shrink: 0;
-  width: 112px;
-  height: 112px;
+  width: 150px;
+  height: 150px;
+  filter: drop-shadow(0 8px 14px rgba(10, 30, 64, 0.28));
+  animation: balancar-selo 4s ease-in-out infinite;
+}
+
+.estrela-forma {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #FECA3E;
+  gap: 1px;
+  background: radial-gradient(circle at 35% 30%, #FFE08A 0, #FECA3E 55%, #F4B618 100%);
   color: #183B72;
   text-align: center;
   line-height: 1;
-  transform: rotate(-8deg);
-  clip-path: polygon(50% 0%, 61% 10%, 75% 6%, 79% 20%, 93% 25%, 89% 39%, 100% 50%, 89% 61%, 93% 75%, 79% 80%, 75% 94%, 61% 90%, 50% 100%, 39% 90%, 25% 94%, 21% 80%, 7% 75%, 11% 61%, 0% 50%, 11% 39%, 7% 25%, 21% 20%, 25% 6%, 39% 10%);
+  clip-path: polygon(50.0% 0.0%, 56.7% 7.5%, 65.5% 2.4%, 69.5% 11.7%, 79.4% 9.5%, 80.4% 19.6%, 90.5% 20.6%, 88.3% 30.5%, 97.6% 34.5%, 92.5% 43.3%, 100.0% 50.0%, 92.5% 56.7%, 97.6% 65.5%, 88.3% 69.5%, 90.5% 79.4%, 80.4% 80.4%, 79.4% 90.5%, 69.5% 88.3%, 65.5% 97.6%, 56.7% 92.5%, 50.0% 100.0%, 43.3% 92.5%, 34.5% 97.6%, 30.5% 88.3%, 20.6% 90.5%, 19.6% 80.4%, 9.5% 79.4%, 11.7% 69.5%, 2.4% 65.5%, 7.5% 56.7%, 0.0% 50.0%, 7.5% 43.3%, 2.4% 34.5%, 11.7% 30.5%, 9.5% 20.6%, 19.6% 19.6%, 20.6% 9.5%, 30.5% 11.7%, 34.5% 2.4%, 43.3% 7.5%);
 }
 
-.estrela span {
+/* anel tracejado por dentro, como um selo carimbado */
+.estrela-forma::before {
+  content: '';
+  position: absolute;
+  inset: 17%;
+  border: 1.5px dashed rgba(24, 59, 114, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.estrela-titulo {
   font-family: 'Fraunces', serif;
   font-weight: 900;
-  font-size: 17px;
+  font-size: 16px;
+  letter-spacing: 0.01em;
 }
 
 .estrela small {
-  margin-top: 4px;
-  font-size: 9px;
+  margin-top: 3px;
+  font-size: 10px;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
 }
 
-.estrela strong {
-  font-size: 26px;
+.estrela-preco {
+  display: flex;
+  align-items: flex-start;
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 40px;
+  line-height: 0.95;
+}
+
+.estrela-preco sup {
+  margin-top: 4px;
+  font-size: 13px;
   font-weight: 800;
+  vertical-align: baseline;
 }
 
-.estrela sup {
-  font-size: 12px;
+.estrela-preco sup:first-child {
+  margin-right: 2px;
 }
 
 .estrela em {
   font-style: normal;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@keyframes balancar-selo {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50% { transform: rotate(-3deg) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estrela { animation: none; transform: rotate(-8deg); }
 }
 
 .promo-itens {

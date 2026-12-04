@@ -1523,3 +1523,48 @@ html[data-tema='escuro'] app-cadastro .btn-submit *,
 html[data-tema='escuro'] app-cadastro .btn-login,
 html[data-tema='escuro'] app-cadastro .btn-login * { color: #183B72 !important; }
 html[data-tema='escuro'] app-header-adm .brand-icon, html[data-tema='escuro'] app-header-adm .brand-logo, html[data-tema='escuro'] app-header-funcionario .brand-icon, html[data-tema='escuro'] app-header-funcionario .brand-logo, html[data-tema='escuro'] app-header-funcionario .brand-logo img, html[data-tema='escuro'] app-header-adm .brand-logo img { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+
+/* ===== Celular: header, menu em tela cheia e atalhos da home ===== */
+@media (max-width: 900px) {
+  html[data-tema='escuro'] app-header .menu-mobile { border: none !important; background: transparent !important; color: #E8EEFA !important; }
+  html[data-tema='escuro'] app-header .busca { background: #12223c !important; border: 1px solid #24406e !important; }
+  html[data-tema='escuro'] app-header .cep-btn, html[data-tema='escuro'] app-header .cep-btn > .ms { color: #E8EEFA !important; }
+  html[data-tema='escuro'] app-header .cep-btn:hover, html[data-tema='escuro'] app-header .cep-btn[aria-expanded='true'] { background: transparent !important; }
+  html[data-tema='escuro'] app-header .cep-texto small { color: #9bb6e2 !important; }
+  html[data-tema='escuro'] app-header .conta-avatar { background: #21479B !important; color: #ffffff !important; }
+
+  html[data-tema='escuro'] app-header .gaveta { background: #0b1628 !important; }
+  html[data-tema='escuro'] app-header .gaveta-ola { background: #0d192d !important; box-shadow: none !important; }
+  html[data-tema='escuro'] app-header .gaveta-ola strong, html[data-tema='escuro'] app-header .gaveta-titulo { color: #E8EEFA !important; }
+  html[data-tema='escuro'] app-header .gaveta-ola small { color: #9bb6e2 !important; }
+  html[data-tema='escuro'] app-header .gaveta-ola a { color: #FECA3E !important; }
+  html[data-tema='escuro'] app-header .gaveta-item { color: #b0c6e8 !important; }
+  html[data-tema='escuro'] app-header .gaveta-item:hover, html[data-tema='escuro'] app-header .gaveta-item:active { background: #12223c !important; }
+  html[data-tema='escuro'] app-header .gaveta-sair { color: #f2a19b !important; }
+
+  html[data-tema='escuro'] app-home-usuario .atalho-card { --fundo: #12223c !important; --titulo: #E8EEFA !important; }
+  html[data-tema='escuro'] app-home-usuario .atalho-card[data-cor='azul'] { --ico: #8fb0ea !important; }
+  html[data-tema='escuro'] app-home-usuario .atalho-card[data-cor='amarelo'] { --ico: #FECA3E !important; }
+  html[data-tema='escuro'] app-home-usuario .atalho-card[data-cor='verde'] { --ico: #7BB9B2 !important; }
+  html[data-tema='escuro'] app-home-usuario .atalho-texto small { color: #9bb6e2 !important; }
+  html[data-tema='escuro'] app-home-usuario .atalho-acao { background: #0b1628 !important; }
+  html[data-tema='escuro'] app-home-usuario .chip { background: #0d192d !important; border: 1px solid #1b2f50 !important; color: #bed0ec !important; }
+  html[data-tema='escuro'] app-home-usuario .chip .ms { color: #8fb0ea !important; }
+}
+
+/* Login: preenchimento automático e cartão do formulário no tema escuro */
+html[data-tema='escuro'] app-login .input-box input:-webkit-autofill { -webkit-box-shadow: 0 0 0 40px #0a1424 inset !important; -webkit-text-fill-color: #bed0ec !important; caret-color: #bed0ec !important; }
+@media (max-width: 900px) {
+  html[data-tema='escuro'] app-login .form-panel { background: #0a1424 !important; }
+}
+
+/* Banners (fundo em dois tons) no tema escuro: mantêm as cores próprias */
+html[data-tema='escuro'] app-banner-carrossel .card .etiqueta { color: var(--suave) !important; }
+html[data-tema='escuro'] app-banner-carrossel .card .pilulas li, html[data-tema='escuro'] app-banner-carrossel .card .pilulas li * { color: var(--pilula-texto) !important; }
+html[data-tema='escuro'] app-banner-carrossel .card .nota { color: var(--suave) !important; }
+html[data-tema='escuro'] app-banner-carrossel .card h2 { color: var(--texto) !important; }
+html[data-tema='escuro'] app-banner-carrossel .card .destaque { color: var(--destaque) !important; }
+html[data-tema='escuro'] app-banner-carrossel .card { --suave: #C9D6EE !important; --circulo: #21479B !important; }
+html[data-tema='escuro'] app-banner-carrossel .card[data-tema='azul'] { --circulo: #2F5BB8 !important; }
+html[data-tema='escuro'] app-banner-carrossel .card[data-tema='verde'] { --circulo: #3A9488 !important; }
+html[data-tema='escuro'] app-banner-carrossel .card[data-tema='amarelo'] { --suave: #183B72 !important; --circulo: #FFDD7A !important; }
